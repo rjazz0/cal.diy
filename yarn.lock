@@ -19163,7 +19163,7 @@ __metadata:
     "@vitest/coverage-v8": "npm:4.1.8"
     "@vitest/ui": "npm:4.1.8"
     c8: "npm:7.13.0"
-    checkly: "npm:latest"
+    checkly: "npm:4.2.0"
     dotenv-checker: "npm:1.1.5"
     husky: "npm:9.1.7"
     i18n-unused: "npm:0.13.0"
@@ -19509,7 +19509,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"checkly@npm:latest":
+"checkly@npm:4.2.0":
   version: 4.2.0
   resolution: "checkly@npm:4.2.0"
   dependencies:
