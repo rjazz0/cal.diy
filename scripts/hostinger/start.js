@@ -42,11 +42,37 @@ function replaceBuiltUrl() {
   fs.writeFileSync(path.join(root, "BUILT_WEBAPP_URL"), runtimeUrl);
 }
 
+/**
+ * Hostinger deletes node_modules from the deployed source before `npm install`, so the build ships
+ * the standalone server's traced dependencies as `node_modules.bundled` and lists the original
+ * paths in node_modules.list (deepest first). Rename them back, parents first.
+ */
+function restoreBundledNodeModules() {
+  const listFile = path.join(root, "node_modules.list");
+  if (!fs.existsSync(listFile)) return;
+  const paths = fs.readFileSync(listFile, "utf8").split("\n").filter(Boolean).reverse();
+  let restored = 0;
+  for (const relative of paths) {
+    const target = path.join(root, relative);
+    const bundled = path.join(path.dirname(target), "node_modules.bundled");
+    // Skip if already restored (by an earlier start or a second worker starting at the same time).
+    if (!fs.existsSync(bundled) || fs.existsSync(target)) continue;
+    try {
+      fs.renameSync(bundled, target);
+      restored++;
+    } catch (error) {
+      if (error.code !== "ENOENT" && error.code !== "EEXIST" && error.code !== "ENOTEMPTY") throw error;
+    }
+  }
+  if (restored) log(`Restored ${restored} bundled node_modules folders`);
+}
+
 function runNode(args, label) {
   log(label);
   execFileSync(process.execPath, args, { cwd: root, stdio: "inherit", env: process.env });
 }
 
+restoreBundledNodeModules();
 replaceBuiltUrl();
 
 if (process.env.SKIP_DB_MIGRATIONS !== "1") {
