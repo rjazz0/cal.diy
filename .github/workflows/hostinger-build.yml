@@ -50,10 +50,27 @@ jobs:
 
       - name: Build
         run: |
-          yarn workspace @calcom/trpc run build
-          yarn --cwd packages/embeds/embed-core workspace @calcom/embed-core run build
-          yarn --cwd apps/web workspace @calcom/web run copy-app-store-static
-          yarn --cwd apps/web workspace @calcom/web run build
+          set -o pipefail
+          {
+            yarn workspace @calcom/trpc run build &&
+            yarn --cwd packages/embeds/embed-core workspace @calcom/embed-core run build &&
+            yarn --cwd apps/web workspace @calcom/web run copy-app-store-static &&
+            yarn --cwd apps/web workspace @calcom/web run build
+          } 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      # Job logs need a signed-in account; annotations are visible to anyone with access to the run.
+      - name: Report build errors
+        if: failure()
+        run: |
+          node -e '
+            const fs = require("fs");
+            const NL = String.fromCharCode(10);
+            const lines = fs.readFileSync(process.env.RUNNER_TEMP + "/build.log", "utf8").split(NL);
+            const esc = (t) => t.split("%").join("%25").split(NL).join("%0A");
+            const errs = lines.filter((l) => /error|failed|cannot find|not found/i.test(l)).slice(-40);
+            console.log("::error title=Build errors::" + esc(errs.join(NL)));
+            console.log("::error title=Build log tail::" + esc(lines.slice(-60).join(NL)));
+          '
 
       - name: Assemble bundle
         run: |
