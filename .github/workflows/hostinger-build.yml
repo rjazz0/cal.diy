@@ -1,0 +1,109 @@
+# Builds cal.diy (MySQL variant) on GitHub's runners and publishes a ready-to-run bundle to the
+# `hostinger-dist` branch. Hostinger's Node.js hosting deploys that branch and only runs
+# `node start.js` — no install or build on the shared server (the Next.js build needs ~6 GB RAM).
+#
+# Repository variable (Settings → Secrets and variables → Actions → Variables):
+#   NEXT_PUBLIC_WEBAPP_URL  e.g. https://cal.rhinonova.com
+# No secrets are needed here: DATABASE_URL, NEXTAUTH_SECRET, CALENDSO_ENCRYPTION_KEY, ...
+# are set as environment variables of the Node.js app in Hostinger.
+name: Build Hostinger bundle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [hostinger-mysql]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostinger-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Forks of calcom/cal.diy have upstream's CI workflows too; only this one is meant to run here.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      BUILD_STANDALONE: "true"
+      NEXT_PUBLIC_WEBAPP_URL: ${{ vars.NEXT_PUBLIC_WEBAPP_URL || 'http://NEXT_PUBLIC_WEBAPP_URL_PLACEHOLDER' }}
+      NEXT_PUBLIC_WEBSITE_URL: ${{ vars.NEXT_PUBLIC_WEBAPP_URL || 'http://NEXT_PUBLIC_WEBAPP_URL_PLACEHOLDER' }}
+      NEXTAUTH_SECRET: build-time-placeholder
+      CALENDSO_ENCRYPTION_KEY: build-time-placeholder
+      CALCOM_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_LICENSE_CONSENT: "agree"
+      NODE_OPTIONS: --max-old-space-size=7168
+      # Builds must not touch a database
+      SKIP_DB_MIGRATIONS: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: yarn install --immutable
+        env:
+          YARN_ENABLE_HARDENED_MODE: "0"
+
+      - name: Build
+        run: |
+          yarn workspace @calcom/trpc run build
+          yarn --cwd packages/embeds/embed-core workspace @calcom/embed-core run build
+          yarn --cwd apps/web workspace @calcom/web run copy-app-store-static
+          yarn --cwd apps/web workspace @calcom/web run build
+
+      - name: Assemble bundle
+        run: |
+          set -euo pipefail
+          DIST=$RUNNER_TEMP/dist
+          rm -rf "$DIST" && mkdir -p "$DIST"
+
+          # Next.js standalone server (traced node_modules included)
+          cp -a apps/web/.next/standalone/. "$DIST/"
+          mkdir -p "$DIST/apps/web/.next"
+          cp -a apps/web/.next/static "$DIST/apps/web/.next/static"
+          cp -a apps/web/public "$DIST/apps/web/public"
+
+          # Migrations + helpers (bundled so they need nothing from node_modules)
+          mkdir -p "$DIST/prisma"
+          cp -a packages/prisma/migrations "$DIST/prisma/migrations"
+          cp packages/prisma/schema.prisma "$DIST/prisma/schema.prisma"
+          npx esbuild scripts/hostinger/migrate.js --bundle --platform=node --target=node18 \
+            --outfile="$DIST/migrate.js"
+          npx esbuild scripts/seed-app-store.ts --bundle --platform=node --target=node18 \
+            --outfile="$DIST/seed-app-store.js" --log-level=warning
+          cp scripts/hostinger/start.js "$DIST/start.js"
+          echo -n "$NEXT_PUBLIC_WEBAPP_URL" > "$DIST/BUILT_WEBAPP_URL"
+
+          # Hostinger runs `npm install` + the build script before starting: make both no-ops.
+          cat > "$DIST/package.json" <<'JSON'
+          {
+            "name": "cal-diy-hostinger",
+            "private": true,
+            "version": "1.0.0",
+            "main": "start.js",
+            "engines": { "node": ">=18" },
+            "scripts": {
+              "build": "echo prebuilt",
+              "start": "node start.js"
+            }
+          }
+          JSON
+          rm -f "$DIST/.env" "$DIST"/apps/web/.env*
+          du -sh "$DIST"
+
+      - name: Publish to hostinger-dist branch
+        run: |
+          set -euo pipefail
+          DIST=$RUNNER_TEMP/dist
+          cd "$DIST"
+          git init -q -b hostinger-dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '* -text\n' > .gitattributes
+          git add -A -f
+          git commit -q -m "Hostinger bundle from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" hostinger-dist

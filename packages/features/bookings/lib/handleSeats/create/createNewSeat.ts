@@ -13,6 +13,7 @@ import { uuid } from "short-uuid";
 import { findBookingQuery } from "../../handleNewBooking/findBookingQuery";
 import type { IEventTypePaymentCredentialType } from "../../handleNewBooking/types";
 import type { HandleSeatsResultBooking, NewSeatedBookingObject, SeatedBooking } from "../types";
+import { jsonArrayHas } from "@calcom/prisma/json-array-filters";
 
 export type AddSeatInput = {
   bookingUid: string;
@@ -44,7 +45,7 @@ export async function addSeatToBooking(input: AddSeatInput, prismaClient: Prisma
   return prismaClient.$transaction(async (tx) => {
     // Lock the booking row with FOR UPDATE to prevent concurrent modifications
     // This ensures only one transaction can read and modify seat count at a time
-    await tx.$queryRaw`SELECT id FROM "Booking" WHERE uid = ${input.bookingUid} FOR UPDATE`;
+    await tx.$queryRaw`SELECT id FROM Booking WHERE uid = ${input.bookingUid} FOR UPDATE`;
 
     // Fresh read inside transaction to get the current seat count
     const freshBooking = await tx.booking.findUnique({
@@ -225,9 +226,7 @@ const createNewSeat = async (
       where: {
         ...(paymentAppData.credentialId ? { id: paymentAppData.credentialId } : { userId: organizerUser.id }),
         app: {
-          categories: {
-            hasSome: ["payment"],
-          },
+          categories: jsonArrayHas("payment"),
         },
       },
       select: {

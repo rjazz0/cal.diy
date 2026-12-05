@@ -114,6 +114,7 @@ import type { IBookingService } from "../interfaces/IBookingService";
 import type { BookingEventHandlerService } from "../onBookingEvents/BookingEventHandlerService";
 import type { BookingRescheduledPayload } from "../onBookingEvents/types";
 import { isWithinMinimumRescheduleNotice } from "../reschedule/isWithinMinimumRescheduleNotice";
+import { jsonArrayHas } from "@calcom/prisma/json-array-filters";
 
 const translator = short();
 
@@ -2261,9 +2262,7 @@ async function handler(
       where: {
         ...(paymentAppData.credentialId ? { id: paymentAppData.credentialId } : { userId: organizerUser.id }),
         app: {
-          categories: {
-            hasSome: ["payment"],
-          },
+          categories: jsonArrayHas("payment"),
         },
       },
       select: {

@@ -9,6 +9,7 @@ import { RedirectType } from "@calcom/prisma/enums";
 import { IS_PREMIUM_USERNAME_ENABLED } from "../constants";
 import logger from "../logger";
 import notEmpty from "../notEmpty";
+import { jsonPath } from "@calcom/prisma/json-array-filters";
 
 const log = logger.getSubLogger({ prefix: ["server/username"] });
 const cachedData: Set<string> = new Set();
@@ -127,7 +128,7 @@ const usernameCheck = async (usernameRaw: string, currentOrgDomain?: string | nu
     const organization = await prisma.team.findFirst({
       where: {
         isOrganization: true,
-        OR: [{ slug: currentOrgDomain }, { metadata: { path: ["requestedSlug"], equals: currentOrgDomain } }],
+        OR: [{ slug: currentOrgDomain }, { metadata: { path: jsonPath(["requestedSlug"]), equals: currentOrgDomain } }],
       },
       select: {
         id: true,

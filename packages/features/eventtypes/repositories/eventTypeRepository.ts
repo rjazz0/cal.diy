@@ -1627,8 +1627,8 @@ export class EventTypeRepository implements IEventTypesRepository {
         ? {
             owner: {
               OR: [
-                { name: { contains: searchTerm, mode: "insensitive" as const } },
-                { email: { contains: searchTerm, mode: "insensitive" as const } },
+                { name: { contains: searchTerm } },
+                { email: { contains: searchTerm } },
               ],
             },
           }

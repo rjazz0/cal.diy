@@ -1433,29 +1433,27 @@ export class BookingRepository implements IBookingRepository {
 
     if (rescheduleUid) {
       [totalBookingTime] = await this.prismaClient.$queryRaw<[{ totalMinutes: number | null }]>`
-      SELECT SUM(EXTRACT(EPOCH FROM ("endTime" - "startTime")) / 60) as "totalMinutes"
-      FROM "Booking"
-      WHERE "status" = 'accepted'
-        AND "eventTypeId" = ${eventId}
-        AND "startTime" >= ${startDate}
-        AND "endTime" <= ${endDate}
-        AND "uid" != ${rescheduleUid};
+      SELECT SUM(TIMESTAMPDIFF(SECOND, startTime, endTime) / 60) AS totalMinutes
+      FROM Booking
+      WHERE status = 'accepted'
+        AND eventTypeId = ${eventId}
+        AND startTime >= ${startDate}
+        AND endTime <= ${endDate}
+        AND uid != ${rescheduleUid};
     `;
     } else {
       [totalBookingTime] = await this.prismaClient.$queryRaw<[{ totalMinutes: number | null }]>`
-      SELECT SUM(EXTRACT(EPOCH FROM ("endTime" - "startTime")) / 60) as "totalMinutes"
-      FROM "Booking"
-      WHERE "status" = 'accepted'
-        AND "eventTypeId" = ${eventId}
-        AND "startTime" >= ${startDate}
-        AND "endTime" <= ${endDate};
+      SELECT SUM(TIMESTAMPDIFF(SECOND, startTime, endTime) / 60) AS totalMinutes
+      FROM Booking
+      WHERE status = 'accepted'
+        AND eventTypeId = ${eventId}
+        AND startTime >= ${startDate}
+        AND endTime <= ${endDate};
     `;
     }
 
-    // PostgreSQL 16+ returns `numeric` type from EXTRACT(EPOCH FROM ...) instead of `double precision`.
-    // Prisma maps `numeric` to a JavaScript Decimal object, which causes string concatenation
-    // instead of numeric addition when used with the `+` operator (e.g., Decimal(30) + 30 = "3030").
-    // Explicitly convert to a plain number to ensure correct arithmetic in all callers.
+    // MySQL returns SUM() of a division as DECIMAL, which Prisma maps to a Decimal object
+    // (string concatenation with `+`). Convert to a plain number for all callers.
     return Number(totalBookingTime.totalMinutes ?? 0);
   }
 

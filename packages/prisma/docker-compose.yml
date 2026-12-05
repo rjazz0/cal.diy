@@ -1,26 +1,21 @@
 # this file is a helper to run Cal.diy locally
-# starts a postgres 18 instance on port 5450 to use as a local db
+# starts a MariaDB 11 instance on port 3307 to use as a local db
+# (Hostinger web/cloud hosting provides MariaDB/MySQL, so local dev matches production)
 services:
-  postgres:
-    image: postgres:18
+  mariadb:
+    image: mariadb:11
     ports:
-      - "5450:5432" # expose pg on port 5450 to not collide with pg from elsewhere
+      - "3307:3306"
     restart: always
     volumes:
-      - db_data:/var/lib/postgresql
+      - db_data:/var/lib/mysql
     environment:
-      POSTGRES_DB: "cal-saml"
-      POSTGRES_PASSWORD: ""
-      POSTGRES_HOST_AUTH_METHOD: trust
+      MARIADB_DATABASE: "calendso"
+      MARIADB_ROOT_PASSWORD: "calendso"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready"]
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
       timeout: 5s
       retries: 5
-  postgres_is_ready:
-    image: postgres
-    depends_on:
-      postgres:
-        condition: service_healthy
 volumes:
   db_data:

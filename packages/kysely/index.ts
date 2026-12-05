@@ -1,20 +1,30 @@
 import process from "node:process";
-import { DeduplicateJoinsPlugin, Kysely, ParseJSONResultsPlugin, PostgresDialect } from "kysely";
-import { Pool } from "pg";
+import { DeduplicateJoinsPlugin, Kysely, MysqlDialect, ParseJSONResultsPlugin } from "kysely";
+import { createPool } from "mysql2";
+import { parseMySqlUrl } from "@calcom/prisma/mysql-connection";
 import type { Booking, DB } from "./types";
 
 export type { DB, Booking };
 
-const connectionString = process.env.DATABASE_URL ?? "postgresql://postgres:@localhost:5450/calendso";
+const connectionString = process.env.DATABASE_URL ?? "mysql://root:@127.0.0.1:3306/calendso";
 
-const pool = new Pool({ connectionString });
-
-// 3. Create the Dialect, passing the configured pool instance
-const dialect = new PostgresDialect({
-  pool: pool, // Use the pool instance created above
+const dialect = new MysqlDialect({
+  pool: createPool({
+    ...parseMySqlUrl(connectionString),
+    connectionLimit: Number(process.env.DATABASE_CONNECTION_LIMIT) || 5,
+    // Prisma stores DateTime columns in UTC; read them back as UTC too.
+    timezone: "Z",
+    // Prisma's MySQL Boolean columns are TINYINT(1).
+    typeCast(field, next) {
+      if (field.type === "TINY" && field.length === 1) {
+        const value = field.string();
+        return value === null ? null : value === "1";
+      }
+      return next();
+    },
+  }),
 });
 
-// 4. Create the Kysely instance as before
 const db = new Kysely<DB>({
   dialect,
   plugins: [new ParseJSONResultsPlugin(), new DeduplicateJoinsPlugin()],

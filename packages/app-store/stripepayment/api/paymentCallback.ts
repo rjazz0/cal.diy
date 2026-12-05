@@ -11,6 +11,7 @@ import { defaultResponder } from "@calcom/lib/server/defaultResponder";
 import { VerificationTokenService } from "../lib/VerificationTokenService";
 import { prisma } from "@calcom/prisma";
 import type { Prisma } from "@calcom/prisma/client";
+import { jsonPath } from "@calcom/prisma/json-array-filters";
 
 const querySchema = z.object({
   callbackUrl: z.string().transform((url) => {
@@ -60,7 +61,7 @@ async function getHandler(req: NextApiRequest, res: NextApiResponse) {
     user = await prisma.user.findFirst({
       where: {
         metadata: {
-          path: ["stripeCustomerId"],
+          path: jsonPath(["stripeCustomerId"]),
           equals: stripeCustomer.id,
         },
       },

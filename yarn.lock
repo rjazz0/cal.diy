@@ -2691,9 +2691,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@calcom/kysely@workspace:packages/kysely"
   dependencies:
-    "@types/pg": "npm:8.11.14"
+    "@calcom/prisma": "workspace:*"
     kysely: "npm:0.28.14"
-    pg: "npm:8.16.0"
+    mysql2: "npm:3.15.3"
   languageName: unknown
   linkType: soft
 
@@ -2948,12 +2948,13 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@calcom/prisma@workspace:packages/prisma"
   dependencies:
-    "@prisma/adapter-pg": "npm:6.16.1"
+    "@prisma/adapter-mariadb": "npm:6.16.1"
     "@prisma/client": "npm:6.16.1"
     "@prisma/extension-accelerate": "npm:1.3.0"
     "@prisma/generator-helper": "npm:6.16.2"
     npm-run-all: "npm:4.1.5"
     prisma: "npm:6.16.1"
+    prisma-json-types-generator: "npm:3.6.2"
     prisma-kysely: "npm:2.2.0"
     ts-node: "npm:10.9.2"
     uuid: "npm:8.3.2"
@@ -10371,14 +10372,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@prisma/adapter-pg@npm:6.16.1":
+"@prisma/adapter-mariadb@npm:6.16.1":
   version: 6.16.1
-  resolution: "@prisma/adapter-pg@npm:6.16.1"
+  resolution: "@prisma/adapter-mariadb@npm:6.16.1"
   dependencies:
     "@prisma/driver-adapter-utils": "npm:6.16.1"
-    pg: "npm:^8.11.3"
-    postgres-array: "npm:3.0.4"
-  checksum: 10/266f1a3184a75ac38a7298de9f1433e23e905329f4c97e22953937d82d060f9d02d1e4f26a24b3cda85475d2d106dacded134529f5c8bd79cc2125be001b39ad
+    mariadb: "npm:3.4.5"
+  checksum: 10/4332eb0444cba04f39e077988fbc6dd18f91cfd7a9898f221770e1ff4425366dbebeaf7f78d427e33845c0b7e672696af105c2da7f87fcbcdfa73881ef20a540
   languageName: node
   linkType: hard
 
@@ -10473,6 +10473,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@prisma/debug@npm:6.19.3":
+  version: 6.19.3
+  resolution: "@prisma/debug@npm:6.19.3"
+  checksum: 10/22807b71f85c484d0a374db7c3f055a4d290852b7229afd10c3b6c3f930e3c58b8b17c49f141445f416dbbb957b4db4bdf631ae0544c959776e041a3199efb99
+  languageName: node
+  linkType: hard
+
 "@prisma/dmmf@npm:6.15.0":
   version: 6.15.0
   resolution: "@prisma/dmmf@npm:6.15.0"
@@ -10484,6 +10491,13 @@ __metadata:
   version: 6.16.2
   resolution: "@prisma/dmmf@npm:6.16.2"
   checksum: 10/9541d22f4a11ee6df17232693866b1303a504ecf78a7c46b2d1137d83afd9597e1e37fb7e8bd376d20b86452251c109977ac57fa51ea6c815300f05587a94e67
+  languageName: node
+  linkType: hard
+
+"@prisma/dmmf@npm:6.19.3":
+  version: 6.19.3
+  resolution: "@prisma/dmmf@npm:6.19.3"
+  checksum: 10/d6ac1253ee4ee8938d10eebb67f9240e2d63ca73cedc2ba68cfc074ee8f904045519dfae80fbfa5786687c4f74618e55e8288d6e803a5b7b2b7e4dcea94a17b8
   languageName: node
   linkType: hard
 
@@ -10667,6 +10681,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@prisma/generator-helper@npm:^6.16.1":
+  version: 6.19.3
+  resolution: "@prisma/generator-helper@npm:6.19.3"
+  dependencies:
+    "@prisma/debug": "npm:6.19.3"
+    "@prisma/dmmf": "npm:6.19.3"
+    "@prisma/generator": "npm:6.19.3"
+  checksum: 10/303144dc3fa39a741c54ee68d2fb13b93aacd2ff02c2171edb164b85e78f64d27ed6e0949176552b713c7d5b4c2472539c6711aa4d17ebddb470b9f60e3bd5e6
+  languageName: node
+  linkType: hard
+
 "@prisma/generator@npm:6.15.0":
   version: 6.15.0
   resolution: "@prisma/generator@npm:6.15.0"
@@ -10678,6 +10703,13 @@ __metadata:
   version: 6.16.2
   resolution: "@prisma/generator@npm:6.16.2"
   checksum: 10/961062d8a15e88333516ed69be8ddd07b171ebfa6fbe7f4d32f51f834c2324dc81aeef7094775f0bb16b07c0c7ccf3361a67b34c25d71893a3e31431fd2ef994
+  languageName: node
+  linkType: hard
+
+"@prisma/generator@npm:6.19.3":
+  version: 6.19.3
+  resolution: "@prisma/generator@npm:6.19.3"
+  checksum: 10/d366fddd42f0b36d3ff5c68b528ecc428ae7e4b4302232e20d1f7b136afeb665934ff982f872f2e838a0caef74cf632d94e3353b48308419f9884e220ca8a0a0
   languageName: node
   linkType: hard
 
@@ -16171,7 +16203,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/geojson@npm:*":
+"@types/geojson@npm:*, @types/geojson@npm:^7946.0.16":
   version: 7946.0.16
   resolution: "@types/geojson@npm:7946.0.16"
   checksum: 10/34d07421bdd60e7b99fa265441d17ac6e9aef48e3ce22d04324127d0de1daf7fbaa0bd3be1cece2092eb6995f21da84afa5231e24621a2910ff7340bc98f496f
@@ -16574,7 +16606,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/pg@npm:*, @types/pg@npm:8.11.14":
+"@types/pg@npm:*":
   version: 8.11.14
   resolution: "@types/pg@npm:8.11.14"
   dependencies:
@@ -29455,6 +29487,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"mariadb@npm:3.4.5":
+  version: 3.4.5
+  resolution: "mariadb@npm:3.4.5"
+  dependencies:
+    "@types/geojson": "npm:^7946.0.16"
+    "@types/node": "npm:^24.0.13"
+    denque: "npm:^2.1.0"
+    iconv-lite: "npm:^0.6.3"
+    lru-cache: "npm:^10.4.3"
+  checksum: 10/dce0d25124736a0b1db9ed002a8c0cfc54c0ebfce92f26b085fc8ef06f5c8873d49a55c5af61787acbd16bce8945cec862f8be9907202014c313c6a6e3f1f34e
+  languageName: node
+  linkType: hard
+
 "markdown-extensions@npm:^2.0.0":
   version: 2.0.0
   resolution: "markdown-extensions@npm:2.0.0"
@@ -31218,6 +31263,23 @@ __metadata:
     seq-queue: "npm:^0.0.5"
     sqlstring: "npm:^2.3.2"
   checksum: 10/d3eb069b5f42d735df9f89be1c194d432cafe9064ce5d7352eda6597fb90b33e671dd46adc88256174b46c7972db99923f9db702ac2aaf0fbd0430c19dd90ed0
+  languageName: node
+  linkType: hard
+
+"mysql2@npm:3.15.3":
+  version: 3.15.3
+  resolution: "mysql2@npm:3.15.3"
+  dependencies:
+    aws-ssl-profiles: "npm:^1.1.1"
+    denque: "npm:^2.1.0"
+    generate-function: "npm:^2.3.1"
+    iconv-lite: "npm:^0.7.0"
+    long: "npm:^5.2.1"
+    lru.min: "npm:^1.0.0"
+    named-placeholders: "npm:^1.1.3"
+    seq-queue: "npm:^0.0.5"
+    sqlstring: "npm:^2.3.2"
+  checksum: 10/96fbab423afb05a9ac397c272aa1097872797e224b7d1785ac05b7e46d0884c1e613ad9e2c3082ad7973f229357f9ab5824a7f90e8c582b2094ce52027fff8e3
   languageName: node
   linkType: hard
 
@@ -33354,7 +33416,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pg@npm:8.16.0, pg@npm:^8.11.3":
+"pg@npm:8.16.0":
   version: 8.16.0
   resolution: "pg@npm:8.16.0"
   dependencies:
@@ -34136,17 +34198,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postgres-array@npm:3.0.4, postgres-array@npm:~3.0.1":
-  version: 3.0.4
-  resolution: "postgres-array@npm:3.0.4"
-  checksum: 10/9d0fed9f8a4674cbc31a4e568dc5d068f6e32b4b5c62deae2c4908c75303be0c5aef023fc04dfb8feaf6d63af1a17257e528ef606e8128bffe1f9d6844ad8ffa
-  languageName: node
-  linkType: hard
-
 "postgres-array@npm:~2.0.0":
   version: 2.0.0
   resolution: "postgres-array@npm:2.0.0"
   checksum: 10/aff99e79714d1271fe942fec4ffa2007b755e7e7dc3d2feecae3f1ceecb86fd3637c8138037fc3d9e7ec369231eeb136843c0b25927bf1ce295245a40ef849b4
+  languageName: node
+  linkType: hard
+
+"postgres-array@npm:~3.0.1":
+  version: 3.0.4
+  resolution: "postgres-array@npm:3.0.4"
+  checksum: 10/9d0fed9f8a4674cbc31a4e568dc5d068f6e32b4b5c62deae2c4908c75303be0c5aef023fc04dfb8feaf6d63af1a17257e528ef606e8128bffe1f9d6844ad8ffa
   languageName: node
   linkType: hard
 
@@ -34345,6 +34407,23 @@ __metadata:
   peerDependencies:
     react: ">=16.0.0"
   checksum: 10/f76ea89b8b18c477eb74e9ddda2571b5c4d21142731f6733160723aa03567b17df315d7db68ffb1122c199750ece65578ecacb488559229b26db5474d6aae55b
+  languageName: node
+  linkType: hard
+
+"prisma-json-types-generator@npm:3.6.2":
+  version: 3.6.2
+  resolution: "prisma-json-types-generator@npm:3.6.2"
+  dependencies:
+    "@prisma/generator-helper": "npm:^6.16.1"
+    semver: "npm:^7.7.2"
+    tslib: "npm:^2.8.1"
+  peerDependencies:
+    "@prisma/client": ^6.14
+    prisma: ^6.14
+    typescript: ^5.9.2
+  bin:
+    prisma-json-types-generator: index.js
+  checksum: 10/bbe4d0d58046726da44106702fedc128b7dccc235e359673c9af735e5f7f3127f6dee602f3e430a181f3b4dc908bcdf231cb93e6dff7e01fedced49434ea382c
   languageName: node
   linkType: hard
 
@@ -36723,6 +36802,15 @@ __metadata:
   bin:
     semver: bin/semver.js
   checksum: 10/8dbc3168e057a38fc322af909c7f5617483c50caddba135439ff09a754b20bdd6482a5123ff543dad4affa488ecf46ec5fb56d61312ad20bb140199b88dfaea9
+  languageName: node
+  linkType: hard
+
+"semver@npm:^7.7.2":
+  version: 7.8.6
+  resolution: "semver@npm:7.8.6"
+  bin:
+    semver: bin/semver.js
+  checksum: 10/76fd62a781a9c58464e4d4b1b9c99c404063d8133fff8a0753e66b1bd826bfb720d843664e7ab1268c0fb7134d04df9f3b8788eb2f1000c509648e0eeac03921
   languageName: node
   linkType: hard
 

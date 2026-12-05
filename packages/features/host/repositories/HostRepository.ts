@@ -1,6 +1,7 @@
 import type { PrismaClient } from "@calcom/prisma";
 import { AppCategories } from "@calcom/prisma/enums";
 import { safeCredentialSelect } from "@calcom/prisma/selects/credential";
+import { jsonArrayHasSome } from "@calcom/prisma/json-array-filters";
 
 export class HostRepository {
   constructor(private prismaClient: PrismaClient) {}
@@ -68,11 +69,7 @@ export class HostRepository {
             metadata: true,
             credentials: {
               where: {
-                app: {
-                  categories: {
-                    hasSome: [AppCategories.conferencing, AppCategories.video],
-                  },
-                },
+                app: jsonArrayHasSome("categories", [AppCategories.conferencing, AppCategories.video]),
               },
               select: safeCredentialSelect,
             },
@@ -121,11 +118,7 @@ export class HostRepository {
             metadata: true,
             credentials: {
               where: {
-                app: {
-                  categories: {
-                    hasSome: [AppCategories.conferencing, AppCategories.video],
-                  },
-                },
+                app: jsonArrayHasSome("categories", [AppCategories.conferencing, AppCategories.video]),
               },
               select: safeCredentialSelect,
             },
@@ -159,8 +152,8 @@ export class HostRepository {
         ...(cursor && { userId: { gt: cursor } }),
         ...(search && {
           OR: [
-            { user: { name: { contains: search, mode: "insensitive" as const } } },
-            { user: { email: { contains: search, mode: "insensitive" as const } } },
+            { user: { name: { contains: search } } },
+            { user: { email: { contains: search } } },
           ],
         }),
       },
@@ -217,8 +210,8 @@ export class HostRepository {
         ...(userIdFilter && { userId: userIdFilter }),
         ...(search && {
           OR: [
-            { user: { name: { contains: search, mode: "insensitive" as const } } },
-            { user: { email: { contains: search, mode: "insensitive" as const } } },
+            { user: { name: { contains: search } } },
+            { user: { email: { contains: search } } },
           ],
         }),
       },
@@ -294,8 +287,8 @@ export class HostRepository {
         ...(cursor && { id: { gt: cursor } }),
         ...(search && {
           OR: [
-            { owner: { name: { contains: search, mode: "insensitive" as const } } },
-            { owner: { email: { contains: search, mode: "insensitive" as const } } },
+            { owner: { name: { contains: search } } },
+            { owner: { email: { contains: search } } },
           ],
         }),
       },
@@ -333,11 +326,7 @@ export class HostRepository {
           select: {
             credentials: {
               where: {
-                app: {
-                  categories: {
-                    hasSome: [AppCategories.conferencing, AppCategories.video],
-                  },
-                },
+                app: jsonArrayHasSome("categories", [AppCategories.conferencing, AppCategories.video]),
               },
               select: {
                 id: true,

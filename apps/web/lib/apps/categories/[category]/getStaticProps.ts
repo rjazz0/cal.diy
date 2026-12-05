@@ -1,15 +1,14 @@
 import { getAppRegistry } from "@calcom/app-store/_appRegistry";
 import prisma from "@calcom/prisma";
 import type { AppCategories } from "@calcom/prisma/enums";
+import { jsonArrayHas } from "@calcom/prisma/json-array-filters";
 
 export type CategoryDataProps = NonNullable<Awaited<ReturnType<typeof getStaticProps>>>;
 
 export const getStaticProps = async (category: AppCategories) => {
   const appQuery = await prisma.app.findMany({
     where: {
-      categories: {
-        has: category,
-      },
+      categories: jsonArrayHas(category),
       enabled: true,
     },
     select: {

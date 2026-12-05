@@ -208,25 +208,25 @@ export class FeaturesRepository implements IFeaturesRepository {
       const query = Prisma.sql`
         WITH RECURSIVE TeamHierarchy AS (
           -- Start with teams the user belongs to
-          SELECT DISTINCT t.id, t."parentId",
+          SELECT DISTINCT t.id, t.parentId,
             CASE WHEN EXISTS (
-              SELECT 1 FROM "TeamFeatures" tf
-              WHERE tf."teamId" = t.id AND tf."featureId" = ${slug} AND tf."enabled" = true
+              SELECT 1 FROM TeamFeatures tf
+              WHERE tf.teamId = t.id AND tf.featureId = ${slug} AND tf.enabled = true
             ) THEN true ELSE false END as has_feature
-          FROM "Team" t
-          INNER JOIN "Membership" m ON m."teamId" = t.id
-          WHERE m."userId" = ${userId} AND m.accepted = true
+          FROM Team t
+          INNER JOIN Membership m ON m.teamId = t.id
+          WHERE m.userId = ${userId} AND m.accepted = true
 
           UNION ALL
 
           -- Recursively get parent teams
-          SELECT DISTINCT p.id, p."parentId",
+          SELECT p.id, p.parentId,
             CASE WHEN EXISTS (
-              SELECT 1 FROM "TeamFeatures" tf
-              WHERE tf."teamId" = p.id AND tf."featureId" = ${slug} AND tf."enabled" = true
+              SELECT 1 FROM TeamFeatures tf
+              WHERE tf.teamId = p.id AND tf.featureId = ${slug} AND tf.enabled = true
             ) THEN true ELSE false END as has_feature
-          FROM "Team" p
-          INNER JOIN TeamHierarchy c ON p.id = c."parentId"
+          FROM Team p
+          INNER JOIN TeamHierarchy c ON p.id = c.parentId
           WHERE NOT c.has_feature -- Stop recursion if we found a team with the feature
         )
         SELECT 1
@@ -257,16 +257,16 @@ export class FeaturesRepository implements IFeaturesRepository {
     try {
       const query = Prisma.sql`
         SELECT 1
-        FROM "Team" t
-        INNER JOIN "Membership" m ON m."teamId" = t.id
-        WHERE m."userId" = ${userId}
+        FROM Team t
+        INNER JOIN Membership m ON m.teamId = t.id
+        WHERE m.userId = ${userId}
           AND m.accepted = true
           AND EXISTS (
             SELECT 1
-            FROM "TeamFeatures" tf
-            WHERE tf."teamId" = t.id
-              AND tf."featureId" = ${slug}
-              AND tf."enabled" = true
+            FROM TeamFeatures tf
+            WHERE tf.teamId = t.id
+              AND tf.featureId = ${slug}
+              AND tf.enabled = true
           )
         LIMIT 1;
       `;
@@ -412,24 +412,24 @@ export class FeaturesRepository implements IFeaturesRepository {
       const query = Prisma.sql`
         WITH RECURSIVE TeamHierarchy AS (
           -- Start with the initial team
-          SELECT id, "parentId",
+          SELECT id, parentId,
             CASE WHEN EXISTS (
-              SELECT 1 FROM "TeamFeatures" tf
-              WHERE tf."teamId" = id AND tf."featureId" = ${featureId} AND tf."enabled" = true
+              SELECT 1 FROM TeamFeatures tf
+              WHERE tf.teamId = id AND tf.featureId = ${featureId} AND tf.enabled = true
             ) THEN true ELSE false END as has_feature
-          FROM "Team"
+          FROM Team
           WHERE id = ${teamId}
 
           UNION ALL
 
           -- Recursively get parent teams
-          SELECT p.id, p."parentId",
+          SELECT p.id, p.parentId,
             CASE WHEN EXISTS (
-              SELECT 1 FROM "TeamFeatures" tf
-              WHERE tf."teamId" = p.id AND tf."featureId" = ${featureId} AND tf."enabled" = true
+              SELECT 1 FROM TeamFeatures tf
+              WHERE tf.teamId = p.id AND tf.featureId = ${featureId} AND tf.enabled = true
             ) THEN true ELSE false END as has_feature
-          FROM "Team" p
-          INNER JOIN TeamHierarchy c ON p.id = c."parentId"
+          FROM Team p
+          INNER JOIN TeamHierarchy c ON p.id = c.parentId
           WHERE NOT c.has_feature -- Stop recursion if we found a team with the feature
         )
         SELECT 1

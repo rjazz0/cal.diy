@@ -5,6 +5,7 @@ import type { WebhookTriggerEvents } from "@calcom/prisma/enums";
 
 import type { WebhookSubscriber } from "./dto/types";
 import { WebhookOutputMapper } from "./infrastructure/mappers/WebhookOutputMapper";
+import { jsonArrayHas } from "@calcom/prisma/json-array-filters";
 
 export type GetSubscriberOptions = {
   userId?: number | null;
@@ -64,9 +65,7 @@ const getWebhooks = async (
         { platformOAuthClientId: oAuthClientId },
       ],
       AND: {
-        eventTriggers: {
-          has: options.triggerEvent,
-        },
+        eventTriggers: jsonArrayHas(options.triggerEvent),
         active: {
           equals: true,
         },

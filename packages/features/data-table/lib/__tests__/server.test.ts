@@ -13,7 +13,7 @@ import type {
 
 describe("makeSqlCondition", () => {
   describe("Multi-select filter values", () => {
-    it("should create ANY condition for multi-select values", () => {
+    it("should create IN condition for multi-select values", () => {
       const filterValue: MultiSelectFilterValue = {
         type: ColumnFilterType.MULTI_SELECT,
         data: ["option1", "option2", "option3"],
@@ -21,7 +21,7 @@ describe("makeSqlCondition", () => {
 
       const result = makeSqlCondition(filterValue);
 
-      expect(result).toEqual(Prisma.sql`= ANY(${["option1", "option2", "option3"]})`);
+      expect(result).toEqual(Prisma.sql`IN (${Prisma.join(["option1", "option2", "option3"])})`);
     });
 
     it("should work with table alias", () => {
@@ -32,7 +32,7 @@ describe("makeSqlCondition", () => {
 
       const result = makeSqlCondition(filterValue);
 
-      expect(result).toEqual(Prisma.sql`= ANY(${[1, 2, 3]})`);
+      expect(result).toEqual(Prisma.sql`IN (${Prisma.join([1, 2, 3])})`);
     });
   });
 
@@ -91,7 +91,7 @@ describe("makeSqlCondition", () => {
 
       const result = makeSqlCondition(filterValue);
 
-      expect(result).toEqual(Prisma.sql`ILIKE ${`%test%`}`);
+      expect(result).toEqual(Prisma.sql`LIKE ${`%test%`}`);
     });
 
     it("should create not contains condition", () => {
@@ -102,7 +102,7 @@ describe("makeSqlCondition", () => {
 
       const result = makeSqlCondition(filterValue);
 
-      expect(result).toEqual(Prisma.sql`NOT ILIKE ${`%test%`}`);
+      expect(result).toEqual(Prisma.sql`NOT LIKE ${`%test%`}`);
     });
 
     it("should create starts with condition", () => {
@@ -113,7 +113,7 @@ describe("makeSqlCondition", () => {
 
       const result = makeSqlCondition(filterValue);
 
-      expect(result).toEqual(Prisma.sql`ILIKE ${`test%`}`);
+      expect(result).toEqual(Prisma.sql`LIKE ${`test%`}`);
     });
 
     it("should create ends with condition", () => {
@@ -124,7 +124,7 @@ describe("makeSqlCondition", () => {
 
       const result = makeSqlCondition(filterValue);
 
-      expect(result).toEqual(Prisma.sql`ILIKE ${`%test`}`);
+      expect(result).toEqual(Prisma.sql`LIKE ${`%test`}`);
     });
 
     it("should create is empty condition", () => {
@@ -260,7 +260,7 @@ describe("makeSqlCondition", () => {
 
       const result = makeSqlCondition(filterValue);
 
-      expect(result).toEqual(Prisma.sql`= ANY(${[]})`);
+      expect(result).toEqual(Prisma.sql`IN (NULL)`);
     });
   });
 });

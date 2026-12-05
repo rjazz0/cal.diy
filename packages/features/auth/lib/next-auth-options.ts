@@ -885,7 +885,6 @@ export const getOptions = ({
             identityProvider: idP,
             identityProviderId: {
               equals: account.providerAccountId,
-              mode: "insensitive",
             },
           },
         });
@@ -975,7 +974,6 @@ export const getOptions = ({
           where: {
             email: {
               equals: user.email,
-              mode: "insensitive",
             },
           },
           include: {

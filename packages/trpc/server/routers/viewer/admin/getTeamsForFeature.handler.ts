@@ -20,8 +20,8 @@ export const getTeamsForFeatureHandler = async ({ ctx, input }: GetTeamsOptions)
     ...(searchTerm
       ? {
           OR: [
-            { name: { contains: searchTerm, mode: "insensitive" as const } },
-            { slug: { contains: searchTerm, mode: "insensitive" as const } },
+            { name: { contains: searchTerm } },
+            { slug: { contains: searchTerm } },
           ],
         }
       : {}),

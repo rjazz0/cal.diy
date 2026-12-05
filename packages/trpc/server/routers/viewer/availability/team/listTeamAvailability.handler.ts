@@ -4,7 +4,6 @@ import type { DateRange } from "@calcom/features/schedules/lib/date-ranges";
 import { buildDateRanges } from "@calcom/features/schedules/lib/date-ranges";
 import { UserRepository } from "@calcom/features/users/repositories/UserRepository";
 import { prisma } from "@calcom/prisma";
-import { Prisma } from "@calcom/prisma/client";
 
 import { TRPCError } from "@trpc/server";
 
@@ -172,15 +171,15 @@ async function getInfoForAllTeams({ ctx, input }: GetOptions) {
 
   // Get total team count across all teams the user is in (for pagination)
 
-  const totalTeamMembers = await prisma.$queryRaw<
-    {
-      count: number;
-    }[]
-  >`SELECT COUNT(DISTINCT "userId")::integer from "Membership" WHERE "teamId" IN (${Prisma.join(teamIds)})`;
+  const distinctMembers = await prisma.membership.findMany({
+    where: { teamId: { in: teamIds } },
+    distinct: ["userId"],
+    select: { userId: true },
+  });
 
   return {
     teamMembers,
-    totalTeamMembers: totalTeamMembers[0].count,
+    totalTeamMembers: distinctMembers.length,
   };
 }
 

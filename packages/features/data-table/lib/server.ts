@@ -8,6 +8,7 @@ import {
   isNumberFilterValue,
   isDateRangeFilterValue,
 } from "./utils";
+import { jsonPath as toMySqlJsonPath } from "@calcom/prisma/json-array-filters";
 
 type MakeWhereClauseProps = {
   columnName: string;
@@ -31,7 +32,7 @@ export function makeWhereClause(props: MakeWhereClauseProps) {
   const isJson = props.json === true || (typeof props.json === "object" && props.json.path?.length > 0);
   const jsonPath = isJson && typeof props.json === "object" ? props.json.path : undefined;
 
-  const jsonPathObj = isJson && jsonPath ? { path: jsonPath } : {};
+  const jsonPathObj = isJson && jsonPath ? { path: toMySqlJsonPath(jsonPath) } : {};
   if (isMultiSelectFilterValue(filterValue)) {
     return {
       [columnName]: {
@@ -67,7 +68,7 @@ export function makeWhereClause(props: MakeWhereClauseProps) {
         return {
           [columnName]: {
             ...jsonPathObj,
-            ...(isJson ? { string_contains: operand } : { contains: operand, mode: "insensitive" }),
+            ...(isJson ? { string_contains: operand } : { contains: operand }),
           },
         };
       case "notContains":
@@ -75,7 +76,7 @@ export function makeWhereClause(props: MakeWhereClauseProps) {
           NOT: {
             [columnName]: {
               ...jsonPathObj,
-              ...(isJson ? { string_contains: operand } : { contains: operand, mode: "insensitive" }),
+              ...(isJson ? { string_contains: operand } : { contains: operand }),
             },
           },
         };
@@ -83,14 +84,14 @@ export function makeWhereClause(props: MakeWhereClauseProps) {
         return {
           [columnName]: {
             ...jsonPathObj,
-            ...(isJson ? { string_starts_with: operand } : { startsWith: operand, mode: "insensitive" }),
+            ...(isJson ? { string_starts_with: operand } : { startsWith: operand }),
           },
         };
       case "endsWith":
         return {
           [columnName]: {
             ...jsonPathObj,
-            ...(isJson ? { string_ends_with: operand } : { endsWith: operand, mode: "insensitive" }),
+            ...(isJson ? { string_ends_with: operand } : { endsWith: operand }),
           },
         };
       case "isEmpty":
@@ -182,7 +183,9 @@ export function makeWhereClause(props: MakeWhereClauseProps) {
  */
 export function makeSqlCondition(filterValue: FilterValue): Prisma.Sql | null {
   if (isMultiSelectFilterValue(filterValue)) {
-    return Prisma.sql`= ANY(${filterValue.data})`;
+    // `IN (NULL)` matches nothing, like Postgres `= ANY('{}')`; Prisma.join rejects empty lists.
+    if (filterValue.data.length === 0) return Prisma.sql`IN (NULL)`;
+    return Prisma.sql`IN (${Prisma.join(filterValue.data)})`;
   } else if (isSingleSelectFilterValue(filterValue)) {
     return Prisma.sql`= ${filterValue.data}`;
   } else if (isTextFilterValue(filterValue)) {
@@ -193,13 +196,13 @@ export function makeSqlCondition(filterValue: FilterValue): Prisma.Sql | null {
       case "notEquals":
         return Prisma.sql`!= ${operand}`;
       case "contains":
-        return Prisma.sql`ILIKE ${`%${operand}%`}`;
+        return Prisma.sql`LIKE ${`%${operand}%`}`;
       case "notContains":
-        return Prisma.sql`NOT ILIKE ${`%${operand}%`}`;
+        return Prisma.sql`NOT LIKE ${`%${operand}%`}`;
       case "startsWith":
-        return Prisma.sql`ILIKE ${`${operand}%`}`;
+        return Prisma.sql`LIKE ${`${operand}%`}`;
       case "endsWith":
-        return Prisma.sql`ILIKE ${`%${operand}`}`;
+        return Prisma.sql`LIKE ${`%${operand}`}`;
       case "isEmpty":
         return Prisma.sql`= ''`;
       case "isNotEmpty":

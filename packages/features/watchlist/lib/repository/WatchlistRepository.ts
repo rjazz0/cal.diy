@@ -100,7 +100,6 @@ export class WatchlistRepository implements IWatchlistRepository {
       ...(params.searchTerm && {
         value: {
           contains: params.searchTerm,
-          mode: "insensitive" as const,
         },
       }),
       ...(params.filters?.type && {
@@ -370,7 +369,6 @@ export class WatchlistRepository implements IWatchlistRepository {
       ...(params.searchTerm && {
         value: {
           contains: params.searchTerm,
-          mode: "insensitive" as const,
         },
       }),
       ...(params.filters?.type && {

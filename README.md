@@ -1,3 +1,6 @@
+> [!NOTE]
+> **This fork (branch `hostinger-mysql`) runs Cal.diy on MySQL / MariaDB** so it can be hosted on Hostinger web & cloud hosting (Node.js + MySQL, no PostgreSQL). See [HOSTINGER.md](./HOSTINGER.md) for what changed and how to deploy.
+
 > [!WARNING]  
 > Use at your own risk. Cal.diy is the open source community edition of Cal.com and it is intended for users who want to self-host their own Cal.diy instance. It is strictly recommended for personal, non-production use. Please review all installation and configuration steps carefully. Self-hosting requires advanced knowledge of server administration, database management, and securing sensitive data. Proceed only if you are comfortable with these responsibilities.
 

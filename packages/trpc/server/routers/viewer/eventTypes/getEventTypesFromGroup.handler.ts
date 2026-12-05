@@ -52,7 +52,7 @@ export const getEventTypesFromGroup = async ({
     const baseQueryConditions = {
       teamId: null,
       schedulingType: null,
-      ...(searchQuery ? { title: { contains: searchQuery, mode: "insensitive" as Prisma.QueryMode } } : {}),
+      ...(searchQuery ? { title: { contains: searchQuery } } : {}),
     };
 
     const [nonChildEventTypes, childEventTypes] = await Promise.all([
@@ -129,7 +129,7 @@ export const getEventTypesFromGroup = async ({
                 schedulingType: { in: filters.schedulingTypes },
               }
             : null),
-          ...(searchQuery ? { title: { contains: searchQuery, mode: "insensitive" } } : {}),
+          ...(searchQuery ? { title: { contains: searchQuery } } : {}),
         },
         orderBy: [
           {

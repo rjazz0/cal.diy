@@ -8,6 +8,7 @@ import { TRPCError } from "@trpc/server";
 
 import type { TrpcSessionUser } from "../../../types";
 import type { TToggleInputSchema } from "./toggle.schema";
+import { jsonPath } from "@calcom/prisma/json-array-filters";
 
 type ToggleOptions = {
   ctx: {
@@ -100,7 +101,7 @@ export const toggleHandler = async ({ input, ctx }: ToggleOptions) => {
       const eventTypesWithApp = await prisma.eventType.findMany({
         where: {
           metadata: {
-            path: ["apps", app.slug as string, "enabled"],
+            path: jsonPath(["apps", app.slug as string, "enabled"]),
             equals: true,
           },
         },

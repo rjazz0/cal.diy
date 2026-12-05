@@ -3,6 +3,7 @@ import { prisma } from "@calcom/prisma";
 import type { Prisma } from "@calcom/prisma/client";  
 import type { AppCategories } from "@calcom/prisma/client";
 import { credentialForCalendarServiceSelect } from "@calcom/prisma/selects/credential";
+import { jsonArrayHasSome } from "@calcom/prisma/json-array-filters";
 
 export class PrismaCredentialRepository {
     constructor(private readonly prismaClient: typeof prisma){}
@@ -18,11 +19,7 @@ export class PrismaCredentialRepository {
         const credentials = await this.prismaClient.credential.findMany({
             where: {
                 ...idToSearchObject,
-                app: {
-                    categories: {
-                        hasSome: appCategories
-                    }
-                }
+                app: jsonArrayHasSome("categories", appCategories)
             },
             select: {
                 ...credentialForCalendarServiceSelect,

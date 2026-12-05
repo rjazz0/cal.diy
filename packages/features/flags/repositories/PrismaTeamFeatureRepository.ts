@@ -186,23 +186,23 @@ export class PrismaTeamFeatureRepository implements ITeamFeatureRepository {
 
       const query = Prisma.sql`
         WITH RECURSIVE TeamHierarchy AS (
-          SELECT id, "parentId",
+          SELECT id, parentId,
             CASE WHEN EXISTS (
-              SELECT 1 FROM "TeamFeatures" tf
-              WHERE tf."teamId" = id AND tf."featureId" = ${featureId} AND tf."enabled" = true
+              SELECT 1 FROM TeamFeatures tf
+              WHERE tf.teamId = id AND tf.featureId = ${featureId} AND tf.enabled = true
             ) THEN true ELSE false END as has_feature
-          FROM "Team"
+          FROM Team
           WHERE id = ${teamId}
 
           UNION ALL
 
-          SELECT p.id, p."parentId",
+          SELECT p.id, p.parentId,
             CASE WHEN EXISTS (
-              SELECT 1 FROM "TeamFeatures" tf
-              WHERE tf."teamId" = p.id AND tf."featureId" = ${featureId} AND tf."enabled" = true
+              SELECT 1 FROM TeamFeatures tf
+              WHERE tf.teamId = p.id AND tf.featureId = ${featureId} AND tf.enabled = true
             ) THEN true ELSE false END as has_feature
-          FROM "Team" p
-          INNER JOIN TeamHierarchy c ON p.id = c."parentId"
+          FROM Team p
+          INNER JOIN TeamHierarchy c ON p.id = c.parentId
           WHERE NOT c.has_feature
         )
         SELECT 1

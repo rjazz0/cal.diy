@@ -6,6 +6,7 @@ import { AppCategories } from "@calcom/prisma/enums";
 
 import type { TrpcSessionUser } from "../../../types";
 import type { TListLocalInputSchema } from "./listLocal.schema";
+import { jsonArrayHas } from "@calcom/prisma/json-array-filters";
 
 type ListLocalOptions = {
   ctx: {
@@ -22,9 +23,7 @@ export const listLocalHandler = async ({ ctx, input }: ListLocalOptions) => {
 
   const dbApps = await prisma.app.findMany({
     where: {
-      categories: {
-        has: AppCategories[category as keyof typeof AppCategories],
-      },
+      categories: jsonArrayHas(AppCategories[category as keyof typeof AppCategories]),
     },
     select: {
       slug: true,

@@ -2,18 +2,21 @@
 // Learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DATABASE_DIRECT_URL")
+  provider = "mysql"
+  url      = env("DATABASE_URL")
 }
 
 generator client {
   provider            = "prisma-client"
-  previewFeatures     = ["views"]
   output              = "./generated/prisma"
   engineType          = "client"
   moduleFormat        = "cjs"
   importFileExtension = ""
+}
+
+generator json {
+  provider = "prisma-json-types-generator"
+  allowAny = true
 }
 
 generator zod {
@@ -102,12 +105,12 @@ model HostLocation {
   userId       Int
   eventTypeId  Int
   host         Host        @relation(fields: [userId, eventTypeId], references: [userId, eventTypeId], onDelete: Cascade)
-  type         String
+  type         String      @db.Text
   credentialId Int?
   credential   Credential? @relation(fields: [credentialId], references: [id], onDelete: SetNull)
-  link         String?
-  address      String?
-  phoneNumber  String?
+  link         String?     @db.Text
+  address      String?     @db.Text
+  phoneNumber  String?     @db.Text
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
 
@@ -124,7 +127,7 @@ model CalVideoSettings {
   disableRecordingForGuests            Boolean  @default(false)
   enableAutomaticTranscription         Boolean  @default(false)
   enableAutomaticRecordingForOrganizer Boolean  @default(false)
-  redirectUrlOnExit                    String?
+  redirectUrlOnExit                    String?  @db.Text
   disableTranscriptionForGuests        Boolean  @default(false)
   disableTranscriptionForOrganizer     Boolean  @default(false)
   requireEmailForGuests                Boolean  @default(false)
@@ -136,7 +139,7 @@ model VideoCallGuest {
   id         String    @id @default(uuid())
   bookingUid String
   email      String
-  name       String
+  name       String    @db.Text
   joinedAt   DateTime?
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt
@@ -156,11 +159,11 @@ enum CancellationReasonRequirement {
 model EventType {
   id                Int     @id @default(autoincrement())
   /// @zod.string.min(1)
-  title             String
+  title             String  @db.Text
   /// @zod.import(["import { eventTypeSlug } from '../../zod-utils'"]).custom.use(eventTypeSlug)
   slug              String
-  description       String?
-  interfaceLanguage String?
+  description       String? @db.Text
+  interfaceLanguage String? @db.Text
   position          Int     @default(0)
   /// @zod.import(["import { eventTypeLocations } from '../../zod-utils'"]).custom.use(eventTypeLocations)
   locations         Json?
@@ -185,14 +188,14 @@ model EventType {
   webhooks                           Webhook[]
   destinationCalendar                DestinationCalendar?
   useEventLevelSelectedCalendars     Boolean                @default(false)
-  eventName                          String?
+  eventName                          String?                @db.Text
   customInputs                       EventTypeCustomInput[]
   parentId                           Int?
   parent                             EventType?             @relation("managed_eventtype", fields: [parentId], references: [id], onDelete: Cascade)
   children                           EventType[]            @relation("managed_eventtype")
   /// @zod.import(["import { eventTypeBookingFields } from '../../zod-utils'"]).custom.use(eventTypeBookingFields)
   bookingFields                      Json?
-  timeZone                           String?
+  timeZone                           String?                @db.Text
   periodType                         PeriodType             @default(UNLIMITED)
   /// @zod.import(["import { coerceToDate } from '../../zod-utils'"]).custom.use(coerceToDate)
   periodStartDate                    DateTime?
@@ -201,7 +204,7 @@ model EventType {
   periodDays                         Int?
   periodCountCalendarDays            Boolean?
   lockTimeZoneToggleOnBookingPage    Boolean                @default(false)
-  lockedTimeZone                     String?
+  lockedTimeZone                     String?                @db.Text
   requiresConfirmation               Boolean                @default(false)
   requiresConfirmationWillBlockSlot  Boolean                @default(false)
   requiresConfirmationForFreeEmail   Boolean                @default(false)
@@ -235,12 +238,12 @@ model EventType {
   // price is deprecated. It has now moved to metadata.apps.stripe.price. Plan to drop this column.
   price                                    Int                    @default(0)
   // currency is deprecated. It has now moved to metadata.apps.stripe.currency. Plan to drop this column.
-  currency                                 String                 @default("usd")
+  currency                                 String                 @default("usd") @db.VarChar(255)
   slotInterval                             Int?
   /// @zod.import(["import { EventTypeMetaDataSchema } from '../../zod-utils'"]).custom.use(EventTypeMetaDataSchema)
   metadata                                 Json?
   /// @zod.import(["import { successRedirectUrl } from '../../zod-utils'"]).custom.use(successRedirectUrl)
-  successRedirectUrl                       String?
+  successRedirectUrl                       String?                @db.Text
   forwardParamsSuccessRedirect             Boolean?               @default(true)
   /// @zod.import(["import { intervalLimitsType } from '../../zod-utils'"]).custom.use(intervalLimitsType)
   bookingLimits                            Json?
@@ -250,7 +253,8 @@ model EventType {
   instantMeetingExpiryTimeOffsetInSeconds  Int                    @default(90)
   instantMeetingScheduleId                 Int?
   instantMeetingSchedule                   Schedule?              @relation("InstantMeetingSchedule", fields: [instantMeetingScheduleId], references: [id])
-  instantMeetingParameters                 String[]
+  /// ![string[]]
+  instantMeetingParameters                 Json                   @default("[]") // String[] stored as a JSON array (MySQL has no array columns)
   assignAllTeamMembers                     Boolean                @default(false)
   // It is applicable only when assignAllTeamMembers is true and it filters out all the team members using rrSegmentQueryValue
   assignRRMembersUsingSegment              Boolean                @default(false)
@@ -267,7 +271,7 @@ model EventType {
   maxActiveBookingsPerBooker               Int?
   maxActiveBookingPerBookerOfferReschedule Boolean                @default(false)
   /// @zod.import(["import { emailSchema } from '../../zod-utils'"]).custom.use(emailSchema)
-  customReplyToEmail                       String?
+  customReplyToEmail                       String?                @db.Text
   calVideoSettings                         CalVideoSettings?
 
   /// @zod.import(["import { eventTypeColor } from '../../zod-utils'"]).custom.use(eventTypeColor)
@@ -308,9 +312,9 @@ model EventType {
 model Credential {
   id           Int     @id @default(autoincrement())
   // @@type is deprecated
-  type         String
+  type         String  @db.Text
   key          Json
-  encryptedKey String?
+  encryptedKey String? @db.Text
   user         User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId       Int?
   team         Team?   @relation(fields: [teamId], references: [id], onDelete: Cascade)
@@ -321,7 +325,7 @@ model Credential {
 
   // paid apps
   subscriptionId    String?
-  paymentStatus     String?
+  paymentStatus     String? @db.Text
   billingCycleStart Int?
 
   destinationCalendars      DestinationCalendar[]
@@ -350,10 +354,10 @@ enum IdentityProvider {
 
 model DestinationCalendar {
   id                     Int                   @id @default(autoincrement())
-  integration            String
-  externalId             String
+  integration            String                @db.Text
+  externalId             String                @db.Text
   /// @zod.import(["import { emailSchema } from '../../zod-utils'"]).custom.use(emailSchema)
-  primaryEmail           String?
+  primaryEmail           String?               @db.Text
   user                   User?                 @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId                 Int?                  @unique
   booking                Booking[]
@@ -379,7 +383,7 @@ enum UserPermissionRole {
 
 // It holds the password of a User, separate from the User model to avoid leaking the password hash
 model UserPassword {
-  hash   String
+  hash   String @db.Text
   userId Int    @unique
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -388,10 +392,10 @@ model TravelSchedule {
   id           Int       @id @default(autoincrement())
   userId       Int
   user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  timeZone     String
+  timeZone     String    @db.Text
   startDate    DateTime
   endDate      DateTime?
-  prevTimeZone String?
+  prevTimeZone String?   @db.Text
 
   @@index([startDate])
   @@index([endDate])
@@ -400,23 +404,23 @@ model TravelSchedule {
 // It holds Personal Profiles of a User plus it has email, password and other core things..
 model User {
   id                  Int                  @id @default(autoincrement())
-  uuid                String               @unique @default(uuid()) @db.Uuid
+  uuid                String               @unique @default(uuid()) @db.Char(36)
   username            String?
-  name                String?
+  name                String?              @db.Text
   /// @zod.import(["import { emailSchema } from '../../zod-utils'"]).custom.use(emailSchema)
   email               String
   emailVerified       DateTime?
   password            UserPassword?
-  bio                 String?
-  avatarUrl           String?
-  timeZone            String               @default("Europe/London")
+  bio                 String?              @db.Text
+  avatarUrl           String?              @db.Text
+  timeZone            String               @default("Europe/London") @db.VarChar(255)
   travelSchedules     TravelSchedule[]
-  weekStart           String               @default("Sunday")
+  weekStart           String               @default("Sunday") @db.VarChar(255)
   bufferTime          Int                  @default(0)
   hideBranding        Boolean              @default(false)
   // TODO: should be renamed since it only affects the booking page
-  theme               String?
-  appTheme            String?
+  theme               String?              @db.Text
+  appTheme            String?              @db.Text
   createdDate         DateTime             @default(now()) @map(name: "created")
   trialEndsAt         DateTime?
   lastActiveAt        DateTime?
@@ -428,18 +432,18 @@ model User {
   defaultScheduleId   Int?
   selectedCalendars   SelectedCalendar[]
   completedOnboarding Boolean              @default(false)
-  locale              String?
+  locale              String?              @db.Text
   timeFormat          Int?                 @default(12)
-  twoFactorSecret     String?
+  twoFactorSecret     String?              @db.Text
   twoFactorEnabled    Boolean              @default(false)
-  backupCodes         String?
+  backupCodes         String?              @db.Text
   identityProvider    IdentityProvider     @default(CAL)
   identityProviderId  String?
   availability        Availability[]
   invitedTo           Int?
   webhooks            Webhook[]
-  brandColor          String?
-  darkBrandColor      String?
+  brandColor          String?              @db.Text
+  darkBrandColor      String?              @db.Text
   // the location where the events will end up
   destinationCalendar DestinationCalendar?
   // participate in dynamic group booking or not
@@ -487,7 +491,7 @@ model User {
   smsLockState                   SMSLockState                  @default(UNLOCKED)
   smsLockReviewedByAdmin         Boolean                       @default(false)
   NotificationsSubscriptions     NotificationsSubscriptions[]
-  referralLinkId                 String?
+  referralLinkId                 String?                       @db.Text
   features                       UserFeatures[]
   reassignedBookings             Booking[]                     @relation("reassignByUser")
   createdAttributeToUsers        AttributeToUser[]             @relation("createdBy")
@@ -525,9 +529,9 @@ model NotificationsSubscriptions {
   id           Int    @id @default(autoincrement())
   userId       Int
   user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  subscription String
+  subscription String @db.Text
 
-  @@index([userId, subscription])
+  @@index([userId, subscription(length: 191)])
 }
 
 // It holds Organization Profiles as well as User Profiles for users that have been added to an organization
@@ -557,16 +561,16 @@ model Profile {
 model Team {
   id                     Int                     @id @default(autoincrement())
   /// @zod.string.min(1)
-  name                   String
+  name                   String                  @db.Text
   // It is unique across teams and organizations. We don't have a strong reason for organization and team slug to be conflicting, could be fixed.
   // Sub-teams could have same slug across different organizations but not within the same organization.
   /// @zod.string.min(1)
   slug                   String?
-  logoUrl                String?
-  calVideoLogo           String?
-  appLogo                String?
-  appIconLogo            String?
-  bio                    String?
+  logoUrl                String?                 @db.Text
+  calVideoLogo           String?                 @db.Text
+  appLogo                String?                 @db.Text
+  appIconLogo            String?                 @db.Text
+  bio                    String?                 @db.Text
   hideBranding           Boolean                 @default(false)
   hideTeamProfileLink    Boolean                 @default(false)
   isPrivate              Boolean                 @default(false)
@@ -576,14 +580,14 @@ model Team {
   createdAt              DateTime                @default(now())
   /// @zod.import(["import { teamMetadataSchema } from '../../zod-utils'"]).custom.use(teamMetadataSchema)
   metadata               Json?
-  theme                  String?
+  theme                  String?                 @db.Text
   rrResetInterval        RRResetInterval?        @default(MONTH)
   rrTimestampBasis       RRTimestampBasis        @default(CREATED_AT)
-  brandColor             String?
-  darkBrandColor         String?
+  brandColor             String?                 @db.Text
+  darkBrandColor         String?                 @db.Text
   verifiedNumbers        VerifiedNumber[]
   verifiedEmails         VerifiedEmail[]
-  bannerUrl              String?
+  bannerUrl              String?                 @db.Text
   parentId               Int?
   parent                 Team?                   @relation("organization", fields: [parentId], references: [id], onDelete: Cascade)
   children               Team[]                  @relation("organization")
@@ -591,8 +595,8 @@ model Team {
   inviteTokens           VerificationToken[]
   webhooks               Webhook[]
   timeFormat             Int?
-  timeZone               String                  @default("Europe/London")
-  weekStart              String                  @default("Sunday")
+  timeZone               String                  @default("Europe/London") @db.VarChar(255)
+  weekStart              String                  @default("Sunday") @db.VarChar(255)
   apiKeys                ApiKey[]
   credentials            Credential[]
   accessCodes            AccessCode[]
@@ -685,10 +689,10 @@ model CreditExpenseLog {
   credits         Int?
   creditType      CreditType
   date            DateTime
-  smsSid          String?
+  smsSid          String?          @db.Text
   smsSegments     Int?
-  phoneNumber     String?
-  email           String?
+  phoneNumber     String?          @db.Text
+  email           String?          @db.Text
   callDuration    Int?
   creditFor       CreditUsageType?
   externalRef     String?          @unique
@@ -710,7 +714,7 @@ model OrganizationSettings {
   isOrganizationVerified              Boolean    @default(false)
   // It is a domain e.g "acme.com". Any email with this domain might be auto-accepted
   // Also, it is the domain to which the organization profile is redirected.
-  orgAutoAcceptEmail                  String
+  orgAutoAcceptEmail                  String     @db.Text
   lockEventTypeCreationForUsers       Boolean    @default(false)
   adminGetsNoSlotsNotification        Boolean    @default(false)
   // It decides if instance ADMIN has reviewed the organization or not.
@@ -804,13 +808,13 @@ model BookingReference {
   type                       String
   /// @zod.string.min(1)
   uid                        String
-  meetingId                  String?
-  thirdPartyRecurringEventId String?
-  meetingPassword            String?
-  meetingUrl                 String?
+  meetingId                  String?  @db.Text
+  thirdPartyRecurringEventId String?  @db.Text
+  meetingPassword            String?  @db.Text
+  meetingUrl                 String?  @db.Text
   booking                    Booking? @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   bookingId                  Int?
-  externalCalendarId         String?
+  externalCalendarId         String?  @db.Text
   deleted                    Boolean?
 
   credential             Credential?           @relation(fields: [credentialId], references: [id], onDelete: SetNull)
@@ -826,10 +830,10 @@ model BookingReference {
 model Attendee {
   id          Int          @id @default(autoincrement())
   email       String
-  name        String
-  timeZone    String
-  phoneNumber String?
-  locale      String?      @default("en")
+  name        String       @db.Text
+  timeZone    String       @db.Text
+  phoneNumber String?      @db.Text
+  locale      String?      @default("en") @db.VarChar(255)
   booking     Booking?     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   bookingId   Int?
   bookingSeat BookingSeat?
@@ -857,19 +861,19 @@ model Booking {
   userId                 Int?
   // User's email at the time of booking
   /// @zod.import(["import { emailSchema } from '../../zod-utils'"]).custom.use(emailSchema)
-  userPrimaryEmail       String?
+  userPrimaryEmail       String?                    @db.Text
   references             BookingReference[]
   eventType              EventType?                 @relation(fields: [eventTypeId], references: [id])
   eventTypeId            Int?
-  title                  String
-  description            String?
+  title                  String                     @db.Text
+  description            String?                    @db.Text
   customInputs           Json?
   /// @zod.import(["import { bookingResponses } from '../../zod-utils'"]).custom.use(bookingResponses)
   responses              Json?
   startTime              DateTime
   endTime                DateTime
   attendees              Attendee[]
-  location               String?
+  location               String?                    @db.Text
   createdAt              DateTime                   @default(now())
   updatedAt              DateTime?                  @updatedAt
   status                 BookingStatus              @default(ACCEPTED)
@@ -877,34 +881,35 @@ model Booking {
   payment                Payment[]
   destinationCalendar    DestinationCalendar?       @relation(fields: [destinationCalendarId], references: [id])
   destinationCalendarId  Int?
-  cancellationReason     String?
-  rejectionReason        String?
-  reassignReason         String?
+  cancellationReason     String?                    @db.Text
+  rejectionReason        String?                    @db.Text
+  reassignReason         String?                    @db.Text
   reassignBy             User?                      @relation("reassignByUser", fields: [reassignById], references: [id])
   reassignById           Int?
-  dynamicEventSlugRef    String?
-  dynamicGroupSlugRef    String?
+  dynamicEventSlugRef    String?                    @db.Text
+  dynamicGroupSlugRef    String?                    @db.Text
   rescheduled            Boolean?
   fromReschedule         String?
   recurringEventId       String?
-  smsReminderNumber      String?
-  scheduledJobs          String[] // scheduledJobs is deprecated, please use scheduledTriggers instead
+  smsReminderNumber      String?                    @db.Text
+  /// ![string[]]
+  scheduledJobs          Json                       @default("[]") // String[] stored as a JSON array (MySQL has no array columns)
   seatsReferences        BookingSeat[]
   /// @zod.import(["import { bookingMetadataSchema } from '../../zod-utils'"]).custom.use(bookingMetadataSchema)
   metadata               Json?
   isRecorded             Boolean                    @default(false)
-  iCalUID                String?                    @default("")
+  iCalUID                String?                    @default("") @db.VarChar(255)
   iCalSequence           Int                        @default(0)
   instantMeetingToken    InstantMeetingToken?
   rating                 Int?
-  ratingFeedback         String?
+  ratingFeedback         String?                    @db.Text
   noShowHost             Boolean?                   @default(false)
   scheduledTriggers      WebhookScheduledTriggers[]
   oneTimePassword        String?                    @unique @default(uuid())
   /// @zod.import(["import { emailSchema } from '../../zod-utils'"]).custom.use(emailSchema)
-  cancelledBy            String?
+  cancelledBy            String?                    @db.Text
   /// @zod.import(["import { emailSchema } from '../../zod-utils'"]).custom.use(emailSchema)
-  rescheduledBy          String?
+  rescheduledBy          String?                    @db.Text
   assignmentReason       AssignmentReason[]
   internalNote           BookingInternalNote[]
   creationSource         CreationSource?
@@ -933,11 +938,11 @@ model Tracking {
   id           Int     @id @default(autoincrement())
   bookingId    Int
   booking      Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
-  utm_source   String?
-  utm_medium   String?
-  utm_campaign String?
-  utm_term     String?
-  utm_content  String?
+  utm_source   String? @db.Text
+  utm_medium   String? @db.Text
+  utm_campaign String? @db.Text
+  utm_term     String? @db.Text
+  utm_content  String? @db.Text
 
   @@unique([bookingId])
 }
@@ -949,8 +954,8 @@ model Schedule {
   eventType            EventType[]
   instantMeetingEvents EventType[]    @relation("InstantMeetingSchedule")
   restrictionSchedule  EventType[]    @relation("restrictionSchedule")
-  name                 String
-  timeZone             String?
+  name                 String         @db.Text
+  timeZone             String?        @db.Text
   availability         Availability[]
   Host                 Host[]
 
@@ -963,7 +968,8 @@ model Availability {
   userId      Int?
   eventType   EventType? @relation(fields: [eventTypeId], references: [id])
   eventTypeId Int?
-  days        Int[]
+  /// ![number[]]
+  days        Json       @default("[]") // Int[] stored as a JSON array (MySQL has no array columns)
   startTime   DateTime   @db.Time
   endTime     DateTime   @db.Time
   date        DateTime?  @db.Date
@@ -980,7 +986,7 @@ model SelectedCalendar {
   user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId          Int
   integration     String
-  externalId      String
+  externalId      String      @db.VarChar(512)
   credential      Credential? @relation(fields: [credentialId], references: [id], onDelete: Cascade)
   credentialId    Int?
   createdAt       DateTime?   @default(now())
@@ -990,29 +996,29 @@ model SelectedCalendar {
   googleChannelId String?
 
   // @deprecated use channelKind instead
-  googleChannelKind String?
+  googleChannelKind String? @db.Text
 
   // @deprecated use channelResourceId instead
-  googleChannelResourceId String?
+  googleChannelResourceId String? @db.Text
 
   // @deprecated use channelResourceUri instead
-  googleChannelResourceUri String?
+  googleChannelResourceUri String? @db.Text
 
   // @deprecated use channelExpoiration instead
   googleChannelExpiration String?
 
   // Used to identify a watched calendar
   channelId          String?
-  channelKind        String?
-  channelResourceId  String?
-  channelResourceUri String?
+  channelKind        String?   @db.Text
+  channelResourceId  String?   @db.Text
+  channelResourceUri String?   @db.Text
   channelExpiration  DateTime? @db.Timestamp(3)
 
   // Used to calendar cache and sync
   syncSubscribedAt         DateTime? @db.Timestamp(3)
   syncSubscribedErrorAt    DateTime? @db.Timestamp(3)
   syncSubscribedErrorCount Int       @default(0)
-  syncToken                String?
+  syncToken                String?   @db.Text
   syncedAt                 DateTime?
   syncErrorAt              DateTime?
   syncErrorCount           Int?      @default(0)
@@ -1020,7 +1026,7 @@ model SelectedCalendar {
   delegationCredential   DelegationCredential? @relation(fields: [delegationCredentialId], references: [id], onDelete: Cascade)
   delegationCredentialId String?
 
-  error           String?
+  error           String?   @db.Text
   lastErrorAt     DateTime?
   watchAttempts   Int       @default(0)
   unwatchAttempts Int       @default(0)
@@ -1042,8 +1048,8 @@ model SelectedCalendar {
   @@index([credentialId])
   @@index([channelId])
   // Composite indices to optimize calendar-cache queries
-  @@index([integration, googleChannelExpiration, error, watchAttempts, maxAttempts], name: "SelectedCalendar_watch_idx")
-  @@index([integration, googleChannelExpiration, error, unwatchAttempts, maxAttempts], name: "SelectedCalendar_unwatch_idx")
+  @@index([integration, googleChannelExpiration, error(length: 100), watchAttempts, maxAttempts], name: "SelectedCalendar_watch_idx")
+  @@index([integration, googleChannelExpiration, error(length: 100), unwatchAttempts, maxAttempts], name: "SelectedCalendar_unwatch_idx")
 }
 
 enum EventTypeCustomInputType {
@@ -1059,12 +1065,12 @@ model EventTypeCustomInput {
   id          Int                      @id @default(autoincrement())
   eventTypeId Int
   eventType   EventType                @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
-  label       String
+  label       String                   @db.Text
   type        EventTypeCustomInputType
   /// @zod.import(["import { customInputOptionSchema } from '../../zod-utils'"]).custom.use(customInputOptionSchema)
   options     Json?
   required    Boolean
-  placeholder String                   @default("")
+  placeholder String                   @default("") @db.VarChar(255)
 
   @@index([eventTypeId])
 }
@@ -1073,7 +1079,7 @@ model ResetPasswordRequest {
   id        String   @id @default(cuid())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  email     String
+  email     String   @db.Text
   expires   DateTime
 }
 
@@ -1101,7 +1107,7 @@ model Payment {
   booking       Booking?       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   amount        Int
   fee           Int
-  currency      String
+  currency      String         @db.Text
   success       Boolean
   refunded      Boolean
   data          Json
@@ -1146,23 +1152,24 @@ model Webhook {
   eventTypeId           Int?
   platformOAuthClientId String?
   /// @zod.string.url()
-  subscriberUrl         String
-  payloadTemplate       String?
+  subscriberUrl         String                     @db.VarChar(512)
+  payloadTemplate       String?                    @db.Text
   createdAt             DateTime                   @default(now())
   active                Boolean                    @default(true)
-  eventTriggers         WebhookTriggerEvents[]
+  /// ![import("../enums").WebhookTriggerEvents[]]
+  eventTriggers         Json                       @default("[]") // WebhookTriggerEvents[] stored as a JSON array (MySQL has no array columns)
   user                  User?                      @relation(fields: [userId], references: [id], onDelete: Cascade)
   team                  Team?                      @relation(fields: [teamId], references: [id], onDelete: Cascade)
   eventType             EventType?                 @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
   platformOAuthClient   PlatformOAuthClient?       @relation(fields: [platformOAuthClientId], references: [id], onDelete: Cascade)
   app                   App?                       @relation(fields: [appId], references: [slug], onDelete: Cascade)
   appId                 String?
-  secret                String?
+  secret                String?                    @db.Text
   platform              Boolean                    @default(false)
   scheduledTriggers     WebhookScheduledTriggers[]
   time                  Int?
   timeUnit              TimeUnit?
-  version               String                     @default("2021-10-20")
+  version               String                     @default("2021-10-20") @db.VarChar(255)
 
   @@unique([userId, subscriberUrl], name: "courseIdentifier")
   @@unique([platformOAuthClientId, subscriberUrl], name: "oauthclientwebhook")
@@ -1173,7 +1180,7 @@ model ApiKey {
   id         String      @id @unique @default(cuid())
   userId     Int
   teamId     Int?
-  note       String?
+  note       String?     @db.Text
   createdAt  DateTime    @default(now())
   expiresAt  DateTime?
   lastUsedAt DateTime?
@@ -1189,7 +1196,7 @@ model ApiKey {
 
 model RateLimit {
   id            String   @id @default(uuid())
-  name          String
+  name          String   @db.Text
   apiKeyId      String
   ttl           Int
   limit         Int
@@ -1220,14 +1227,14 @@ model Account {
   type              String
   provider          String
   providerAccountId String
-  providerEmail     String?
+  providerEmail     String? @db.Text
   refresh_token     String? @db.Text
   access_token      String? @db.Text
   expires_at        Int?
-  token_type        String?
-  scope             String?
+  token_type        String? @db.Text
+  scope             String? @db.Text
   id_token          String? @db.Text
-  session_state     String?
+  session_state     String? @db.Text
 
   user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -1262,20 +1269,21 @@ enum AppCategories {
 
 model App {
   // The slug for the app store public page inside `/apps/[slug]`
-  slug        String          @id @unique
+  slug        String       @id @unique
   // The directory name for `/packages/app-store/[dirName]`
-  dirName     String          @unique
+  dirName     String       @unique
   // Needed API Keys
   keys        Json?
   // One or multiple categories to which this app belongs
-  categories  AppCategories[]
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
+  /// ![import("../enums").AppCategories[]]
+  categories  Json         @default("[]") // AppCategories[] stored as a JSON array (MySQL has no array columns)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
   credentials Credential[]
   payments    Payment[]
   Webhook     Webhook[]
   ApiKey      ApiKey[]
-  enabled     Boolean         @default(false)
+  enabled     Boolean      @default(false)
 
   @@index([enabled])
 }
@@ -1286,7 +1294,7 @@ model Feedback {
   userId  Int
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   rating  String
-  comment String?
+  comment String?  @db.Text
 
   @@index([userId])
   @@index([rating])
@@ -1295,12 +1303,12 @@ model Feedback {
 model Deployment {
   /// This is a single row table, so we use a fixed id
   id                      Int       @id @default(1)
-  logo                    String?
+  logo                    String?   @db.Text
   /// @zod.import(["import { DeploymentTheme } from '../../zod-utils'"]).custom.use(DeploymentTheme)
   theme                   Json?
-  licenseKey              String?
+  licenseKey              String?   @db.Text
   // We encrypt the signature token in the deployment table with the current calendso encryption key
-  signatureTokenEncrypted String?
+  signatureTokenEncrypted String?   @db.Text
   agreedLicenseAt         DateTime?
 }
 
@@ -1312,13 +1320,13 @@ enum TimeUnit {
 
 model WebhookScheduledTriggers {
   id            Int       @id @default(autoincrement())
-  jobName       String? // jobName is deprecated, not needed when webhook and booking is set
-  subscriberUrl String
-  payload       String
+  jobName       String?   @db.Text // jobName is deprecated, not needed when webhook and booking is set
+  subscriberUrl String    @db.Text
+  payload       String    @db.Text
   startAfter    DateTime
   retryCount    Int       @default(0)
   createdAt     DateTime? @default(now())
-  appId         String?
+  appId         String?   @db.Text
   webhookId     String?
   webhook       Webhook?  @relation(fields: [webhookId], references: [id], onDelete: Cascade)
   bookingId     Int?
@@ -1348,7 +1356,7 @@ model VerifiedNumber {
   user        User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
   teamId      Int?
   team        Team?  @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  phoneNumber String
+  phoneNumber String @db.Text
 
   @@index([userId])
   @@index([teamId])
@@ -1360,7 +1368,7 @@ model VerifiedEmail {
   user   User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
   teamId Int?
   team   Team?  @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  email  String
+  email  String @db.Text
 
   @@index([userId])
   @@index([teamId])
@@ -1372,7 +1380,7 @@ model Feature {
   // If the feature is currently enabled
   enabled     Boolean        @default(false)
   // A short description of the feature
-  description String?
+  description String?        @db.Text
   // The type of feature flag
   type        FeatureType?   @default(RELEASE)
   // If the flag is considered stale
@@ -1395,7 +1403,7 @@ model UserFeatures {
   featureId  String
   enabled    Boolean
   assignedAt DateTime @default(now())
-  assignedBy String
+  assignedBy String   @db.Text
   updatedAt  DateTime @updatedAt
 
   @@id([userId, featureId])
@@ -1409,7 +1417,7 @@ model TeamFeatures {
   featureId  String
   enabled    Boolean
   assignedAt DateTime @default(now())
-  assignedBy String
+  assignedBy String   @db.Text
   updatedAt  DateTime @updatedAt
 
   @@id([teamId, featureId])
@@ -1460,14 +1468,14 @@ enum OAuthClientStatus {
 
 model OAuthClient {
   clientId        String            @id @unique
-  redirectUri     String
-  clientSecret    String?
+  redirectUri     String            @db.Text
+  clientSecret    String?           @db.Text
   clientType      OAuthClientType   @default(CONFIDENTIAL)
-  name            String
-  purpose         String?
-  logo            String?
-  websiteUrl      String?
-  rejectionReason String?
+  name            String            @db.Text
+  purpose         String?           @db.Text
+  logo            String?           @db.Text
+  websiteUrl      String?           @db.Text
+  rejectionReason String?           @db.Text
   isTrusted       Boolean           @default(false)
   accessCodes     AccessCode[]
   status          OAuthClientStatus @default(APPROVED)
@@ -1479,18 +1487,19 @@ model OAuthClient {
 }
 
 model AccessCode {
-  id                  Int           @id @default(autoincrement())
-  code                String
+  id                  Int          @id @default(autoincrement())
+  code                String       @db.Text
   clientId            String?
-  client              OAuthClient?  @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  client              OAuthClient? @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
   expiresAt           DateTime
-  scopes              AccessScope[]
+  /// ![import("../enums").AccessScope[]]
+  scopes              Json         @default("[]") // AccessScope[] stored as a JSON array (MySQL has no array columns)
   userId              Int?
-  user                User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user                User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
   teamId              Int?
-  team                Team?         @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  codeChallenge       String?
-  codeChallengeMethod String?       @default("S256")
+  team                Team?        @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  codeChallenge       String?      @db.Text
+  codeChallengeMethod String?      @default("S256") @db.VarChar(255)
 }
 
 enum AccessScope {
@@ -1498,105 +1507,12 @@ enum AccessScope {
   READ_PROFILE
 }
 
-view BookingTimeStatus {
-  id             Int            @unique
-  uid            String?
-  eventTypeId    Int?
-  title          String?
-  description    String?
-  startTime      DateTime?
-  endTime        DateTime?
-  createdAt      DateTime?
-  location       String?
-  paid           Boolean?
-  status         BookingStatus?
-  rescheduled    Boolean?
-  userId         Int?
-  teamId         Int?
-  eventLength    Int?
-  timeStatus     String?
-  eventParentId  Int?
-  userEmail      String?
-  username       String?
-  ratingFeedback String?
-  rating         Int?
-  noShowHost     Boolean?
-  isTeamBooking  Boolean
-}
-
-model BookingDenormalized {
-  id             Int           @id @unique
-  uid            String
-  eventTypeId    Int?
-  title          String
-  description    String?
-  startTime      DateTime
-  endTime        DateTime
-  createdAt      DateTime
-  updatedAt      DateTime?
-  location       String?
-  paid           Boolean
-  status         BookingStatus
-  rescheduled    Boolean?
-  userId         Int?
-  teamId         Int?
-  eventLength    Int?
-  eventParentId  Int?
-  userEmail      String?
-  userName       String?
-  userUsername   String?
-  ratingFeedback String?
-  rating         Int?
-  noShowHost     Boolean?
-  isTeamBooking  Boolean
-
-  @@index([userId])
-  @@index([createdAt])
-  @@index([eventTypeId])
-  @@index([eventParentId])
-  @@index([teamId])
-  @@index([startTime])
-  @@index([endTime])
-  @@index([status])
-  @@index([teamId, isTeamBooking])
-  @@index([userId, isTeamBooking])
-  @@index([startTime, endTime])
-}
-
-view BookingTimeStatusDenormalized {
-  id             Int           @unique
-  uid            String
-  eventTypeId    Int?
-  title          String
-  description    String?
-  startTime      DateTime
-  endTime        DateTime
-  createdAt      DateTime
-  updatedAt      DateTime?
-  location       String?
-  paid           Boolean
-  status         BookingStatus
-  rescheduled    Boolean?
-  userId         Int?
-  teamId         Int?
-  eventLength    Int?
-  eventParentId  Int?
-  userEmail      String?
-  userName       String?
-  userUsername   String?
-  ratingFeedback String?
-  rating         Int?
-  noShowHost     Boolean?
-  isTeamBooking  Boolean
-  timeStatus     String? // this is the addition on top of BookingDenormalized
-}
-
 model CalendarCache {
   // To be made required in a followup
-  id String? @default(uuid())
+  id String? @default(uuid()) @db.VarChar(255)
 
   // The key would be the unique URL that is requested by the user
-  key          String
+  key          String      @db.VarChar(512)
   value        Json
   expiresAt    DateTime
   // Provide an initial value for legacy rows and future raw inserts
@@ -1625,7 +1541,7 @@ model TempOrgRedirect {
   fromOrgId Int
   type      RedirectType
   // It doesn't have any query params
-  toUrl     String
+  toUrl     String       @db.Text
   enabled   Boolean      @default(true)
   createdAt DateTime     @default(now())
   updatedAt DateTime     @updatedAt
@@ -1639,7 +1555,7 @@ model Avatar {
   // Avatar, NULL(0) if team logo
   userId    Int    @default(0)
   // base64 string
-  data      String
+  data      String @db.Text
   // different every time to pop the cache.
   objectKey String @unique
 
@@ -1654,7 +1570,7 @@ model OutOfOfficeEntry {
   uuid             String             @unique
   start            DateTime
   end              DateTime
-  notes            String?
+  notes            String?            @db.Text
   showNotePublicly Boolean            @default(false)
   userId           Int
   user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -1674,7 +1590,7 @@ model OutOfOfficeEntry {
 
 model OutOfOfficeReason {
   id      Int     @id @default(autoincrement())
-  emoji   String
+  emoji   String  @db.Text
   reason  String  @unique
   enabled Boolean @default(true)
   userId  Int?
@@ -1684,11 +1600,12 @@ model OutOfOfficeReason {
 }
 
 model UserHolidaySettings {
-  id          Int      @id @default(autoincrement())
-  userId      Int      @unique
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  countryCode String?
-  disabledIds String[]
+  id          Int     @id @default(autoincrement())
+  userId      Int     @unique
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  countryCode String? @db.Text
+  /// ![string[]]
+  disabledIds Json    @default("[]") // String[] stored as a JSON array (MySQL has no array columns)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1698,9 +1615,9 @@ model UserHolidaySettings {
 model HolidayCache {
   id          String   @id @default(uuid())
   countryCode String
-  calendarId  String
+  calendarId  String   @db.Text
   eventId     String
-  name        String
+  name        String   @db.Text
   date        DateTime
   year        Int
 
@@ -1714,25 +1631,26 @@ model HolidayCache {
 
 // Platform
 model PlatformOAuthClient {
-  id             String   @id @default(cuid())
-  name           String
-  secret         String
+  id             String  @id @default(cuid())
+  name           String  @db.Text
+  secret         String  @db.Text
   permissions    Int
   users          User[]
-  logo           String?
-  redirectUris   String[]
+  logo           String? @db.Text
+  /// ![string[]]
+  redirectUris   Json    @default("[]") // String[] stored as a JSON array (MySQL has no array columns)
   organizationId Int
-  organization   Team     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  teams          Team[]   @relation("CreatedByOAuthClient")
+  organization   Team    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  teams          Team[]  @relation("CreatedByOAuthClient")
 
   accessTokens        AccessToken[]
   refreshToken        RefreshToken[]
   authorizationTokens PlatformAuthorizationToken[]
   webhook             Webhook[]
 
-  bookingRedirectUri           String?
-  bookingCancelRedirectUri     String?
-  bookingRescheduleRedirectUri String?
+  bookingRedirectUri           String? @db.Text
+  bookingCancelRedirectUri     String? @db.Text
+  bookingRescheduleRedirectUri String? @db.Text
   areEmailsEnabled             Boolean @default(false)
   areDefaultEventTypesEnabled  Boolean @default(true)
   areCalendarEventsEnabled     Boolean @default(true)
@@ -1757,7 +1675,7 @@ model PlatformAuthorizationToken {
 model AccessToken {
   id Int @id @default(autoincrement())
 
-  secret    String   @unique
+  secret    String   @unique @db.VarChar(700)
   createdAt DateTime @default(now())
   expiresAt DateTime
 
@@ -1771,7 +1689,7 @@ model AccessToken {
 model RefreshToken {
   id Int @id @default(autoincrement())
 
-  secret    String   @unique
+  secret    String   @unique @db.VarChar(700)
   createdAt DateTime @default(now())
   expiresAt DateTime
 
@@ -1785,7 +1703,7 @@ model RefreshToken {
 model DSyncData {
   id               Int                     @id @default(autoincrement())
   directoryId      String                  @unique
-  tenant           String
+  tenant           String                  @db.Text
   organizationId   Int?                    @unique
   org              OrganizationSettings?   @relation(fields: [organizationId], references: [organizationId], onDelete: Cascade)
   teamGroupMapping DSyncTeamGroupMapping[]
@@ -1833,12 +1751,12 @@ model Task {
   // The task type to be executed. Left it as a freeform string to avoid more migrations for now. Will be enforced at type level.
   type                String
   // Generic payload for the task
-  payload             String
+  payload             String    @db.Text
   // The number of times the task has been attempted
   attempts            Int       @default(0)
   // The maximum number of times the task can be attempted
   maxAttempts         Int       @default(3)
-  lastError           String?
+  lastError           String?   @db.Text
   lastFailedAttemptAt DateTime?
   referenceUid        String?
 
@@ -1872,10 +1790,10 @@ model ManagedOrganization {
 model PlatformBilling {
   id Int @id @unique // team id
 
-  customerId     String
-  subscriptionId String?
-  priceId        String?
-  plan           String  @default("none")
+  customerId     String  @db.Text
+  subscriptionId String? @db.Text
+  priceId        String? @db.Text
+  plan           String  @default("none") @db.VarChar(255)
 
   billingCycleStart Int?
   billingCycleEnd   Int?
@@ -1901,14 +1819,15 @@ model AttributeOption {
   id            String            @id @default(uuid())
   attribute     Attribute         @relation(fields: [attributeId], references: [id], onDelete: Cascade)
   attributeId   String
-  value         String
-  slug          String
+  value         String            @db.Text
+  slug          String            @db.Text
   isGroup       Boolean           @default(false)
   // It is a list of AttributeOptions ids that are contained in the group option
   // You could think of a person having the group option to actually have all the options in the contains list.
   // We are not using relation here because it would be a many to many relation because a group option can contain many non-group options and a non-group option can be contained in many group options
   // Such a relation would require its own table to be managed and we don't need it for now.
-  contains      String[]
+  /// ![string[]]
+  contains      Json              @default("[]") // String[] stored as a JSON array (MySQL has no array columns)
   assignedUsers AttributeToUser[]
 }
 
@@ -1923,7 +1842,7 @@ model Attribute {
 
   type AttributeType
 
-  name    String
+  name    String  @db.Text
   slug    String
   enabled Boolean @default(true)
 
@@ -1983,7 +1902,7 @@ model AssignmentReason {
   bookingId    Int
   booking      Booking              @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   reasonEnum   AssignmentReasonEnum
-  reasonString String
+  reasonString String               @db.Text
 
   @@index([bookingId])
 }
@@ -2027,8 +1946,8 @@ model WorkspacePlatform {
   /// @zod.string.min(1)
   slug                     String
   /// @zod.string.min(1)
-  name                     String
-  description              String
+  name                     String                 @db.Text
+  description              String                 @db.Text
   /// @zod.import(["import { serviceAccountKeySchema } from '../../zod-utils'"]).custom.use(serviceAccountKeySchema)
   defaultServiceAccountKey Json
   createdAt                DateTime               @default(now())
@@ -2044,7 +1963,7 @@ model EventTypeTranslation {
   eventType      EventType                    @relation(fields: [eventTypeId], references: [id], onDelete: Cascade)
   eventTypeId    Int
   field          EventTypeAutoTranslatedField
-  sourceLocale   String
+  sourceLocale   String                       @db.Text
   targetLocale   String
   translatedText String                       @db.Text
   createdAt      DateTime                     @default(now())
@@ -2077,10 +1996,10 @@ enum WatchlistSource {
 }
 
 model Watchlist {
-  id             String          @id @default(uuid()) @db.Uuid
+  id             String          @id @default(uuid()) @db.Char(36)
   type           WatchlistType
   value          String
-  description    String?
+  description    String?         @db.Text
   isGlobal       Boolean         @default(false)
   organizationId Int?
   action         WatchlistAction @default(REPORT)
@@ -2096,25 +2015,25 @@ model Watchlist {
 }
 
 model WatchlistAudit {
-  id          String        @id @default(uuid(7)) @db.Uuid
+  id          String        @id @default(uuid(7)) @db.Char(36)
   type        WatchlistType
-  value       String
-  description String?
+  value       String        @db.Text
+  description String?       @db.Text
 
   action WatchlistAction @default(REPORT)
 
   changedAt       DateTime @default(now())
   changedByUserId Int?
 
-  watchlistId String?    @db.Uuid
+  watchlistId String?    @db.Char(36)
   watchlist   Watchlist? @relation(fields: [watchlistId], references: [id], onDelete: SetNull)
 
   @@index([watchlistId, changedAt])
 }
 
 model WatchlistEventAudit {
-  id          String          @id @default(uuid(7)) @db.Uuid
-  watchlistId String          @db.Uuid
+  id          String          @id @default(uuid(7)) @db.Char(36)
+  watchlistId String          @db.Char(36)
   eventTypeId Int
   actionTaken WatchlistAction
   timestamp   DateTime        @default(now())
@@ -2139,22 +2058,22 @@ enum SystemReportStatus {
 }
 
 model BookingReport {
-  id             String              @id @default(uuid()) @db.Uuid
+  id             String              @id @default(uuid()) @db.Char(36)
   bookingUid     String              @unique
   booking        Booking             @relation(fields: [bookingUid], references: [uid], onDelete: Cascade)
   bookerEmail    String
   reportedById   Int?
   organizationId Int?
   reason         BookingReportReason
-  description    String?
+  description    String?             @db.Text
   cancelled      Boolean             @default(false)
   createdAt      DateTime            @default(now())
   updatedAt      DateTime            @updatedAt
   status         BookingReportStatus @default(PENDING)
   systemStatus   SystemReportStatus  @default(PENDING)
 
-  watchlistId       String? @db.Uuid
-  globalWatchlistId String? @db.Uuid
+  watchlistId       String? @db.Char(36)
+  globalWatchlistId String? @db.Char(36)
 
   reportedBy      User?      @relation("ReportedBy", fields: [reportedById], references: [id], onDelete: SetNull)
   organization    Team?      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -2178,13 +2097,13 @@ enum WrongAssignmentReportStatus {
 }
 
 model WrongAssignmentReport {
-  id              String                      @id @default(uuid()) @db.Uuid
+  id              String                      @id @default(uuid()) @db.Char(36)
   bookingUid      String                      @unique
   booking         Booking                     @relation(fields: [bookingUid], references: [uid], onDelete: Cascade)
   reportedById    Int?
   reportedBy      User?                       @relation("WrongAssignmentReportedBy", fields: [reportedById], references: [id], onDelete: SetNull)
-  correctAssignee String?
-  additionalNotes String
+  correctAssignee String?                     @db.Text
+  additionalNotes String                      @db.Text
   teamId          Int?
   team            Team?                       @relation(fields: [teamId], references: [id], onDelete: SetNull)
   status          WrongAssignmentReportStatus @default(PENDING)
@@ -2224,7 +2143,7 @@ model OrganizationOnboarding {
   // We keep the email only here and don't need to connect it with user because on User deletion, we don't delete the entry here.
   // It is unique because an email can be the owner of only one organization at a time.
   orgOwnerEmail String  @unique
-  error         String?
+  error         String? @db.Text
 
   updatedAt DateTime @updatedAt
   // TODO: updatedBy to be added when we support marking updatedBy using webhook too, as webhook also updates it
@@ -2240,20 +2159,20 @@ model OrganizationOnboarding {
   isPlatform Boolean @default(false)
 
   // Organization info
-  name               String
+  name               String  @db.Text
   // We don't keep it unique because we don't want self-serve flows to block a slug if it isn't paid for yet.
-  slug               String
-  logo               String?
-  bio                String?
-  brandColor         String?
-  bannerUrl          String?
+  slug               String  @db.Text
+  logo               String? @db.Text
+  bio                String? @db.Text
+  brandColor         String? @db.Text
+  bannerUrl          String? @db.Text
   isDomainConfigured Boolean @default(false)
 
   // Set when payment intent is there.
   stripeCustomerId         String? @unique
   // TODO: Can we make it required
-  stripeSubscriptionId     String?
-  stripeSubscriptionItemId String?
+  stripeSubscriptionId     String? @db.Text
+  stripeSubscriptionItemId String? @db.Text
 
   /// @zod.import(["import { orgOnboardingInvitedMembersSchema } from '../../zod-utils'"]).custom.use(orgOnboardingInvitedMembersSchema)
   invitedMembers Json @default("[]")
@@ -2271,7 +2190,7 @@ model OrganizationOnboarding {
 model InternalNotePreset {
   id                 Int     @id @default(autoincrement())
   name               String
-  cancellationReason String?
+  cancellationReason String? @db.Text
   team               Team    @relation(fields: [teamId], references: [id], onDelete: Cascade)
   teamId             Int
 
@@ -2289,7 +2208,7 @@ enum FilterSegmentScope {
 
 model FilterSegment {
   id               Int                           @id @default(autoincrement())
-  name             String
+  name             String                        @db.Text
   // Identifies which data table this segment belongs to (e.g. "organization_members", "team_members", "bookings", etc.)
   tableIdentifier  String
   scope            FilterSegmentScope
@@ -2321,7 +2240,7 @@ model UserFilterSegmentPreference {
   userId          Int
   tableIdentifier String
   segmentId       Int?
-  systemSegmentId String?
+  systemSegmentId String?        @db.Text
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
   user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -2337,7 +2256,7 @@ model BookingInternalNote {
 
   notePreset   InternalNotePreset? @relation(fields: [notePresetId], references: [id], onDelete: Cascade)
   notePresetId Int?
-  text         String?
+  text         String?             @db.Text
 
   booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   bookingId Int
@@ -2359,8 +2278,8 @@ enum RoleType {
 model Role {
   id          String           @id @default(cuid())
   name        String
-  color       String?
-  description String?
+  color       String?          @db.Text
+  description String?          @db.Text
   teamId      Int? // null for global roles
   team        Team?            @relation(fields: [teamId], references: [id], onDelete: Cascade)
   permissions RolePermission[]
@@ -2445,7 +2364,7 @@ enum AuditActorType {
 }
 
 model AuditActor {
-  id   String         @id @default(uuid(7)) @db.Uuid
+  id   String         @id @default(uuid(7)) @db.Char(36)
   type AuditActorType
 
   // References for different actor types (soft references, no FK constraints)
@@ -2453,7 +2372,7 @@ model AuditActor {
   // - When a User, Attendee, or Credential is deleted, their AuditActor record persists with these IDs intact
   // - This maintains immutable audit history even after source records are removed
   // - For APP actors: when credential is deleted, name/email fields are populated to preserve app identity
-  userUuid     String? @db.Uuid // For USER type - references User.uuid without FK constraint
+  userUuid     String? @db.Char(36) // For USER type - references User.uuid without FK constraint
   attendeeId   Int? // For ATTENDEE type - references Attendee.id without FK constraint
   credentialId Int? // For APP type - references Credential.id without FK constraint
 
@@ -2465,7 +2384,7 @@ model AuditActor {
   // These fields can be anonymized when User/Attendee records are deleted to preserve audit trail
   email String?
   phone String?
-  name  String?
+  name  String? @db.Text
 
   createdAt     DateTime       @default(now())
   bookingAudits BookingAudit[]
@@ -2483,7 +2402,7 @@ model AuditActor {
 }
 
 model BookingAudit {
-  id         String @id @default(uuid(7)) @db.Uuid
+  id         String @id @default(uuid(7)) @db.Char(36)
   // bookingUid is stored as a plain string (not a foreign key relation) to preserve the audit trail
   // even after the booking is deleted. This is intentional for audit log integrity:
   // - Audit logs are immutable historical records that should persist independently
@@ -2494,7 +2413,7 @@ model BookingAudit {
 
   // Actor who performed the action (USER, GUEST, or SYSTEM)
   // Stored in AuditActor table to maintain audit trail even after user deletion
-  actorId String     @db.Uuid
+  actorId String     @db.Char(36)
   // Restrict onDelete to prevent deletion of audit actor if there are any booking audits associated with it
   actor   AuditActor @relation(fields: [actorId], references: [id], onDelete: Restrict)
 
@@ -2540,7 +2459,7 @@ enum PhoneNumberSubscriptionStatus {
 // Cal AI Voice Agent
 model Agent {
   id   String @id @default(uuid())
-  name String
+  name String @db.Text
 
   // Either user-owned OR team-owned
   userId Int?
@@ -2580,7 +2499,7 @@ model CalAiPhoneNumber {
   team   Team? @relation(fields: [teamId], references: [id], onDelete: Cascade)
 
   phoneNumber String @unique
-  provider    String
+  provider    String @db.Text
 
   // Provider-specific phone number ID (e.g., Retell phone number ID)
   providerPhoneNumberId String? @unique
@@ -2588,7 +2507,7 @@ model CalAiPhoneNumber {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  stripeCustomerId     String?
+  stripeCustomerId     String?                        @db.Text
   stripeSubscriptionId String?                        @unique
   subscriptionStatus   PhoneNumberSubscriptionStatus?
 
@@ -2610,10 +2529,10 @@ model TeamBilling {
   team   Team?  @relation("TeamBilling", fields: [teamId], references: [id], onDelete: Cascade)
 
   subscriptionId       String    @unique
-  subscriptionItemId   String
-  customerId           String
-  status               String
-  planName             String
+  subscriptionItemId   String    @db.Text
+  customerId           String    @db.Text
+  status               String    @db.Text
+  planName             String    @db.Text
   subscriptionStart    DateTime?
   subscriptionTrialEnd DateTime?
   subscriptionEnd      DateTime?
@@ -2639,10 +2558,10 @@ model OrganizationBilling {
   team   Team   @relation("OrganizationBilling", fields: [teamId], references: [id], onDelete: Cascade)
 
   subscriptionId       String    @unique
-  subscriptionItemId   String
-  customerId           String
-  status               String
-  planName             String
+  subscriptionItemId   String    @db.Text
+  customerId           String    @db.Text
+  status               String    @db.Text
+  planName             String    @db.Text
   subscriptionStart    DateTime?
   subscriptionTrialEnd DateTime?
   subscriptionEnd      DateTime?
@@ -2715,9 +2634,9 @@ model MonthlyProration {
   netSeatIncrease Int
   seatsAtEnd      Int
 
-  subscriptionId     String
-  subscriptionItemId String
-  customerId         String
+  subscriptionId     String @db.Text
+  subscriptionItemId String @db.Text
+  customerId         String @db.Text
 
   subscriptionStart DateTime
   subscriptionEnd   DateTime
@@ -2725,15 +2644,15 @@ model MonthlyProration {
   pricePerSeat      Int
   proratedAmount    Int
 
-  invoiceItemId String?
-  invoiceId     String?
-  invoiceUrl    String?
+  invoiceItemId String? @db.Text
+  invoiceId     String? @db.Text
+  invoiceUrl    String? @db.Text
 
   status ProrationStatus @default(PENDING)
 
   chargedAt     DateTime?
   failedAt      DateTime?
-  failureReason String?
+  failureReason String?   @db.Text
   retryCount    Int       @default(0)
 
   seatChanges SeatChangeLog[]
@@ -2770,21 +2689,21 @@ enum CalendarCacheEventStatus {
 model CalendarCacheEvent {
   id                 String  @id @default(uuid())
   selectedCalendarId String
-  externalId         String
-  externalEtag       String
-  iCalUID            String?
+  externalId         String  @db.VarChar(512)
+  externalEtag       String  @db.Text
+  iCalUID            String? @db.VarChar(512)
   iCalSequence       Int     @default(0)
 
   // Event details
-  summary           String?
-  description       String?
-  location          String?
+  summary           String?                  @db.Text
+  description       String?                  @db.Text
+  location          String?                  @db.Text
   start             DateTime
   end               DateTime
   isAllDay          Boolean                  @default(false)
-  timeZone          String?
+  timeZone          String?                  @db.Text
   status            CalendarCacheEventStatus @default(confirmed)
-  recurringEventId  String?
+  recurringEventId  String?                  @db.Text
   originalStartTime DateTime?
 
   createdAt         DateTime  @default(now())
@@ -2804,8 +2723,8 @@ model IntegrationAttributeSync {
   organizationId Int
   organization   Team   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
-  name         String
-  integration  String
+  name         String      @db.Text
+  integration  String      @db.Text
   credentialId Int?
   credential   Credential? @relation(fields: [credentialId], references: [id], onDelete: Cascade)
 
@@ -2835,7 +2754,7 @@ model AttributeSyncRule {
 
 model AttributeSyncFieldMapping {
   id                   String    @id @default(uuid())
-  integrationFieldName String
+  integrationFieldName String    @db.Text
   attributeId          String
   attribute            Attribute @relation(fields: [attributeId], references: [id], onDelete: Cascade)
 

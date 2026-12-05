@@ -292,41 +292,33 @@ export class UserRepository {
   }
 
   private async findVerifiedUsersByEmailsRaw(emails: string[]) {
-    const emailListSql = Prisma.join(emails.map((e) => Prisma.sql`${e}`));
-    return this.prismaClient.$queryRaw<
-      Array<{
-        id: number;
-        email: string;
-        matchedEmail: string;
-        requiresBookerEmailVerification: boolean;
-      }>
-    >(Prisma.sql`
-      SELECT
-        u."id",
-        u."email",
-        u."email" AS "matchedEmail",
-        u."requiresBookerEmailVerification"
-      FROM
-        "public"."users" AS u
-      WHERE
-        u."email" IN (${emailListSql})
-        AND u."emailVerified" IS NOT NULL
-        AND u."locked" = FALSE
-      UNION
-      SELECT
-        u."id",
-        u."email",
-        t0."email" AS "matchedEmail",
-        u."requiresBookerEmailVerification"
-      FROM
-        "public"."users" AS u
-      INNER JOIN "public"."SecondaryEmail" AS t0
-        ON t0."userId" = u."id"
-      WHERE
-        t0."email" IN (${emailListSql})
-        AND t0."emailVerified" IS NOT NULL
-        AND u."locked" = FALSE
-    `);
+    // Two portable queries instead of a Postgres raw UNION (this fork runs on MySQL/MariaDB).
+    const [primaryMatches, secondaryMatches] = await Promise.all([
+      this.prismaClient.user.findMany({
+        where: { email: { in: emails }, emailVerified: { not: null }, locked: false },
+        select: { id: true, email: true, requiresBookerEmailVerification: true },
+      }),
+      this.prismaClient.secondaryEmail.findMany({
+        where: { email: { in: emails }, emailVerified: { not: null }, user: { locked: false } },
+        select: {
+          email: true,
+          user: { select: { id: true, email: true, requiresBookerEmailVerification: true } },
+        },
+      }),
+    ]);
+
+    const rows = [
+      ...primaryMatches.map((u) => ({ ...u, matchedEmail: u.email })),
+      ...secondaryMatches.map((s) => ({ ...s.user, matchedEmail: s.email })),
+    ];
+    // UNION semantics: drop exact duplicates
+    const seen = new Set<string>();
+    return rows.filter((row) => {
+      const key = `${row.id}|${row.matchedEmail}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   }
 
   async findByEmailAndIncludeProfilesAndPassword({ email }: { email: string }) {
@@ -444,8 +436,8 @@ export class UserRepository {
 
     if (search) {
       where.OR = [
-        { name: { contains: search, mode: "insensitive" } },
-        { email: { contains: search, mode: "insensitive" } },
+        { name: { contains: search } },
+        { email: { contains: search } },
       ];
     }
 
@@ -476,8 +468,8 @@ export class UserRepository {
       };
       if (search) {
         countWhere.OR = [
-          { name: { contains: search, mode: "insensitive" } },
-          { email: { contains: search, mode: "insensitive" } },
+          { name: { contains: search } },
+          { email: { contains: search } },
         ];
       }
       total = await this.prismaClient.user.count({ where: countWhere });
@@ -1607,12 +1599,12 @@ export class UserRepository {
           bothLockedAndUnlockedWhere,
           {
             OR: [
-              { email: { contains: trimmedSearchTerm, mode: "insensitive" } },
-              { username: { contains: trimmedSearchTerm, mode: "insensitive" } },
+              { email: { contains: trimmedSearchTerm } },
+              { username: { contains: trimmedSearchTerm } },
               {
                 profiles: {
                   some: {
-                    username: { contains: trimmedSearchTerm, mode: "insensitive" },
+                    username: { contains: trimmedSearchTerm },
                   },
                 },
               },

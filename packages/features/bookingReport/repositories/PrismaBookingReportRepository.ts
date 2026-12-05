@@ -28,8 +28,8 @@ export class PrismaBookingReportRepository implements IBookingReportRepository {
 
     if (params.searchTerm) {
       where.OR = [
-        { bookerEmail: { contains: params.searchTerm, mode: "insensitive" } },
-        { reportedBy: { email: { contains: params.searchTerm, mode: "insensitive" } } },
+        { bookerEmail: { contains: params.searchTerm } },
+        { reportedBy: { email: { contains: params.searchTerm } } },
       ];
     }
 
@@ -328,7 +328,7 @@ export class PrismaBookingReportRepository implements IBookingReportRepository {
   }): Promise<{ count: number }> {
     const result = await this.prismaClient.bookingReport.updateMany({
       where: {
-        bookerEmail: { equals: params.email, mode: "insensitive" },
+        bookerEmail: { equals: params.email },
         watchlistId: null,
         status: "PENDING",
         organizationId: params.organizationId,
@@ -344,7 +344,7 @@ export class PrismaBookingReportRepository implements IBookingReportRepository {
   }): Promise<{ count: number }> {
     const result = await this.prismaClient.bookingReport.updateMany({
       where: {
-        bookerEmail: { equals: params.email, mode: "insensitive" },
+        bookerEmail: { equals: params.email },
         globalWatchlistId: null,
         systemStatus: "PENDING",
       },
@@ -359,7 +359,7 @@ export class PrismaBookingReportRepository implements IBookingReportRepository {
   }): Promise<Array<{ id: string; bookerEmail: string; watchlistId: string | null }>> {
     return this.prismaClient.bookingReport.findMany({
       where: {
-        bookerEmail: { equals: params.email, mode: "insensitive" },
+        bookerEmail: { equals: params.email },
         status: "PENDING",
         watchlistId: null,
         organizationId: params.organizationId,
@@ -374,7 +374,7 @@ export class PrismaBookingReportRepository implements IBookingReportRepository {
   }): Promise<Array<{ id: string; bookerEmail: string; watchlistId: string | null }>> {
     return this.prismaClient.bookingReport.findMany({
       where: {
-        bookerEmail: { endsWith: `@${params.domain}`, mode: "insensitive" },
+        bookerEmail: { endsWith: `@${params.domain}` },
         status: "PENDING",
         watchlistId: null,
         organizationId: params.organizationId,
@@ -388,7 +388,7 @@ export class PrismaBookingReportRepository implements IBookingReportRepository {
   }): Promise<Array<{ id: string; bookerEmail: string; globalWatchlistId: string | null }>> {
     return this.prismaClient.bookingReport.findMany({
       where: {
-        bookerEmail: { equals: params.email, mode: "insensitive" },
+        bookerEmail: { equals: params.email },
         systemStatus: "PENDING",
         globalWatchlistId: null,
       },
@@ -401,7 +401,7 @@ export class PrismaBookingReportRepository implements IBookingReportRepository {
   }): Promise<Array<{ id: string; bookerEmail: string; globalWatchlistId: string | null }>> {
     return this.prismaClient.bookingReport.findMany({
       where: {
-        bookerEmail: { endsWith: `@${params.domain}`, mode: "insensitive" },
+        bookerEmail: { endsWith: `@${params.domain}` },
         systemStatus: "PENDING",
         globalWatchlistId: null,
       },

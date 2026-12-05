@@ -2,7 +2,7 @@ import logger from "@calcom/lib/logger";
 import { markdownToSafeHTML } from "@calcom/lib/markdownToSafeHTML";
 import prisma from "@calcom/prisma";
 import type { Prisma } from "@calcom/prisma/client";
-import type { baseEventTypeSelect } from "@calcom/prisma/selects";
+import { baseEventTypeSelect } from "@calcom/prisma/selects";
 import { EventTypeMetaDataSchema } from "@calcom/prisma/zod-utils";
 
 const log = logger.getSubLogger({ prefix: ["getEventTypesPublic"] });
@@ -25,44 +25,21 @@ type BaseEventType = Prisma.EventTypeGetPayload<{
   select: typeof baseEventTypeSelect;
 }>;
 
-type RawEventType = BaseEventType & {
-  metadata: Record<string, any> | null;
+type RawEventType = Omit<BaseEventType, "metadata"> & {
+  metadata: Prisma.JsonValue;
 };
 
 const getEventTypesWithHiddenFromDB = async (userId: number) => {
-  const eventTypes = await prisma.$queryRaw<RawEventType[]>`
-    SELECT data."id", data."title", data."description", data."length", data."schedulingType"::text,
-      data."recurringEvent", data."slug", data."hidden", data."price", data."currency",
-      data."lockTimeZoneToggleOnBookingPage", data."lockedTimeZone", data."requiresConfirmation", data."requiresBookerEmailVerification",
-      data."metadata", data."canSendCalVideoTranscriptionEmails"
-      FROM (
-        SELECT "EventType"."id", "EventType"."title", "EventType"."description",
-          "EventType"."position", "EventType"."length", "EventType"."schedulingType"::text,
-          "EventType"."recurringEvent", "EventType"."slug", "EventType"."hidden",
-          "EventType"."price", "EventType"."currency",
-          "EventType"."lockTimeZoneToggleOnBookingPage", "EventType"."lockedTimeZone", "EventType"."requiresConfirmation",
-          "EventType"."requiresBookerEmailVerification", "EventType"."metadata",
-          "EventType"."canSendCalVideoTranscriptionEmails", "EventType"."seatsPerTimeSlot"
-        FROM "EventType"
-        WHERE "EventType"."teamId" IS NULL AND "EventType"."userId" = ${userId}
-        UNION
-        SELECT "EventType"."id", "EventType"."title", "EventType"."description",
-        "EventType"."position", "EventType"."length", "EventType"."schedulingType"::text,
-        "EventType"."recurringEvent", "EventType"."slug", "EventType"."hidden",
-        "EventType"."price", "EventType"."currency",
-        "EventType"."lockTimeZoneToggleOnBookingPage", "EventType"."lockedTimeZone", "EventType"."requiresConfirmation",
-        "EventType"."requiresBookerEmailVerification", "EventType"."metadata",
-        "EventType"."canSendCalVideoTranscriptionEmails", "EventType"."seatsPerTimeSlot"
-        FROM "EventType"
-        WHERE "EventType"."teamId" IS NULL
-        AND "EventType"."userId" IS NOT NULL
-        AND "EventType"."id" IN (
-          SELECT "uet1"."A" FROM "_user_eventtype" AS "uet1"
-          INNER JOIN "users" AS "u1" ON "u1"."id" = "uet1"."B"
-          WHERE "u1"."id" = ${userId} AND "uet1"."A" IS NOT NULL
-      )
-    ) data
-    ORDER BY data."position" DESC, data."id" ASC`;
+  // Portable Prisma query (was a Postgres-specific raw UNION query): the user's own personal
+  // event types plus personal event types they are assigned to through `users`.
+  const eventTypes: RawEventType[] = await prisma.eventType.findMany({
+    where: {
+      teamId: null,
+      OR: [{ userId }, { userId: { not: null }, users: { some: { id: userId } } }],
+    },
+    select: { ...baseEventTypeSelect, metadata: true },
+    orderBy: [{ position: "desc" }, { id: "asc" }],
+  });
 
   // map and filter metadata, exclude eventType entirely when faulty metadata is found.
   // report error to exception so we don't lose the error.

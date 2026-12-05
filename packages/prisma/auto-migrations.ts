@@ -22,10 +22,6 @@ async function main(): Promise<void> {
     console.info("No DATABASE_URL found, skipping migrations");
     return;
   }
-  if (!process.env.DATABASE_DIRECT_URL) {
-    console.info("No DATABASE_DIRECT_URL found, skipping migrations");
-    return;
-  }
   if (!(await isPrismaAvailableCheck())) {
     console.info("Prisma can't be initialized, skipping migrations");
     return;

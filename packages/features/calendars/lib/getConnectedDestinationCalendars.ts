@@ -15,6 +15,7 @@ import type { DestinationCalendar, SelectedCalendar, User } from "@calcom/prisma
 import { AppCategories } from "@calcom/prisma/enums";
 import { credentialForCalendarServiceSelect } from "@calcom/prisma/selects/credential";
 import type { IntegrationCalendar } from "@calcom/types/Calendar";
+import { jsonArrayHas } from "@calcom/prisma/json-array-filters";
 
 const log = logger.getSubLogger({ prefix: ["getConnectedDestinationCalendarsAndEnsureDefaultsInDb"] });
 
@@ -292,7 +293,7 @@ export async function getConnectedDestinationCalendarsAndEnsureDefaultsInDb({
     where: {
       userId: user.id,
       app: {
-        categories: { has: AppCategories.calendar },
+        categories: jsonArrayHas(AppCategories.calendar),
         enabled: true,
       },
     },

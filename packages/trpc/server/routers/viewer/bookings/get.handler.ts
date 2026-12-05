@@ -14,7 +14,6 @@ import { BookingStatus, MembershipRole, SchedulingType } from "@calcom/prisma/en
 import { EventTypeMetaDataSchema } from "@calcom/prisma/zod-utils";
 import { TRPCError } from "@trpc/server";
 import type { Kysely, SelectQueryBuilder } from "kysely";
-import { jsonArrayFrom, jsonObjectFrom } from "kysely/helpers/postgres";
 import type { TrpcSessionUser } from "../../../types";
 import type { TGetInputSchema } from "./get.schema";
 
@@ -450,204 +449,102 @@ export async function getBookings({
     )?.bookingCount ?? 0
   );
 
+  // Load the page of bookings with their relations through Prisma. The upstream query nested the
+  // relations with Postgres JSON helpers; MariaDB cannot reference outer columns inside the derived
+  // tables those helpers generate for MySQL, so Prisma's relation loading is used instead.
   const plainBookings = !(bookingsFromUnion?.length === 0)
-    ? await kysely
-        .selectFrom("Booking")
-        .where(
-          "id",
-          "in",
-          bookingsFromUnion.map((booking) => booking.id)
-        )
-        .select((eb) => [
-          "Booking.id",
-          "Booking.title",
-          "Booking.userPrimaryEmail",
-          "Booking.description",
-          "Booking.customInputs",
-          "Booking.startTime",
-          "Booking.createdAt",
-          "Booking.updatedAt",
-          "Booking.endTime",
-          "Booking.metadata",
-          "Booking.uid",
-          eb
-            .cast<Prisma.JsonValue>(
-              // Target TypeScript type
-              eb.ref("Booking.responses"), // Source column
-              "jsonb" // Target SQL type
-            )
-            .as("responses"),
-          "Booking.recurringEventId",
-          "Booking.location",
-          eb
-            .cast<BookingStatus>(
-              eb
-                .case()
-                .when("Booking.status", "=", "cancelled")
-                .then(BookingStatus.CANCELLED)
-                .when("Booking.status", "=", "accepted")
-                .then(BookingStatus.ACCEPTED)
-                .when("Booking.status", "=", "rejected")
-                .then(BookingStatus.REJECTED)
-                .when("Booking.status", "=", "pending")
-                .then(BookingStatus.PENDING)
-                .when("Booking.status", "=", "awaiting_host")
-                .then(BookingStatus.AWAITING_HOST)
-                .else(BookingStatus.PENDING)
-                .end(), // End of CASE expression
-              "varchar"
-            )
-            .as("status"),
-          "Booking.paid",
-          "Booking.fromReschedule",
-          "Booking.rescheduled",
-          "Booking.rescheduledBy",
-          "Booking.cancelledBy",
-          "Booking.isRecorded",
-          "Booking.cancellationReason",
-          "Booking.rejectionReason",
-          jsonObjectFrom(
-            eb
-              .selectFrom("EventType")
-              .select((eb) => [
-                "EventType.slug",
-                "EventType.id",
-                "EventType.title",
-                "EventType.eventName",
-                "EventType.price",
-                "EventType.recurringEvent",
-                "EventType.currency",
-                "EventType.metadata",
-                "EventType.disableGuests",
-                "EventType.bookingFields",
-                "EventType.seatsPerTimeSlot",
-                "EventType.seatsShowAttendees",
-                "EventType.seatsShowAvailabilityCount",
-                "EventType.eventTypeColor",
-                "EventType.customReplyToEmail",
-                "EventType.allowReschedulingPastBookings",
-                "EventType.hideOrganizerEmail",
-                "EventType.disableCancelling",
-                "EventType.disableRescheduling",
-                "EventType.minimumRescheduleNotice",
-                "EventType.teamId",
-                "EventType.parentId",
-                eb
-                  .cast<SchedulingType | null>(
-                    eb
-                      .case()
-                      .when("EventType.schedulingType", "=", "roundRobin")
-                      .then(SchedulingType.ROUND_ROBIN)
-                      .when("EventType.schedulingType", "=", "collective")
-                      .then(SchedulingType.COLLECTIVE)
-                      .when("EventType.schedulingType", "=", "managed")
-                      .then(SchedulingType.MANAGED)
-                      .else(null)
-                      .end(),
-                    "varchar" // Or 'text' - use the actual SQL data type
-                  )
-                  .as("schedulingType"),
-                jsonArrayFrom(
-                  eb
-                    .selectFrom("Host")
-                    .select((eb) => [
-                      "Host.userId",
-                      jsonObjectFrom(
-                        eb
-                          .selectFrom("users")
-                          .select(["users.id", "users.email"])
-                          .whereRef("Host.userId", "=", "users.id")
-                      ).as("user"),
-                    ])
-                    .whereRef("Host.eventTypeId", "=", "EventType.id")
-                ).as("hosts"),
-                "EventType.length",
-                jsonObjectFrom(
-                  eb
-                    .selectFrom("Team")
-                    .select(["Team.id", "Team.name", "Team.slug"])
-                    .whereRef("EventType.teamId", "=", "Team.id")
-                ).as("team"),
-                jsonArrayFrom(
-                  eb
-                    .selectFrom("HostGroup")
-                    .select(["HostGroup.id", "HostGroup.name"])
-                    .whereRef("HostGroup.eventTypeId", "=", "EventType.id")
-                ).as("hostGroups"),
-              ])
-              .whereRef("EventType.id", "=", "Booking.eventTypeId")
-          ).as("eventType"),
-          jsonArrayFrom(
-            eb
-              .selectFrom("BookingReference")
-              .selectAll()
-              .whereRef("BookingReference.bookingId", "=", "Booking.id")
-          ).as("references"),
-          jsonArrayFrom(
-            eb
-              .selectFrom("Payment")
-              .select([
-                "Payment.paymentOption",
-                "Payment.amount",
-                "Payment.currency",
-                "Payment.success",
-                "Payment.appId",
-                "Payment.refunded",
-              ])
-              .whereRef("Payment.bookingId", "=", "Booking.id")
-          ).as("payment"),
-          jsonObjectFrom(
-            eb
-              .selectFrom("users")
-              .select([
-                "users.id",
-                "users.name",
-                "users.email",
-                "users.avatarUrl",
-                "users.username",
-                "users.timeZone",
-              ])
-              .whereRef("Booking.userId", "=", "users.id")
-          ).as("user"),
-          jsonArrayFrom(
-            eb.selectFrom("Attendee").selectAll().whereRef("Attendee.bookingId", "=", "Booking.id")
-          ).as("attendees"),
-          jsonArrayFrom(
-            eb
-              .selectFrom("BookingSeat")
-              .select((eb) => [
-                "BookingSeat.referenceUid",
-                jsonObjectFrom(
-                  eb
-                    .selectFrom("Attendee")
-                    .select(["Attendee.email"])
-                    .whereRef("BookingSeat.attendeeId", "=", "Attendee.id")
-                ).as("attendee"),
-              ])
-              .whereRef("BookingSeat.bookingId", "=", "Booking.id")
-          ).as("seatsReferences"),
-          jsonArrayFrom(
-            eb
-              .selectFrom("AssignmentReason")
-              .selectAll()
-              .whereRef("AssignmentReason.bookingId", "=", "Booking.id")
-              .orderBy("AssignmentReason.createdAt", "asc")
-          ).as("assignmentReasonSortedByCreatedAt"),
-          jsonObjectFrom(
-            eb
-              .selectFrom("BookingReport")
-              .select([
-                "BookingReport.id",
-                "BookingReport.reportedById",
-                "BookingReport.reason",
-                "BookingReport.description",
-                "BookingReport.createdAt",
-              ])
-              .whereRef("BookingReport.bookingUid", "=", "Booking.uid")
-          ).as("report"),
-        ])
-        .orderBy(orderBy.key, orderBy.order)
-        .execute()
+    ? (
+        await prisma.booking.findMany({
+          where: { id: { in: bookingsFromUnion.map((booking) => booking.id) } },
+          select: {
+            id: true,
+            title: true,
+            userPrimaryEmail: true,
+            description: true,
+            customInputs: true,
+            startTime: true,
+            createdAt: true,
+            updatedAt: true,
+            endTime: true,
+            metadata: true,
+            uid: true,
+            responses: true,
+            recurringEventId: true,
+            location: true,
+            status: true,
+            paid: true,
+            fromReschedule: true,
+            rescheduled: true,
+            rescheduledBy: true,
+            cancelledBy: true,
+            isRecorded: true,
+            cancellationReason: true,
+            rejectionReason: true,
+            eventType: {
+              select: {
+                slug: true,
+                id: true,
+                title: true,
+                eventName: true,
+                price: true,
+                recurringEvent: true,
+                currency: true,
+                metadata: true,
+                disableGuests: true,
+                bookingFields: true,
+                seatsPerTimeSlot: true,
+                seatsShowAttendees: true,
+                seatsShowAvailabilityCount: true,
+                eventTypeColor: true,
+                customReplyToEmail: true,
+                allowReschedulingPastBookings: true,
+                hideOrganizerEmail: true,
+                disableCancelling: true,
+                disableRescheduling: true,
+                minimumRescheduleNotice: true,
+                teamId: true,
+                parentId: true,
+                schedulingType: true,
+                hosts: { select: { userId: true, user: { select: { id: true, email: true } } } },
+                length: true,
+                team: { select: { id: true, name: true, slug: true } },
+                hostGroups: { select: { id: true, name: true } },
+              },
+            },
+            references: true,
+            payment: {
+              select: {
+                paymentOption: true,
+                amount: true,
+                currency: true,
+                success: true,
+                appId: true,
+                refunded: true,
+              },
+            },
+            user: {
+              select: {
+                id: true,
+                name: true,
+                email: true,
+                avatarUrl: true,
+                username: true,
+                timeZone: true,
+              },
+            },
+            attendees: true,
+            seatsReferences: { select: { referenceUid: true, attendee: { select: { email: true } } } },
+            assignmentReason: { orderBy: { createdAt: "asc" } },
+            report: {
+              select: { id: true, reportedById: true, reason: true, description: true, createdAt: true },
+            },
+          },
+          orderBy: { [orderBy.key]: orderBy.order },
+        })
+      ).map(({ assignmentReason, ...booking }) => ({
+        ...booking,
+        assignmentReasonSortedByCreatedAt: assignmentReason,
+      }))
     : [];
 
   const [
@@ -1073,11 +970,11 @@ function addAdvancedAttendeeWhereClause(
 
   switch (operator) {
     case "endsWith":
-      fullQuery = fullQuery.where(`Attendee.${key}`, "ilike", `%${operand}`);
+      fullQuery = fullQuery.where(`Attendee.${key}`, "like", `%${operand}`);
       break;
 
     case "startsWith":
-      fullQuery = fullQuery.where(`Attendee.${key}`, "ilike", `${operand}%`);
+      fullQuery = fullQuery.where(`Attendee.${key}`, "like", `${operand}%`);
       break;
 
     case "equals":
@@ -1093,11 +990,11 @@ function addAdvancedAttendeeWhereClause(
       break;
 
     case "contains":
-      fullQuery = fullQuery.where(`Attendee.${key}`, "ilike", `%${operand}%`);
+      fullQuery = fullQuery.where(`Attendee.${key}`, "like", `%${operand}%`);
       break;
 
     case "notContains":
-      fullQuery = fullQuery.where(`Attendee.${key}`, "not ilike", `%${operand}%`);
+      fullQuery = fullQuery.where(`Attendee.${key}`, "not like", `%${operand}%`);
       break;
 
     case "isEmpty":

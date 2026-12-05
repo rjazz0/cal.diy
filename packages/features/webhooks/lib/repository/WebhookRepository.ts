@@ -18,6 +18,7 @@ import type {
 } from "../interface/IWebhookRepository";
 import { parseWebhookVersion } from "../interface/IWebhookRepository";
 import type { GetSubscribersOptions } from "./types";
+import { fromJsonArray, jsonArrayHas, jsonArrayHasEvery } from "@calcom/prisma/json-array-filters";
 
 class PermissionCheckService {
   constructor(_prisma?: unknown) {}
@@ -129,86 +130,59 @@ export class WebhookRepository implements IWebhookRepository {
   }): Promise<WebhookSubscriber[]> {
     const { userId, eventTypeId, managedParentEventTypeId, teamIds, oAuthClientId, triggerEvent } = params;
 
-    // IMPORTANT: Explicit type casts (::int, ::text) are required for nullable params
-    // PostgreSQL can't infer types for NULL values without explicit casts
-    const results = await this.prisma.$queryRaw<WebhookQueryResult[]>`
-      -- Platform webhooks (highest priority)
-      SELECT 
-        id, "subscriberUrl", "payloadTemplate", "appId", secret, time, "timeUnit", "eventTriggers", version,
-        1 as priority
-      FROM "Webhook"
-      WHERE active = true 
-        AND platform = true 
-        AND ${triggerEvent}::"WebhookTriggerEvents" = ANY("eventTriggers")
-      
-      UNION ALL
-      
-      -- User-specific webhooks (only if userId provided)
-      SELECT 
-        id, "subscriberUrl", "payloadTemplate", "appId", secret, time, "timeUnit", "eventTriggers", version,
-        2 as priority
-      FROM "Webhook"
-      WHERE active = true 
-        AND ${userId}::int IS NOT NULL
-        AND "userId" = ${userId}::int
-        AND ${triggerEvent}::"WebhookTriggerEvents" = ANY("eventTriggers")
-        AND platform = false
-      
-      UNION ALL
-      
-      -- Event type webhooks (only if eventTypeId provided)
-      SELECT 
-        id, "subscriberUrl", "payloadTemplate", "appId", secret, time, "timeUnit", "eventTriggers", version,
-        3 as priority
-      FROM "Webhook"
-      WHERE active = true 
-        AND ${eventTypeId}::int IS NOT NULL
-        AND "eventTypeId" = ${eventTypeId}::int
-        AND ${triggerEvent}::"WebhookTriggerEvents" = ANY("eventTriggers")
-        AND platform = false
-      
-      UNION ALL
-      
-      -- Parent event type webhooks (only if managedParentEventTypeId provided)
-      SELECT 
-        id, "subscriberUrl", "payloadTemplate", "appId", secret, time, "timeUnit", "eventTriggers", version,
-        4 as priority
-      FROM "Webhook"
-      WHERE active = true 
-        AND ${managedParentEventTypeId}::int IS NOT NULL
-        AND "eventTypeId" = ${managedParentEventTypeId}::int
-        AND ${triggerEvent}::"WebhookTriggerEvents" = ANY("eventTriggers")
-        AND platform = false
-      
-      UNION ALL
-      
-      -- Team webhooks (only if teamIds provided and not empty)
-      SELECT 
-        id, "subscriberUrl", "payloadTemplate", "appId", secret, time, "timeUnit", "eventTriggers", version,
-        5 as priority
-      FROM "Webhook"
-      WHERE active = true 
-        AND ${teamIds}::int[] IS NOT NULL
-        AND cardinality(${teamIds}::int[]) > 0
-        AND "teamId" = ANY(${teamIds}::int[])
-        AND ${triggerEvent}::"WebhookTriggerEvents" = ANY("eventTriggers")
-        AND platform = false
-      
-      UNION ALL
-      
-      -- OAuth client webhooks (only if oAuthClientId provided)
-      SELECT 
-        id, "subscriberUrl", "payloadTemplate", "appId", secret, time, "timeUnit", "eventTriggers", version,
-        6 as priority
-      FROM "Webhook"
-      WHERE active = true 
-        AND ${oAuthClientId}::text IS NOT NULL
-        AND "platformOAuthClientId" = ${oAuthClientId}::text
-        AND ${triggerEvent}::"WebhookTriggerEvents" = ANY("eventTriggers")
-        AND platform = false
-      
-      ORDER BY priority, id
-    `;
+    // Portable replacement for the former Postgres UNION query (this fork runs on MySQL/MariaDB):
+    // fetch every matching webhook once, then rank them by the same priority as before.
+    const branches: Prisma.WebhookWhereInput[] = [{ platform: true }];
+    if (userId != null) branches.push({ platform: false, userId });
+    if (eventTypeId != null) branches.push({ platform: false, eventTypeId });
+    if (managedParentEventTypeId != null)
+      branches.push({ platform: false, eventTypeId: managedParentEventTypeId });
+    if (teamIds?.length) branches.push({ platform: false, teamId: { in: teamIds } });
+    if (oAuthClientId != null) branches.push({ platform: false, platformOAuthClientId: oAuthClientId });
+
+    const rows = await this.prisma.webhook.findMany({
+      where: { active: true, eventTriggers: jsonArrayHas(triggerEvent), OR: branches },
+      select: {
+        id: true,
+        subscriberUrl: true,
+        payloadTemplate: true,
+        appId: true,
+        secret: true,
+        time: true,
+        timeUnit: true,
+        eventTriggers: true,
+        version: true,
+        platform: true,
+        userId: true,
+        eventTypeId: true,
+        teamId: true,
+        platformOAuthClientId: true,
+      },
+    });
+
+    const priorityOf = (row: (typeof rows)[number]) => {
+      if (row.platform) return 1;
+      if (userId != null && row.userId === userId) return 2;
+      if (eventTypeId != null && row.eventTypeId === eventTypeId) return 3;
+      if (managedParentEventTypeId != null && row.eventTypeId === managedParentEventTypeId) return 4;
+      if (row.teamId != null && teamIds?.includes(row.teamId)) return 5;
+      return 6;
+    };
+
+    const results: WebhookQueryResult[] = rows
+      .map((row) => ({
+        id: row.id,
+        subscriberUrl: row.subscriberUrl,
+        payloadTemplate: row.payloadTemplate,
+        appId: row.appId,
+        secret: row.secret,
+        time: row.time,
+        timeUnit: row.timeUnit,
+        eventTriggers: fromJsonArray<WebhookTriggerEvents>(row.eventTriggers),
+        version: parseWebhookVersion(row.version),
+        priority: priorityOf(row),
+      }))
+      .sort((a, b) => a.priority - b.priority || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
     const uniqueWebhooks = new Map<string, WebhookSubscriber>();
     for (const webhook of results) {
@@ -290,7 +264,7 @@ export class WebhookRepository implements IWebhookRepository {
       where: {
         teamId: orgId,
         platform: false,
-        eventTriggers: { has: triggerEvent },
+        eventTriggers: jsonArrayHas(triggerEvent),
         active: true,
       },
       select: {
@@ -562,7 +536,7 @@ export class WebhookRepository implements IWebhookRepository {
 
     // Event triggers filter
     if (eventTriggers?.length) {
-      whereConditions.push({ eventTriggers: { hasEvery: eventTriggers } });
+      whereConditions.push({ eventTriggers: jsonArrayHasEvery(eventTriggers) });
     }
 
     const webhooks = await this.prisma.webhook.findMany({

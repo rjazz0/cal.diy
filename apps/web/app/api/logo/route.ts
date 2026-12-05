@@ -18,6 +18,7 @@ import { cookies, headers } from "next/headers";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { jsonPath } from "@calcom/prisma/json-array-filters";
 
 const log = logger.getSubLogger({ prefix: ["[api/logo]"] });
 
@@ -129,7 +130,7 @@ async function getTeamLogos(subdomain: string, isValidOrgDomain: boolean) {
           OR: [
             {
               metadata: {
-                path: ["isOrganization"],
+                path: jsonPath(["isOrganization"]),
                 equals: true,
               },
             },
