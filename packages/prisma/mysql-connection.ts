@@ -13,7 +13,9 @@ export type MySqlConnectionOptions = {
  */
 export function parseMySqlUrl(url: string): MySqlConnectionOptions {
   if (!url) {
-    throw new Error("DATABASE_URL is not set. Expected mysql://user:password@host:3306/database");
+    // Modules that import the client are evaluated during `next build` (page data collection) with no
+    // database configured. The pools connect lazily, so only fail once a query is actually made.
+    return { host: "127.0.0.1", port: 3306, user: "", password: "", database: "" };
   }
   const parsed = new URL(url);
   if (!["mysql:", "mariadb:"].includes(parsed.protocol)) {
