@@ -1,0 +1,3 @@
+module.exports=[[999125,a=>{var b=a.i(907997),c=a.i(147994);a.s(["default",0,function(){return(0,b.jsx)(c.EventTypesSkeleton,{})}])},122885,a=>{let b=(0,a.i(211857).registerClientReference)(function(){throw Error("Attempted to call EventTypesSkeleton() from the server but EventTypesSkeleton is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/apps/web/app/(use-page-wrapper)/(main-nav)/event-types/skeleton.tsx","EventTypesSkeleton");a.s(["EventTypesSkeleton",0,b])},147994,a=>{var b=a.i(122885);a.n(b)}],235084,function(a){a.n(a.i(999125))}];
+
+//# sourceMappingURL=apps_web_app_%28use-page-wrapper%29_%28main-nav%29_event-types_1n1-itnp_c14g._.js.map

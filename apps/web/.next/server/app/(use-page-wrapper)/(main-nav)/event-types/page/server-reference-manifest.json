@@ -1,0 +1,15 @@
+{
+  "node": {
+    "002bafef5d849a22a267a340089c64b70b65ba63fd": {
+      "workers": {
+        "app/(use-page-wrapper)/(main-nav)/event-types/page": {
+          "moduleId": 99819,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateEventTypesList",
+      "filename": "apps/web/app/(use-page-wrapper)/(main-nav)/event-types/actions.ts"
+    }
+  },
+  "edge": {}
+}

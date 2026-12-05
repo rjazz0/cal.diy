@@ -1,0 +1,3 @@
+module.exports=[879008,a=>{"use strict";var b=a.i(187924),c=a.i(660798),d=a.i(181019),e=a.i(193578);a.s(["EventTypesSkeleton",0,function(){let{t:a}=(0,e.f)();return(0,b.jsx)(c.f,{heading:a("event_types_page_title"),subtitle:a("event_types_page_subtitle"),children:(0,b.jsx)(d.Z,{})})}])}];
+
+//# sourceMappingURL=044u_web_app_%28use-page-wrapper%29_%28main-nav%29_event-types_skeleton_tsx_1fiajfajofos4._.js.map

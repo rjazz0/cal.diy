@@ -1,0 +1,3 @@
+{
+  "/api/integrations/stripepayment/webhook": "pages/api/integrations/stripepayment/webhook.js"
+}

@@ -1,0 +1,3 @@
+module.exports=[394783,a=>{"use strict";var b=a.i(187924),c=a.i(193578),d=a.i(695532),e=a.i(131205);a.s(["default",0,function(){let{t:a}=(0,c.f)();return(0,b.jsx)(d.default,{children:(0,b.jsxs)("div",{className:"max-w-(--breakpoint-lg)",children:[(0,b.jsx)(e.c,{}),(0,b.jsx)("p",{className:"text-subtle mt-6 text-xs leading-tight md:hidden",children:a("more_page_footer")})]})})}])}];
+
+//# sourceMappingURL=apps_web_modules_more_more-page-view_tsx_00b5iv60mge1b._.js.map

@@ -1,0 +1,3 @@
+module.exports=[108835,(e,t,o)=>{t.exports=e.x("city-timezones-24e750d0fa191b37",()=>require("city-timezones-24e750d0fa191b37"))},631799,e=>{"use strict";var t=e.i(108835);let o=async()=>{let e={};t.cityMapping.forEach(t=>{let o=t.pop;(e[t.city]?.pop===void 0||o>e[t.city].pop)&&(e[t.city]={city:t.city,timezone:t.timezone,pop:t.pop})});let o=Object.values(e);return o.forEach(e=>{"London"===e.city&&(e.timezone="Europe/London"),"Londonderry"===e.city&&(e.city="London")}),o};e.s(["default",0,o])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0ocr5qn6ajkwf._.js.map

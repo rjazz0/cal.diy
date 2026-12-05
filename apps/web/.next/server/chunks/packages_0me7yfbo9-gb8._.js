@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[497701,r=>{r.s(["f",0,function(r){return Object.entries(r).some(([,r])=>!!r)}])},89703,r=>{function t(r,t){return r||`https://eu.ui-avatars.com/api/?background=fff&color=f9f9f9&bold=true&background=000000&name=${encodeURIComponent(t||"")}`}r.s(["_",0,function(r){return t(r.logoUrl||r.parent?.logoUrl,r.name)},"i",0,t])},319658,r=>r.a(async(t,e)=>{try{var a=r.i(480485),n=r.i(677850),o=t([n]);[n]=o.then?(await o)():o,r.s(["f",0,r=>{if(r?.avatarUrl){var t;return t=r.avatarUrl,n.z.string().url().safeParse(t).success?t:a.p+t}return a.p+a.f}]),e()}catch(r){e(r)}},!1)]})();
+
+//# sourceMappingURL=packages_0me7yfbo9-gb8._.js.map

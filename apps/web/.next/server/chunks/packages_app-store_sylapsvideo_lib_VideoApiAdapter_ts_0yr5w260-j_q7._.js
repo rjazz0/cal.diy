@@ -1,0 +1,3 @@
+module.exports=[1342,e=>{"use strict";var s=e.i(460471);e.s(["default",0,()=>({getAvailability:()=>Promise.resolve([]),createMeeting:async()=>{let e=(0,s.f)();return Promise.resolve({type:"sylaps_video",id:e,password:"",url:`https://sylaps.com/r/${e}`})},deleteMeeting:async()=>{Promise.resolve()},updateMeeting:e=>Promise.resolve({type:"sylaps_video",id:e.meetingId,password:e.meetingPassword,url:e.meetingUrl})})])}];
+
+//# sourceMappingURL=packages_app-store_sylapsvideo_lib_VideoApiAdapter_ts_0yr5w260-j_q7._.js.map

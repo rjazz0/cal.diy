@@ -1,0 +1,3 @@
+module.exports=[278609,a=>{"use strict";var b=a.i(187924),c=a.i(572131),d=a.i(193578),e=a.i(214608),f=a.i(139278);a.s(["default",0,function(){let{t:a}=(0,d.f)(),[g,h]=(0,c.useState)("");return(0,b.jsxs)("div",{className:"stack-y-4 text-sm",children:[(0,b.jsx)(f.O,{placeholder:"San Francisco",value:g,name:"Enter City",onChange:async a=>{h(a.target.value)}}),(0,b.jsx)(e.K,{href:`webcal://weather-in-calendar.com/cal/weather-cal.php?city=${g}&units=metric&temperature=day`,children:a("add_to_calendar")})]})}])},966822,function(a){a.n(a.i(278609))}];
+
+//# sourceMappingURL=1cv4_weather_in_your_calendar_components_AppSettingsInterface_tsx_0ww4sdyvte5_f._.js.map

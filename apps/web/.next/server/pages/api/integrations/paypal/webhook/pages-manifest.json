@@ -1,0 +1,3 @@
+{
+  "/api/integrations/paypal/webhook": "pages/api/integrations/paypal/webhook.js"
+}

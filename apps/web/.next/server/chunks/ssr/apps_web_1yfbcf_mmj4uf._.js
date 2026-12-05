@@ -1,0 +1,3 @@
+module.exports=[[635593,a=>{var b=a.i(907997),c=a.i(718458);a.s(["default",0,function(){return(0,b.jsx)(c.SkeletonLoader,{})}])},914702,a=>{let b=(0,a.i(211857).registerClientReference)(function(){throw Error("Attempted to call SkeletonLoader() from the server but SkeletonLoader is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/apps/web/modules/webhooks/views/webhooks-skeleton.tsx","SkeletonLoader");a.s(["SkeletonLoader",0,b])},718458,a=>{var b=a.i(914702);a.n(b)}],821815,function(a){a.n(a.i(635593))}];
+
+//# sourceMappingURL=apps_web_1yfbcf_mmj4uf._.js.map

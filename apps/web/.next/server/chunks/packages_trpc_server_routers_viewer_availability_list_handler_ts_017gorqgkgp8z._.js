@@ -1,0 +1,3 @@
+module.exports=[847962,e=>e.a(async(a,t)=>{try{var d=e.i(286735),i=e.i(604760),l=a([d,i]);[d,i]=l.then?(await l)():l;let r=async({ctx:e})=>{let a,{user:t}=e,l=await i._.schedule.findMany({where:{userId:t.id},select:{id:!0,name:!0,availability:!0,timeZone:!0},orderBy:{id:"asc"}});if(0===l.length)return{schedules:[]};try{let e=new d.f(i._);a=await e.getDefaultScheduleId(t.id),t.defaultScheduleId||await i._.user.update({where:{id:t.id},data:{defaultScheduleId:a}})}catch(e){a=null}return{schedules:l.map(e=>({...e,isDefault:e.id===a}))}};e.s(["listHandler",0,r]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=packages_trpc_server_routers_viewer_availability_list_handler_ts_017gorqgkgp8z._.js.map

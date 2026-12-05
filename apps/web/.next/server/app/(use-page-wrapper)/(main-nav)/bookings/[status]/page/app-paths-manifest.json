@@ -1,0 +1,3 @@
+{
+  "/(use-page-wrapper)/(main-nav)/bookings/[status]/page": "app/(use-page-wrapper)/(main-nav)/bookings/[status]/page.js"
+}

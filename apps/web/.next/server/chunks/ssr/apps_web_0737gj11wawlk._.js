@@ -1,0 +1,3 @@
+module.exports=[[683027,a=>{var b=a.i(907997),c=a.i(639080);a.s(["default",0,function(){return(0,b.jsx)(c.SkeletonLoader,{})}])},283082,a=>{let b=(0,a.i(211857).registerClientReference)(function(){throw Error("Attempted to call SkeletonLoader() from the server but SkeletonLoader is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/apps/web/modules/settings/my-account/profile-skeleton.tsx","SkeletonLoader");a.s(["SkeletonLoader",0,b])},639080,a=>{var b=a.i(283082);a.n(b)}],99999,function(a){a.n(a.i(683027))}];
+
+//# sourceMappingURL=apps_web_0737gj11wawlk._.js.map

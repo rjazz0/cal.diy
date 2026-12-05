@@ -1,0 +1,3 @@
+module.exports=[820084,function(a){a.n(a.i(7552))},134415,a=>{"use strict";var b=a.i(877444),c=a.i(71811),d=a.i(185591),e=a.i(910201),f=a.i(507472),g=a.i(98089),h=a.i(103689);let i=b.z.object({label:c.z.string(),value:c.z.string()});d.z.array(i);let j=[{label:"on_booking_option",value:"ON_BOOKING"}],k=[j[0].value,...j.slice(1).map(a=>a.value)];e.z.enum(k);let l=h.f.merge(b.z.object({price:f.z.number(),currency:c.z.string(),paymentOption:c.z.string().optional(),enabled:g.z.boolean().optional(),credentialId:f.z.number().optional()})),m=b.z.object({});a.s(["s",0,j,"F",0,l,"C",0,m])}];
+
+//# sourceMappingURL=packages_app-store_btcpayserver_02chikzei6jnn._.js.map

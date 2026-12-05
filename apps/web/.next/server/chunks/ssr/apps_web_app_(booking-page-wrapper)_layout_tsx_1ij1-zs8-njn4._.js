@@ -1,0 +1,3 @@
+module.exports=[266079,a=>{"use strict";var b=a.i(907997),c=a.i(905246),d=a.i(266384);async function e({children:a}){let f=(await (0,c.headers)()).get("x-csp-nonce")??void 0;return(0,b.jsx)(b.Fragment,{children:(0,b.jsx)(d.default,{isBookingPage:!0,requiresLicense:!1,nonce:f,children:a})})}a.s(["default",0,e])},305759,function(a){a.n(a.i(266079))}];
+
+//# sourceMappingURL=apps_web_app_%28booking-page-wrapper%29_layout_tsx_1ij1-zs8-njn4._.js.map

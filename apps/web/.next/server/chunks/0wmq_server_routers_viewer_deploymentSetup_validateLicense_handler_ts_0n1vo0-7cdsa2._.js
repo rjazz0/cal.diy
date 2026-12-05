@@ -1,0 +1,3 @@
+module.exports=[549419,e=>{"use strict";var i=e.i(59639);class a{async checkLicense(){return!0}static async validateLicenseKey(e){return!0}}let s=async({input:e})=>{let{licenseKey:s}=e;if("1"===i.default.env.NEXT_PUBLIC_IS_E2E)return{valid:!0,message:"License key is valid (E2E mode)"};try{let e=await a.validateLicenseKey(s);return{valid:e,message:e?"License key is valid":"License key is invalid"}}catch(e){return console.error("License validation failed:",e),{valid:!1,message:"License key validation failed"}}};e.s(["validateLicenseHandler",0,s])}];
+
+//# sourceMappingURL=0wmq_server_routers_viewer_deploymentSetup_validateLicense_handler_ts_0n1vo0-7cdsa2._.js.map

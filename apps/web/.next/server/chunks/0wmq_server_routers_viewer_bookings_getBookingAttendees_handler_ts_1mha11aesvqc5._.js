@@ -1,0 +1,3 @@
+module.exports=[919593,e=>e.a(async(t,n)=>{try{var o=e.i(604760),r=t([o]);[o]=r.then?(await r)():r;let s=async({ctx:e,input:t})=>{let n=await o._.bookingSeat.findUniqueOrThrow({where:{referenceUid:t.seatReferenceUid},select:{booking:{select:{_count:{select:{seatsReferences:!0}}}}}});if(!n)throw Error("Booking not found");return n.booking._count.seatsReferences};e.s(["getBookingAttendeesHandler",0,s]),n()}catch(e){n(e)}},!1)];
+
+//# sourceMappingURL=0wmq_server_routers_viewer_bookings_getBookingAttendees_handler_ts_1mha11aesvqc5._.js.map

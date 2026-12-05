@@ -1,0 +1,3 @@
+module.exports=[276584,a=>{"use strict";var b=a.i(187924),c=a.i(359572);a.s(["f",0,function({className:a,...d}){return(0,b.jsx)("div",{className:(0,c.f)("animate-skeleton rounded-sm [--skeleton-highlight:--alpha(var(--color-white)/64%)] [background:linear-gradient(120deg,transparent_40%,var(--skeleton-highlight),transparent_60%)_var(--color-muted)_0_0/200%_100%_fixed] dark:[--skeleton-highlight:--alpha(var(--color-white)/4%)]",a),"data-slot":"skeleton",...d})}])}];
+
+//# sourceMappingURL=packages_coss-ui_src_components_skeleton_tsx_20_05wfmjf0s1._.js.map

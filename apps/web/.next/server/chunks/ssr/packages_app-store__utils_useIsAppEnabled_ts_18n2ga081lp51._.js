@@ -1,0 +1,3 @@
+module.exports=[644963,a=>{"use strict";var b=a.i(572131),c=a.i(425990);a.s(["f",0,function(a){let{getAppData:d,setAppData:e}=(0,c._)(),[f,g]=(0,b.useState)(()=>{let b=d("enabled");if(!a.credentialOwner)return b??!1;let c=d("credentialId");return(b&&(a.userCredentialIds.some(a=>a===c)||a.credentialOwner.credentialId===c))??!1});return{enabled:f,updateEnabled:b=>{b||e("credentialId",void 0),b&&(a.userCredentialIds?.length||a.credentialOwner?.credentialId)&&e("credentialId",a.credentialOwner?.credentialId||a.userCredentialIds[0]),g(b)}}}])}];
+
+//# sourceMappingURL=packages_app-store__utils_useIsAppEnabled_ts_18n2ga081lp51._.js.map

@@ -1,0 +1,3 @@
+module.exports=[314158,a=>{"use strict";var b=a.i(187924),c=a.i(139278);a.s(["default",0,({getAppData:a,setAppData:d,disabled:e,slug:f})=>{let g=a("trackingId");return(0,b.jsx)(c.O,{dataTestid:f,name:"Tracking ID",value:g,disabled:e,onChange:a=>{d("trackingId",a.target.value)}})}])},644027,function(a){a.n(a.i(314158))}];
+
+//# sourceMappingURL=0ysl_app-store_fathom_components_EventTypeAppSettingsInterface_tsx_1ro-8i_5o3qtt._.js.map

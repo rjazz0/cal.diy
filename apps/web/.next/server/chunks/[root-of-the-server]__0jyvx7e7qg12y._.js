@@ -1,0 +1,3 @@
+module.exports=[483324,(e,r,t)=>{r.exports=e.x("node:querystring",()=>require("node:querystring"))},85372,e=>{"use strict";var r=e.i(666680),t=e.i(59639);e.s(["f",0,function(e){if("string"!=typeof e.query.state)return;let n=JSON.parse(e.query.state),s=e.session?.user?.id;return s&&t.default.env.NEXTAUTH_SECRET&&(n.nonce=(0,r.randomUUID)(),n.nonceHash=(0,r.createHmac)("sha256",t.default.env.NEXTAUTH_SECRET).update(`${n.nonce}:${s}`).digest("hex")),JSON.stringify(n)}])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0jyvx7e7qg12y._.js.map

@@ -1,0 +1,3 @@
+module.exports=[469935,e=>e.a(async(t,a)=>{try{var i=e.i(611928),o=t([i]);[i]=o.then?(await o)():o;let r=i.U.getSubLogger({prefix:["triggerDelegationCredentialErrorWebhook"]});async function n(e){r.debug("Delegation credential webhooks are not available in community edition")}e.s(["f",0,n]),a()}catch(e){a(e)}},!1)];
+
+//# sourceMappingURL=0ysl_features_webhooks_lib_triggerDelegationCredentialErrorWebhook_ts_129fk20dujw_5._.js.map

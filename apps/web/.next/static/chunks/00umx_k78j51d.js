@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,125817,e=>{"use strict";var t=e.i(843476),i=e.i(271645),n=e.i(309852),a=e.i(241511),c=e.i(297232);e.s(["default",0,function({app:e,eventType:s,onAppInstallSuccess:l}){let{getAppData:u,setAppData:d}=(0,n._)(),o=u("trackingId"),[r,h]=(0,i.useState)(u("enabled"));return(0,t.jsx)(a.f,{onAppInstallSuccess:l,app:e,switchOnClick:e=>{e?h(!0):h(!1)},switchChecked:r,teamId:s.team?.id||void 0,children:(0,t.jsx)(c.O,{name:"Tracking ID",value:o,onChange:e=>{d("trackingId",e.target.value)}})})}])},652957,function(e){e.n(e.i(125817))}]);
+
+//# sourceMappingURL=2p_6ifqzk2f39.js.map

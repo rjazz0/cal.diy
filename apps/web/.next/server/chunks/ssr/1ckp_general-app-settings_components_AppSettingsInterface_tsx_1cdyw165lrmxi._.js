@@ -1,0 +1,3 @@
+module.exports=[580651,a=>{"use strict";var b=a.i(187924),c=a.i(572131),d=a.i(193578),e=a.i(139278),f=a.i(214608);a.s(["default",0,function(){let{t:a}=(0,d.f)(),[g,h]=(0,c.useState)("");return(0,b.jsxs)("div",{className:"stack-y-4 px-4 pb-4 pt-4 text-sm",children:[(0,b.jsx)(e.O,{placeholder:"Some Input",value:g,name:"Enter Input",onChange:async a=>{h(a.target.value)}}),(0,b.jsx)(f.K,{children:a("submit")})]})}])},743636,function(a){a.n(a.i(580651))}];
+
+//# sourceMappingURL=1ckp_general-app-settings_components_AppSettingsInterface_tsx_1cdyw165lrmxi._.js.map

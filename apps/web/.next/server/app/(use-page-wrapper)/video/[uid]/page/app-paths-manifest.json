@@ -1,0 +1,3 @@
+{
+  "/(use-page-wrapper)/video/[uid]/page": "app/(use-page-wrapper)/video/[uid]/page.js"
+}

@@ -1,0 +1,3 @@
+module.exports=[31233,e=>e.a(async(n,t)=>{try{var r=e.i(604760),u=e.i(118562),a=n([r]);[r]=a.then?(await a)():a;let i=async({ctx:e})=>{let{user:n}=e,t=await r._.booking.count({where:{status:u.r.PENDING,userId:n.id,endTime:{gt:new Date}}});return(await r._.booking.groupBy({by:["recurringEventId"],_count:{recurringEventId:!0},where:{recurringEventId:{not:{equals:null}},status:{equals:"PENDING"},userId:n.id,endTime:{gt:new Date}}})).reduce((e,n)=>e-(n._count?.recurringEventId-1),t)};e.s(["bookingUnconfirmedCountHandler",0,i]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_me_bookingUnconfirmedCount_handler_ts_0b_szj06f59p6._.js.map

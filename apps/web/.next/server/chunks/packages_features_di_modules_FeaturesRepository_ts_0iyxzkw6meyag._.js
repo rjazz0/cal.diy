@@ -1,0 +1,3 @@
+module.exports=[743e3,e=>e.a(async(a,t)=>{try{var E=e.i(52346),i=e.i(638e3),s=e.i(405343),R=e.i(32460),c=e.i(959633),f=a([c]);[c]=f.then?(await f)():f;let l=(0,R.createModule)(),O=E.f.FEATURES_REPOSITORY,d=E.f.FEATURES_REPOSITORY_MODULE,o=(0,s.f)({module:l,moduleToken:d,token:O,classs:i.f,dep:c.J});e.s(["f",0,{token:O,loadModule:o}]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=packages_features_di_modules_FeaturesRepository_ts_0iyxzkw6meyag._.js.map

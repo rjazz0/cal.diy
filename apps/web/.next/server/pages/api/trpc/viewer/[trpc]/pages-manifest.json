@@ -1,0 +1,3 @@
+{
+  "/api/trpc/viewer/[trpc]": "pages/api/trpc/viewer/[trpc].js"
+}

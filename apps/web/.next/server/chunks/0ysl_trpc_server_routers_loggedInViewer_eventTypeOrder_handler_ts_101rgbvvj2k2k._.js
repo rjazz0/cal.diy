@@ -1,0 +1,3 @@
+module.exports=[451567,e=>e.a(async(a,d)=>{try{var i=e.i(604760),r=e.i(187318),s=a([i,r]);[i,r]=s.then?(await s)():s;let t=async({ctx:e,input:a})=>{let{user:d}=e,s=new Set((await i._.eventType.findMany({select:{id:!0},where:{id:{in:a.ids},OR:[{userId:d.id},{users:{some:{id:d.id}}},{team:{members:{some:{userId:d.id}}}}]}})).map(e=>e.id));if(a.ids.some(e=>!s.has(e)))throw new r.TRPCError({code:"UNAUTHORIZED"});await Promise.all(a.ids.reverse().map((e,a)=>i._.eventType.update({where:{id:e},data:{position:a}})))};e.s(["eventTypeOrderHandler",0,t]),d()}catch(e){d(e)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_loggedInViewer_eventTypeOrder_handler_ts_101rgbvvj2k2k._.js.map

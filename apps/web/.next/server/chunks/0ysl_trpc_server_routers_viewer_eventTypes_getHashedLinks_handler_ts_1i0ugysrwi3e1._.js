@@ -1,0 +1,3 @@
+module.exports=[147972,e=>e.a(async(a,t)=>{try{var i=e.i(622820),n=e.i(617016),s=a([i,n]);[i,n]=s.then?(await s)():s;let r=async({ctx:e,input:a})=>{let{linkIds:t}=a;if(!t.length)return[];let s=i.f.create(),r=await s.findLinksWithEventTypeDetails(t),l=new n.f;return(await Promise.all(r.map(async a=>await l.checkUserPermissionForLink(a,e.user.id)?{id:a.id,linkId:a.link,expiresAt:a.expiresAt,maxUsageCount:a.maxUsageCount,usageCount:a.usageCount}:null))).filter(e=>null!==e)};e.s(["getHashedLinksHandler",0,r]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_eventTypes_getHashedLinks_handler_ts_1i0ugysrwi3e1._.js.map

@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,160131,t=>{"use strict";var e=t.i(843476),n=t.i(271645);t.s(["default",0,function(t){let o=async()=>{let t=await fetch("/api/integrations/vital/token",{method:"POST",body:JSON.stringify({}),headers:{"Content-Type":"application/json"}});if(!t.ok)throw Error("Failed to get link token");return await t.json()},[i,r]=(0,n.useState)(!1);return(0,e.jsx)(e.Fragment,{children:t.render({onClick(){r(!0),o().then(t=>{r(!1),window.open(`${t.url}&token=${t.token}`,"_self")}).catch(t=>{r(!1),console.error(t)})},loading:i})})}])},580020,function(t){t.n(t.i(160131))}]);
+
+//# sourceMappingURL=25793ch-dv1gz.js.map

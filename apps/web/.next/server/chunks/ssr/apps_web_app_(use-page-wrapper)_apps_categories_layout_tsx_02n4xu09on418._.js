@@ -1,0 +1,3 @@
+module.exports=[324782,a=>{"use strict";var b=a.i(907997),c=a.i(401477);let d=async()=>await (0,c.T)(a=>a("app_store"),a=>a("app_store_description"),void 0,void 0,"/apps/categories");a.s(["default",0,function({children:a}){return(0,b.jsx)(b.Fragment,{children:a})},"generateMetadata",0,d])},489550,function(a){a.n(a.i(324782))}];
+
+//# sourceMappingURL=apps_web_app_%28use-page-wrapper%29_apps_categories_layout_tsx_02n4xu09on418._.js.map

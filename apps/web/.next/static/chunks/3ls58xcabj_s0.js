@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,115328,t=>{"use strict";var e=t.i(843476),a=t.i(297232);t.s(["default",0,({getAppData:t,setAppData:i,disabled:n,slug:r})=>{let c=t("trackingId");return(0,e.jsx)(a.O,{dataTestid:r,name:"Tracking ID",value:c,disabled:n,onChange:t=>{i("trackingId",t.target.value)}})}])},462560,function(t){t.n(t.i(115328))}]);
+
+//# sourceMappingURL=37bstyrz31h2c.js.map

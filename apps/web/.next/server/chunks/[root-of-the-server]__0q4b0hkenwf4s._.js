@@ -1,0 +1,3 @@
+module.exports=[953685,e=>{e.v(t=>Promise.all(["server/chunks/[externals]_next-i18next_serverSideTranslations_1ozdtdwx5dqwt.js"].map(t=>e.l(t))).then(()=>t(391854)))},42077,e=>{"use strict";var t=e.i(878786);let a=async({input:a})=>{let{locale:n}=a,{serverSideTranslations:r}=await e.A(953685);return{i18n:await r(n,["common","vital"],t.default),locale:n}};e.s(["i18nHandler",0,a])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0q4b0hkenwf4s._.js.map

@@ -1,0 +1,3 @@
+module.exports=[[460471,e=>{var t=e.i(129674);e.s(["f",()=>t.f])},528381,e=>{var t=e.i(243839),l=e.i(329823);let n=t.z.object({nextcloudTalkHost:l.z.string(),nextcloudTalkPattern:l.z.string().optional(),nextcloudTalkClientId:l.z.string(),nextcloudTalkClientSecret:l.z.string()}),r=t.z.object({});e.s(["F",0,r,"C",0,n])},135378,e=>{function t({credentialId:e}){return"number"==typeof e&&e<0}let l=e=>e?{...e,delegatedTo:null,delegatedToId:null,delegationCredentialId:null}:null;e.s(["Y",0,l,"m",0,e=>e.map(l),"t",0,t,"a",0,t])}],483324,(e,t,l)=>{t.exports=e.x("node:querystring",()=>require("node:querystring"))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0o8ejoibjpb55._.js.map

@@ -1,0 +1,3 @@
+module.exports=[340973,a=>{"use strict";var b=a.i(187924),c=a.i(572131),d=a.i(425990),e=a.i(575093),f=a.i(139278);a.s(["default",0,function({app:a,eventType:g,onAppInstallSuccess:h}){let{getAppData:i,setAppData:j}=(0,d._)(),k=i("trackingId"),[l,m]=(0,c.useState)(i("enabled"));return(0,b.jsx)(e.f,{onAppInstallSuccess:h,app:a,switchOnClick:a=>{a?m(!0):m(!1)},switchChecked:l,teamId:g.team?.id||void 0,children:(0,b.jsx)(f.O,{name:"Tracking ID",value:k,onChange:a=>{j("trackingId",a.target.value)}})})}])},624070,function(a){a.n(a.i(340973))}];
+
+//# sourceMappingURL=1ckp_booking-pages-tag_components_EventTypeAppCardInterface_tsx_0tbsqw0rrg4lq._.js.map

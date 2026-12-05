@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,745069,t=>{"use strict";var i=t.i(843476),a=t.i(297232);t.s(["default",0,({getAppData:t,setAppData:e,disabled:n})=>{let r=t("trackingId");return(0,i.jsx)(a.O,{name:"Tracking ID","data-testid":"gtm-tracking-id-input",value:r,disabled:n,onChange:t=>{e("trackingId",t.target.value)}})}])},53864,function(t){t.n(t.i(745069))}]);
+
+//# sourceMappingURL=378q2ukfnltcy.js.map

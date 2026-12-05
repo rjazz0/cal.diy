@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[160778,a=>{var b=a.i(717226);a.s(["f",0,class{static async findTravelSchedulesByUserId(a){return await b._.travelSchedule.findMany({where:{userId:a},select:{id:!0,startDate:!0,endDate:!0,timeZone:!0}})}}])},547268,a=>{var b=a.i(160778);let c=async({ctx:a})=>await b.f.findTravelSchedulesByUserId(a.user.id);a.s(["getTravelSchedulesHandler",0,c])}]})();
+
+//# sourceMappingURL=packages_0jrvcnu_wq4ue._.js.map

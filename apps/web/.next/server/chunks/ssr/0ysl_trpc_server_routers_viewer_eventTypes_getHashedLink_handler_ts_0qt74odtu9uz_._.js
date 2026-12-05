@@ -1,0 +1,3 @@
+module.exports=[567069,a=>{"use strict";var b=a.i(112022),c=a.i(911814);a.i(719108);var d=a.i(729123);let e=async({ctx:a,input:e})=>{let{linkId:f}=e;if(!f)throw new d.K({code:"BAD_REQUEST",message:"Missing link ID"});let g=b.f.create(),h=await g.findLinkWithEventTypeDetails(f);if(!h)throw new d.K({code:"NOT_FOUND",message:"Hashed link not found"});let i=new c.f;if(!await i.checkUserPermissionForLink(h,a.user.id))throw new d.K({code:"FORBIDDEN",message:"You don't have permission to access this link"});return{id:h.id,link:h.link,expiresAt:h.expiresAt,maxUsageCount:h.maxUsageCount,usageCount:h.usageCount}};a.s(["getHashedLinkHandler",0,e])}];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_eventTypes_getHashedLink_handler_ts_0qt74odtu9uz_._.js.map

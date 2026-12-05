@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,437956,e=>{"use strict";var t=e.i(843476),a=e.i(271645),c=e.i(12346),i=e.i(857739),n=e.i(297232);e.s(["default",0,function(){let{t:e}=(0,c.f)(),[r,l]=(0,a.useState)("");return(0,t.jsxs)("div",{className:"stack-y-4 text-sm",children:[(0,t.jsx)(n.O,{placeholder:"San Francisco",value:r,name:"Enter City",onChange:async e=>{l(e.target.value)}}),(0,t.jsx)(i.K,{href:`webcal://weather-in-calendar.com/cal/weather-cal.php?city=${r}&units=metric&temperature=day`,children:e("add_to_calendar")})]})}])},904581,function(e){e.n(e.i(437956))}]);
+
+//# sourceMappingURL=3tyq9xke81tan.js.map

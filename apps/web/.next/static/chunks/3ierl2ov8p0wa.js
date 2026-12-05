@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,391280,e=>{"use strict";var t=e.i(843476),i=e.i(12346),s=e.i(473459),l=e.i(146079);e.s(["default",0,function(){let{t:e}=(0,i.f)();return(0,t.jsx)(s.default,{children:(0,t.jsxs)("div",{className:"max-w-(--breakpoint-lg)",children:[(0,t.jsx)(l.c,{}),(0,t.jsx)("p",{className:"text-subtle mt-6 text-xs leading-tight md:hidden",children:e("more_page_footer")})]})})}])}]);
+
+//# sourceMappingURL=29yy4wfqy_zfx.js.map

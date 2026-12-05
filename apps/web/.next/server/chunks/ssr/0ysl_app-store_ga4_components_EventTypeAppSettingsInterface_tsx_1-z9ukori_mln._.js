@@ -1,0 +1,3 @@
+module.exports=[455271,a=>{"use strict";var b=a.i(187924),c=a.i(139278);a.s(["default",0,({getAppData:a,setAppData:d,disabled:e})=>{let f=a("trackingId");return(0,b.jsx)(c.O,{name:"Tracking ID",value:f,disabled:e,onChange:a=>{d("trackingId",a.target.value)}})}])},864389,function(a){a.n(a.i(455271))}];
+
+//# sourceMappingURL=0ysl_app-store_ga4_components_EventTypeAppSettingsInterface_tsx_1-z9ukori_mln._.js.map

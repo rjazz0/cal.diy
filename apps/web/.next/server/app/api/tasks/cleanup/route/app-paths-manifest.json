@@ -1,0 +1,3 @@
+{
+  "/api/tasks/cleanup/route": "app/api/tasks/cleanup/route.js"
+}

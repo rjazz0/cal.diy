@@ -1,0 +1,3 @@
+module.exports=[483324,(e,t,r)=>{t.exports=e.x("node:querystring",()=>require("node:querystring"))},85372,e=>{"use strict";var t=e.i(666680),r=e.i(59639);e.s(["f",0,function(e){if("string"!=typeof e.query.state)return;let n=JSON.parse(e.query.state),i=e.session?.user?.id;return i&&r.default.env.NEXTAUTH_SECRET&&(n.nonce=(0,t.randomUUID)(),n.nonceHash=(0,t.createHmac)("sha256",r.default.env.NEXTAUTH_SECRET).update(`${n.nonce}:${i}`).digest("hex")),JSON.stringify(n)}])},636503,e=>{"use strict";let t=e.i(982604).U.getSubLogger({prefix:["triggerDelegationCredentialErrorWebhook"]});async function r(e){t.debug("Delegation credential webhooks are not available in community edition")}e.s(["f",0,r])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__1tihmfdz41dq-._.js.map

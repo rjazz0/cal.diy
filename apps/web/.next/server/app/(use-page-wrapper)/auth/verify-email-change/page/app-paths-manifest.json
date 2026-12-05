@@ -1,0 +1,3 @@
+{
+  "/(use-page-wrapper)/auth/verify-email-change/page": "app/(use-page-wrapper)/auth/verify-email-change/page.js"
+}

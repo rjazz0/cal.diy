@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,99305,e=>{"use strict";var n=e.i(843476),t=e.i(383995);e.s(["default",0,function(e){let i=(0,t.f)("exchange2016_calendar");return(0,n.jsx)(n.Fragment,{children:e.render({onClick(){i.mutate("")},loading:i.isPending})})}])},295745,function(e){e.n(e.i(99305))}]);
+
+//# sourceMappingURL=35o_3mq90o-gb.js.map

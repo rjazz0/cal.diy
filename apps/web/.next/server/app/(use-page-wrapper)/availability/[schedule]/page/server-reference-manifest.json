@@ -1,0 +1,25 @@
+{
+  "node": {
+    "003a09ff196baea3c16f0206675654d4250b01b88a": {
+      "workers": {
+        "app/(use-page-wrapper)/availability/[schedule]/page": {
+          "moduleId": 814664,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateAvailabilityList",
+      "filename": "apps/web/app/(use-page-wrapper)/(main-nav)/availability/actions.ts"
+    },
+    "4056e13d9dc41b1bf469924089e9bea4504cf84b66": {
+      "workers": {
+        "app/(use-page-wrapper)/availability/[schedule]/page": {
+          "moduleId": 814664,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateSchedulePage",
+      "filename": "apps/web/app/(use-page-wrapper)/availability/[schedule]/actions.ts"
+    }
+  },
+  "edge": {}
+}

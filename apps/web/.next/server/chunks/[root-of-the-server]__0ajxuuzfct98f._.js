@@ -1,0 +1,3 @@
+module.exports=[285308,e=>{e.v(e=>Promise.resolve().then(()=>e(119398)))},672069,e=>e.a(async(r,t)=>{try{var a=e.i(940932),s=e.i(604760),i=r([a,s]);[a,s]=i.then?(await i)():i;let d=async({ctx:e,input:r})=>{let{id:t}=r,i={AND:[{id:t}]};Array.isArray(i.AND)&&(r.eventTypeId?i.AND.push({eventTypeId:r.eventTypeId}):"ADMIN"===e.user.role?i.AND.push({OR:[{platform:!0},{userId:e.user.id}]}):i.AND.push({userId:e.user.id}));let d=await s._.webhook.findFirst({where:i});return d&&(await s._.webhook.delete({where:{id:d.id}}),await (0,a.z)(d,d.eventTriggers,[])),{id:t}};e.s(["deleteHandler",0,d]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0ajxuuzfct98f._.js.map

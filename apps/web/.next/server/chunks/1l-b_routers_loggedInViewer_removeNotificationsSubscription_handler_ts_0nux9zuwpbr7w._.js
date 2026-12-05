@@ -1,0 +1,3 @@
+module.exports=[593979,i=>i.a(async(e,t)=>{try{var s=i.i(604760),a=e([s]);[s]=a.then?(await a)():a;let r=async({ctx:i})=>{let{user:e}=i,t=await s.U.notificationsSubscriptions.findFirst({where:{userId:e.id}});return t&&await s.U.notificationsSubscriptions.delete({where:{id:t.id}}),{message:"Subscription removed successfully"}};i.s(["removeNotificationsSubscriptionHandler",0,r]),t()}catch(i){t(i)}},!1)];
+
+//# sourceMappingURL=1l-b_routers_loggedInViewer_removeNotificationsSubscription_handler_ts_0nux9zuwpbr7w._.js.map

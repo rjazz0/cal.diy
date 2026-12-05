@@ -1,0 +1,35 @@
+{
+  "node": {
+    "0044678250dc78f15f95e4f9bbb0ae866d4773be80": {
+      "workers": {
+        "app/(use-page-wrapper)/settings/(settings-layout)/my-account/appearance/page": {
+          "moduleId": 32525,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateHasTeamPlan",
+      "filename": "apps/web/app/cache/membership.ts"
+    },
+    "7f01bd12f1de6068d786e27413196f188a20ecee40": {
+      "workers": {
+        "app/(use-page-wrapper)/settings/(settings-layout)/my-account/appearance/page": {
+          "moduleId": 32525,
+          "async": false
+        }
+      },
+      "exportedName": "getCachedHasTeamPlan",
+      "filename": "apps/web/app/cache/membership.ts"
+    },
+    "00aac62c07db3795cc31731864f72b11af71e96d51": {
+      "workers": {
+        "app/(use-page-wrapper)/settings/(settings-layout)/my-account/appearance/page": {
+          "moduleId": 32525,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateSettingsAppearance",
+      "filename": "apps/web/app/(use-page-wrapper)/settings/(settings-layout)/my-account/appearance/actions.ts"
+    }
+  },
+  "edge": {}
+}

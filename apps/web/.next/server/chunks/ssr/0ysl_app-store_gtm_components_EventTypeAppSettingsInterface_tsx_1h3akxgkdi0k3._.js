@@ -1,0 +1,3 @@
+module.exports=[400097,a=>{"use strict";var b=a.i(187924),c=a.i(139278);a.s(["default",0,({getAppData:a,setAppData:d,disabled:e})=>{let f=a("trackingId");return(0,b.jsx)(c.O,{name:"Tracking ID","data-testid":"gtm-tracking-id-input",value:f,disabled:e,onChange:a=>{d("trackingId",a.target.value)}})}])},642769,function(a){a.n(a.i(400097))}];
+
+//# sourceMappingURL=0ysl_app-store_gtm_components_EventTypeAppSettingsInterface_tsx_1h3akxgkdi0k3._.js.map

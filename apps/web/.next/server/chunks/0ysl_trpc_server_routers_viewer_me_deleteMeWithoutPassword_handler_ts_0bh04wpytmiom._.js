@@ -1,0 +1,3 @@
+module.exports=[632913,e=>e.a(async(r,t)=>{try{var i=e.i(16980),a=e.i(31654),o=e.i(604760),d=e.i(118562),s=r([i,o]);[i,o]=s.then?(await s)():s;let n=async({ctx:e})=>{let r=await o._.user.findUnique({where:{email:e.user.email.toLowerCase()}});if(!r)throw Error(a.f.UserNotFound);if(r.identityProvider===d.K.CAL||r.twoFactorEnabled)throw Error(a.f.SocialIdentityProviderRequired);await (0,i.D)(r).catch(console.warn),await o._.user.delete({where:{id:e.user.id}})};e.s(["deleteMeWithoutPasswordHandler",0,n]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_me_deleteMeWithoutPassword_handler_ts_0bh04wpytmiom._.js.map

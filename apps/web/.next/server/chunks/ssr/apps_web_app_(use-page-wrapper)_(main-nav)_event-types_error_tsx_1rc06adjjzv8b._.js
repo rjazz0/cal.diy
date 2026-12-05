@@ -1,0 +1,3 @@
+module.exports=[687732,a=>{"use strict";let b=(0,a.i(211857).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/apps/web/app/(use-page-wrapper)/(main-nav)/event-types/error.tsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/apps/web/app/(use-page-wrapper)/(main-nav)/event-types/error.tsx","default");a.s(["default",0,b])},549144,a=>{"use strict";var b=a.i(687732);a.n(b)},366162,function(a){a.n(a.i(549144))}];
+
+//# sourceMappingURL=apps_web_app_%28use-page-wrapper%29_%28main-nav%29_event-types_error_tsx_1rc06adjjzv8b._.js.map

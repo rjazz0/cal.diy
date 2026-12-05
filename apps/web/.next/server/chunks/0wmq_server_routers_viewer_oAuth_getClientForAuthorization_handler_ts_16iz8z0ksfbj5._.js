@@ -1,0 +1,3 @@
+module.exports=[772963,e=>e.a(async(r,t)=>{try{var i=e.i(164475),a=e.i(58409),o=e.i(242622),n=e.i(972597),s=e.i(107456),c=e.i(187318),d=r([i,n,s,c]);[i,n,s,c]=d.then?(await d)():d;let l=async({ctx:e,input:r})=>{try{let{clientId:t,redirectUri:a}=r,o=(0,i.f)(),n=await o.getClientForAuthorization(t,a,e.user.id);return{clientId:n.clientId,redirectUri:n.redirectUri,name:n.name,logo:n.logo,isTrusted:n.isTrusted}}catch(e){if(e instanceof o.Z)throw new c.TRPCError({code:(0,s.m)((0,n.K)(e)),message:a.R[e?.data?.reason]??e.message,cause:e});throw e}};e.s(["getClientForAuthorizationHandler",0,l]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=0wmq_server_routers_viewer_oAuth_getClientForAuthorization_handler_ts_16iz8z0ksfbj5._.js.map

@@ -1,0 +1,3 @@
+module.exports=[866416,e=>e.a(async(t,a)=>{try{var n=e.i(604760),r=t([n]);[n]=r.then?(await r)():r;let l=async({ctx:e,input:t})=>{let{id:a}=t;return await n._.eventTypeCustomInput.deleteMany({where:{eventTypeId:a}}),await n._.eventType.delete({where:{id:a}}),{id:a}};e.s(["deleteHandler",0,l]),a()}catch(e){a(e)}},!1)];
+
+//# sourceMappingURL=packages_trpc_server_routers_viewer_eventTypes_delete_handler_ts_0mq83s51hs5ny._.js.map

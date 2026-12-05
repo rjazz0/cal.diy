@@ -1,0 +1,15 @@
+{
+  "node": {
+    "006e0d2da1e089dce35a7ebf01f46e0624972306b7": {
+      "workers": {
+        "app/(use-page-wrapper)/settings/(settings-layout)/developer/webhooks/new/page": {
+          "moduleId": 934003,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateWebhooksList",
+      "filename": "apps/web/app/(use-page-wrapper)/settings/(settings-layout)/developer/webhooks/(with-loader)/actions.ts"
+    }
+  },
+  "edge": {}
+}

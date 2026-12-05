@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,149821,e=>{"use strict";var t=e.i(843476),i=e.i(309852),n=e.i(241511),c=e.i(88155),a=e.i(297232);e.s(["default",0,function({app:e,eventType:l,onAppInstallSuccess:o}){let{getAppData:s,setAppData:u,disabled:d}=(0,i._)(),r=s("SITE_ID"),{enabled:h,updateEnabled:p}=(0,c.f)(e);return(0,t.jsx)(n.f,{onAppInstallSuccess:o,app:e,switchOnClick:e=>{p(e)},switchChecked:h,teamId:l.team?.id||void 0,children:(0,t.jsx)(a.O,{disabled:d,name:"Site ID",value:r,placeholder:"Enter your Site ID",onChange:e=>{u("SITE_ID",e.target.value)}})})}])},671581,function(e){e.n(e.i(149821))}]);
+
+//# sourceMappingURL=2k_39x38vht8d.js.map

@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,86210,t=>{"use strict";var i=t.i(843476),e=t.i(618566),n=t.i(241511),s=t.i(88155),a=t.i(24509);t.s(["default",0,function({app:t,eventType:c,onAppInstallSuccess:o}){let p=(0,e.usePathname)(),{enabled:u,updateEnabled:d}=(0,s.f)(t);return(0,i.jsx)(n.f,{onAppInstallSuccess:o,returnTo:`${a.P}${p}?tabName=apps`,app:t,teamId:c.team?.id||void 0,switchOnClick:t=>{d(t)},switchChecked:u,hideAppCardOptions:!0})}])},74344,function(t){t.n(t.i(86210))}]);
+
+//# sourceMappingURL=3h_ewelk6ychh.js.map

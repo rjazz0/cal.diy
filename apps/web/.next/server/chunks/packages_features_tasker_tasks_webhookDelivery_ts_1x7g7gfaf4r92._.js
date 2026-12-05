@@ -1,0 +1,3 @@
+module.exports=[203109,e=>e.a(async(r,o)=>{try{var s=e.i(115199),a=e.i(138132),t=e.i(611928),i=r([s,a,t]);[s,a,t]=i.then?(await i)():i;let h=t.U.getSubLogger({prefix:["webhookDelivery"]});async function c(e,r){try{if(!r)throw Error("Task ID is required for webhook delivery consumer");let o=a.f.parse(JSON.parse(e)),t=(0,s.getWebhookTaskConsumer)();await t.processWebhookTask(o,r)}catch(e){throw h.error("Failed to process webhook delivery task",{taskId:r,error:e instanceof Error?e.message:String(e)}),e}}e.s(["webhookDelivery",0,c]),o()}catch(e){o(e)}},!1)];
+
+//# sourceMappingURL=packages_features_tasker_tasks_webhookDelivery_ts_1x7g7gfaf4r92._.js.map

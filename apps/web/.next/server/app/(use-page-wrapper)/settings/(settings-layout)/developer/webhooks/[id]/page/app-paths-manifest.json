@@ -1,0 +1,3 @@
+{
+  "/(use-page-wrapper)/settings/(settings-layout)/developer/webhooks/[id]/page": "app/(use-page-wrapper)/settings/(settings-layout)/developer/webhooks/[id]/page.js"
+}

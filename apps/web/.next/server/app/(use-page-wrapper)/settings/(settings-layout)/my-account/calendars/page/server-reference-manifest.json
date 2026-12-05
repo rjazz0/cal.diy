@@ -1,0 +1,15 @@
+{
+  "node": {
+    "00ac2490907443027d01ffc91179b6cd5a342a821b": {
+      "workers": {
+        "app/(use-page-wrapper)/settings/(settings-layout)/my-account/calendars/page": {
+          "moduleId": 73534,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateSettingsCalendars",
+      "filename": "apps/web/app/cache/path/settings/my-account/index.ts"
+    }
+  },
+  "edge": {}
+}

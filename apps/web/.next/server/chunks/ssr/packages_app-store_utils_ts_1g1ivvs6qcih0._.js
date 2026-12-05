@@ -1,0 +1,3 @@
+module.exports=[836276,a=>{"use strict";var b=a.i(378002);a.i(229507),a.i(341719);let c=Object.values(Object.keys(b.f).reduce((a,c)=>{let d=b.f[c];return a[c]=d,delete a[c]["/*"],delete a[c].__createdUsingCli,a},{})),d=["messaging","conferencing","video"];a.s(["w",0,function({appCategories:a,concurrentMeetings:b,isPaid:c}){return!c&&!a.some(a=>"calendar"===a||d.includes(a)&&!b)},"x",0,function(a){return c.find(b=>b.slug===a)},"f",0,function(a){return a.some(a=>"conferencing"===a||"video"===a)}],836276)}];
+
+//# sourceMappingURL=packages_app-store_utils_ts_1g1ivvs6qcih0._.js.map

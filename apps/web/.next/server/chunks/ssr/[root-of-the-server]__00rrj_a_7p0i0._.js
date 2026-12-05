@@ -1,0 +1,3 @@
+module.exports=[331909,a=>a.a(async(b,c)=>{try{var d=await a.y("i18next-7028df691f79f26b");a.n(d),c()}catch(a){c(a)}},!0),814747,(a,b,c)=>{b.exports=a.x("path",()=>require("path"))},127669,(a,b,c)=>{b.exports=a.x("react",()=>require("react"))},508171,(a,b,c)=>{b.exports=a.x("react/jsx-runtime",()=>require("react/jsx-runtime"))},169226,a=>{a.v(b=>Promise.all(["server/chunks/ssr/[root-of-the-server]__154w7cycd3ds0._.js"].map(b=>a.l(b))).then(()=>b(833703)))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__00rrj_a_7p0i0._.js.map

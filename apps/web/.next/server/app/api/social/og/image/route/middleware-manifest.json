@@ -1,0 +1,55 @@
+{
+  "sorted_middleware": [
+    "/api/social/og/image/route"
+  ],
+  "middleware": {},
+  "instrumentation": null,
+  "functions": {
+    "/api/social/og/image/route": {
+      "files": [
+        "server/middleware-build-manifest.js",
+        "server/interception-route-rewrite-manifest.js",
+        "required-server-files.js",
+        "server/server-reference-manifest.js",
+        "server/app/api/social/og/image/route_client-reference-manifest.js",
+        "server/edge/chunks/044u_web__next-internal_server_app_api_social_og_image_route_actions_1_vo8i7isb6cl.js",
+        "server/edge/chunks/[root-of-the-server]__1y4g1ibm6xy_q._.js",
+        "server/edge/chunks/_1gduai9xz1-o1._.js",
+        "server/edge/chunks/[root-of-the-server]__0167nzzqnv55c._.js",
+        "server/edge/chunks/turbopack-node_modules_next_dist_esm_build_templates_edge-wrapper_1bu0g-ckohjvi.js"
+      ],
+      "name": "app/api/social/og/image/route",
+      "page": "/api/social/og/image/route",
+      "entrypoint": "server/edge/chunks/turbopack-node_modules_next_dist_esm_build_templates_edge-wrapper_1bu0g-ckohjvi.js",
+      "matchers": [
+        {
+          "regexp": "^/api/social/og/image(?:/)?$",
+          "originalSource": "/api/social/og/image"
+        }
+      ],
+      "wasm": [
+        {
+          "name": "wasm_10a187050363648b49a36c79d5266d2c",
+          "filePath": "server/edge/chunks/node_modules_next_dist_compiled_@vercel_og_yoga_0athij3ijk6je.wasm"
+        },
+        {
+          "name": "wasm_f44326dff3d0cd7f857642d1f1155024",
+          "filePath": "server/edge/chunks/node_modules_next_dist_compiled_@vercel_og_resvg_0athij3ijk6je.wasm"
+        }
+      ],
+      "assets": [
+        {
+          "name": "server/edge/assets/Geist-Regular.05-7db9wczy07.ttf",
+          "filePath": "server/edge/assets/Geist-Regular.05-7db9wczy07.ttf"
+        }
+      ],
+      "env": {
+        "__NEXT_BUILD_ID": "zEn9RHd_GaMIPu2O2cMHY",
+        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "IsEBWc0WZONcIX/0YTD3h2X2w4qu/k+zhHvPIwv+tnM=",
+        "__NEXT_PREVIEW_MODE_ID": "52146caa99e69f838781aba9970a468f",
+        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "9171dade81ef50a9842e1511807388f4ed60c962b634b75ae1d895404c59082b",
+        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "1eb3c428bf5fcf1431e38875c104c194648f1a4f5883e915cad7975c4d8e5452"
+      }
+    }
+  }
+}

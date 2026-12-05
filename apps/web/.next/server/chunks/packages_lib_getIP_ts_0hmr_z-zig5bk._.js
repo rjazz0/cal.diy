@@ -1,0 +1,3 @@
+module.exports=[317942,e=>{"use strict";var r=e.i(59639),t=e.i(861166),n=e.i(982604);let i=t.f.array(t.f.string());e.s(["U",0,function(e){for(let r of["cf-connecting-ip","true-client-ip","x-forwarded-for","x-real-ip"]){let t=e instanceof Request?e.headers.get(r):e.headers[r];if(t)return function(e){let r=Array.isArray(e)?e[0]:e.split(",")[0];return r?.trim()??""}(t)}return"127.0.0.1"},"D",0,function(e){let t=r.default.env.IP_BANLIST||"[]";return!!i.parse(JSON.parse(t)).includes(e)&&(n.U.warn(`Found banned IP: ${e} in IP_BANLIST`),!0)}])}];
+
+//# sourceMappingURL=packages_lib_getIP_ts_0hmr_z-zig5bk._.js.map

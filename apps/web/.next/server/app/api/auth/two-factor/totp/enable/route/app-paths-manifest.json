@@ -1,0 +1,3 @@
+{
+  "/api/auth/two-factor/totp/enable/route": "app/api/auth/two-factor/totp/enable/route.js"
+}

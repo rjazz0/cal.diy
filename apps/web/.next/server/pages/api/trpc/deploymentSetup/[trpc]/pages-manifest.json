@@ -1,0 +1,3 @@
+{
+  "/api/trpc/deploymentSetup/[trpc]": "pages/api/trpc/deploymentSetup/[trpc].js"
+}

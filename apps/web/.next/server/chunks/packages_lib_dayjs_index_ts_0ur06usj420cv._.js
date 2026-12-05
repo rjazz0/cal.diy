@@ -1,0 +1,3 @@
+module.exports=[658360,t=>{"use strict";var r=t.i(329823),e=t.i(52e3);let f=t=>{let r=t.match(/([+-]\d{2}:\d{2})$/),f=r?r[1]:"+00:00";return(0,e.f)(t).utcOffset(f)},n=r.z.string().transform(f);t.s(["X",0,function(t,r){return t?(0,e.f)(r).tz(t).utcOffset():null},"t",0,t=>{try{return(0,e.f)().tz(t),!0}catch(t){return!1}},"i",0,f,"f",0,n,"A",0,t=>t instanceof Date?(0,e.f)(t).format("YYYY-MM-DD"):t.format("YYYY-MM-DD")])}];
+
+//# sourceMappingURL=packages_lib_dayjs_index_ts_0ur06usj420cv._.js.map

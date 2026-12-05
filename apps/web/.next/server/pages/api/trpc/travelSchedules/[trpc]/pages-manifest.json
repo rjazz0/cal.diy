@@ -1,0 +1,3 @@
+{
+  "/api/trpc/travelSchedules/[trpc]": "pages/api/trpc/travelSchedules/[trpc].js"
+}

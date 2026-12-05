@@ -1,0 +1,3 @@
+module.exports=[285920,a=>{"use strict";var b=a.i(187924),c=a.i(875003),d=a.i(214608);a.s(["default",0,function({providers:a}){return a?(0,b.jsx)("div",{className:"center mt-10 justify-between stack-y-5 text-center align-baseline",children:Object.values(a).map(a=>(0,b.jsx)("div",{children:(0,b.jsxs)(d.K,{onClick:()=>(0,c.signIn)(a.id),children:["Sign in with ",a.name]})},a.name))}):null}])}];
+
+//# sourceMappingURL=apps_web_modules_auth_signin-view_tsx_19u19chuexy93._.js.map

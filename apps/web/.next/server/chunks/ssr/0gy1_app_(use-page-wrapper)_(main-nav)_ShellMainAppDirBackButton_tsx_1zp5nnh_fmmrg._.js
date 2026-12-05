@@ -1,0 +1,3 @@
+module.exports=[277916,a=>{"use strict";var b=a.i(187924),c=a.i(50944),d=a.i(214608);a.s(["ShellMainAppDirBackButton",0,({backPath:a})=>{let e=(0,c.useRouter)();return(0,b.jsx)(d.K,{variant:"icon",size:"sm",color:"minimal",onClick:()=>"string"==typeof a?e.push(a):e.back(),StartIcon:"arrow-left","aria-label":"Go Back",className:"rounded-md ltr:mr-2 rtl:ml-2","data-testid":"go-back-button"})}])}];
+
+//# sourceMappingURL=0gy1_app_%28use-page-wrapper%29_%28main-nav%29_ShellMainAppDirBackButton_tsx_1zp5nnh_fmmrg._.js.map

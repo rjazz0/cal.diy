@@ -1,0 +1,3 @@
+module.exports=[455271,a=>{"use strict";var b=a.i(187924),c=a.i(139278);a.s(["default",0,({getAppData:a,setAppData:d,disabled:e})=>{let f=a("trackingId");return(0,b.jsx)(c.O,{name:"Tracking ID",value:f,disabled:e,onChange:a=>{d("trackingId",a.target.value)}})}])},864389,function(a){a.n(a.i(455271))},237748,a=>{"use strict";var b=a.i(187924),c=a.i(924630);a.s(["f",0,function(a){let{className:d,...e}=a;return(0,b.jsx)("label",{className:(0,c.f)("text-default text-emphasis mb-2 block text-sm font-medium leading-none",d),...e,children:a.children})}])}];
+
+//# sourceMappingURL=packages_173s4c1_gmhvv._.js.map

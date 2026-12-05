@@ -1,0 +1,3 @@
+{
+  "/(use-page-wrapper)/payment/[uid]/page": "app/(use-page-wrapper)/payment/[uid]/page.js"
+}

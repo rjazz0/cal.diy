@@ -1,0 +1,3 @@
+module.exports=[828407,a=>{"use strict";var b=a.i(187924),c=a.i(238246),d=a.i(50944);a.s(["default",0,function({children:a}){return"/settings/admin/playground"===(0,d.usePathname)()?a:(0,b.jsxs)("div",{children:[(0,b.jsx)(c.default,{href:"/settings/admin/playground",className:"text-sm underline",children:"← Playground"}),(0,b.jsx)("div",{className:"h-8"}),(0,b.jsx)("div",{children:a})]})}])}];
+
+//# sourceMappingURL=1oco_settings_%28admin-layout%29_admin_playground_layout_tsx_1h0q5ib-7khu7._.js.map
