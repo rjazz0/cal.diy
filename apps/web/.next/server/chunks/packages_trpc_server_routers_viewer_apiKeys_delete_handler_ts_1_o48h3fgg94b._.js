@@ -1,0 +1,3 @@
+module.exports=[348583,e=>e.a(async(a,t)=>{try{var r=e.i(604760),d=a([r]);[r]=d.then?(await d)():d;let i=async({ctx:e,input:a})=>{let{id:t}=a,d=await r.U.apiKey.findUnique({where:{id:t}});return await r.U.user.update({where:{id:e.user.id},data:{apiKeys:{delete:{id:t}}}}),d&&"zapier"===d.appId&&await r.U.webhook.deleteMany({where:{userId:e.user.id,appId:"zapier"}}),{id:t}};e.s(["deleteHandler",0,i]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=packages_trpc_server_routers_viewer_apiKeys_delete_handler_ts_1_o48h3fgg94b._.js.map

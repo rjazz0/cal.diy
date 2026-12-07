@@ -1,0 +1,3 @@
+module.exports=[52828,a=>{"use strict";let b=(0,a.i(211857).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/apps/web/app/(use-page-wrapper)/settings/(admin-layout)/admin/playground/layout.tsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/apps/web/app/(use-page-wrapper)/settings/(admin-layout)/admin/playground/layout.tsx","default");a.s(["default",0,b])},590171,a=>{"use strict";var b=a.i(52828);a.n(b)},774001,function(a){a.n(a.i(590171))}];
+
+//# sourceMappingURL=1oco_settings_%28admin-layout%29_admin_playground_layout_tsx_0y3gb7ghl4pii._.js.map

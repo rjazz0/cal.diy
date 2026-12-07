@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[7063,t=>{t.s(["f",0,t=>{let[e,r]=t.split("@"),s=e.split("+")[0];return`${s}@${r}`}])},398349,t=>{var e=t.i(59639),r=t.i(7063);t.s(["f",0,()=>{var t;return(t=e.default.env.BLACKLISTED_GUEST_EMAILS)?t.split(",").map(t=>t.trim().toLowerCase()).filter(t=>t.length>0).map(t=>t.includes("@")?(0,r.f)(t):t):[]}])}]})();
+
+//# sourceMappingURL=packages_lib_0m90i1w0nhw3z._.js.map

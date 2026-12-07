@@ -1,0 +1,3 @@
+module.exports=[127669,(a,b,c)=>{b.exports=a.x("react",()=>require("react"))},508171,(a,b,c)=>{b.exports=a.x("react/jsx-runtime",()=>require("react/jsx-runtime"))},893396,(a,b,c)=>{b.exports=a.x("superjson-96b55488db3a53c6",()=>require("superjson-96b55488db3a53c6"))},169226,a=>{a.v(b=>Promise.all(["server/chunks/ssr/[root-of-the-server]__154w7cycd3ds0._.js"].map(b=>a.l(b))).then(()=>b(833703)))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__1ja1te-igc_sb._.js.map

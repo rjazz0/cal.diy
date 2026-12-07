@@ -1,0 +1,3 @@
+module.exports=[870431,a=>{"use strict";let b=(0,a.i(211857).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/apps/web/app/(use-page-wrapper)/refer/loading.tsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/apps/web/app/(use-page-wrapper)/refer/loading.tsx","default");a.s(["default",0,b])},707555,a=>{"use strict";var b=a.i(870431);a.n(b)},132287,function(a){a.n(a.i(707555))}];
+
+//# sourceMappingURL=apps_web_app_%28use-page-wrapper%29_refer_loading_tsx_1390gzbz83u-q._.js.map

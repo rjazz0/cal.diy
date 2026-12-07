@@ -1,0 +1,3 @@
+module.exports=[[314158,a=>{var b=a.i(187924),c=a.i(139278);a.s(["default",0,({getAppData:a,setAppData:d,disabled:e,slug:f})=>{let g=a("trackingId");return(0,b.jsx)(c.O,{dataTestid:f,name:"Tracking ID",value:g,disabled:e,onChange:a=>{d("trackingId",a.target.value)}})}])},237748,a=>{var b=a.i(187924),c=a.i(924630);a.s(["f",0,function(a){let{className:d,...e}=a;return(0,b.jsx)("label",{className:(0,c.f)("text-default text-emphasis mb-2 block text-sm font-medium leading-none",d),...e,children:a.children})}])},150098,a=>{var b=a.i(375667);a.s(["f",()=>b.U])}],644027,function(a){a.n(a.i(314158))}];
+
+//# sourceMappingURL=packages_1k8io3q_zp04t._.js.map

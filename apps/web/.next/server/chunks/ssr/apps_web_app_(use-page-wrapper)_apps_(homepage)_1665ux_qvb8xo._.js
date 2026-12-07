@@ -1,0 +1,3 @@
+module.exports=[[770765,a=>{var b=a.i(907997),c=a.i(537445);a.s(["default",0,function(){return(0,b.jsx)(c.AppHomePageSkeleton,{})}])},542960,a=>{let b=(0,a.i(211857).registerClientReference)(function(){throw Error("Attempted to call AppHomePageSkeleton() from the server but AppHomePageSkeleton is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/apps/web/app/(use-page-wrapper)/apps/(homepage)/skeleton.tsx","AppHomePageSkeleton");a.s(["AppHomePageSkeleton",0,b])},537445,a=>{var b=a.i(542960);a.n(b)}],714685,function(a){a.n(a.i(770765))}];
+
+//# sourceMappingURL=apps_web_app_%28use-page-wrapper%29_apps_%28homepage%29_1665ux_qvb8xo._.js.map

@@ -1,0 +1,3 @@
+module.exports=[90140,a=>{"use strict";var b=a.i(112022),c=a.i(911814);let d=async({ctx:a,input:d})=>{let{linkIds:e}=d;if(!e.length)return[];let f=b.f.create(),g=await f.findLinksWithEventTypeDetails(e),h=new c.f;return(await Promise.all(g.map(async b=>await h.checkUserPermissionForLink(b,a.user.id)?{id:b.id,linkId:b.link,expiresAt:b.expiresAt,maxUsageCount:b.maxUsageCount,usageCount:b.usageCount}:null))).filter(a=>null!==a)};a.s(["getHashedLinksHandler",0,d])}];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_eventTypes_getHashedLinks_handler_ts_08izgr6dh8e5x._.js.map

@@ -1,0 +1,3 @@
+module.exports=[[694287,a=>{var b=a.i(907997),c=a.i(928499);a.s(["default",0,function(){return(0,b.jsx)(c.WebhookFormSkeleton,{titleKey:"edit_webhook"})}])},73805,a=>{let b=(0,a.i(211857).registerClientReference)(function(){throw Error("Attempted to call WebhookFormSkeleton() from the server but WebhookFormSkeleton is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/apps/web/modules/webhooks/views/webhook-form-skeleton.tsx","WebhookFormSkeleton");a.s(["WebhookFormSkeleton",0,b])},928499,a=>{var b=a.i(73805);a.n(b)}],853312,function(a){a.n(a.i(694287))}];
+
+//# sourceMappingURL=apps_web_1fi2w86huju_j._.js.map

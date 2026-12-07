@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[934320,e=>{var a=e.i(721178);async function s(e){let s=await a.U.app.findUnique({where:{slug:e}});return s?.keys||{}}e.s(["f",0,s])},19455,e=>{var a=e.i(665670);let s=async(e,s,r)=>a.e&&process.env.CALCOM_CREDENTIAL_SYNC_ENDPOINT&&a.R&&r?await fetch(process.env.CALCOM_CREDENTIAL_SYNC_ENDPOINT,{method:"POST",headers:{[a.s]:a.R},body:new URLSearchParams({calcomUserId:r.toString(),appSlug:s})}):await e();e.s(["f",0,s])}]})();
+
+//# sourceMappingURL=packages_app-store__utils_1bx39uq0r45kf._.js.map

@@ -1,0 +1,3 @@
+module.exports=[714047,e=>e.a(async(t,s)=>{try{var a=e.i(787577),n=e.i(604760),u=t([a,n]);[a,n]=u.then?(await u)():u;let r=async({ctx:e})=>{let{user:t}=e,s=await new a.f(n.U).getUserStats({userId:t.id}),u=s?.teams.reduce((e,t)=>e+t.team.eventTypes.length,0);return{id:t.id,sumOfBookings:s?._count.bookings,sumOfCalendars:s?._count.userLevelSelectedCalendars,sumOfTeams:s?._count.teams,sumOfEventTypes:s?._count.eventTypes,sumOfTeamEventTypes:u}};e.s(["myStatsHandler",0,r]),s()}catch(e){s(e)}},!1)];
+
+//# sourceMappingURL=packages_trpc_server_routers_viewer_me_myStats_handler_ts_1zgnf1j-9ayx0._.js.map

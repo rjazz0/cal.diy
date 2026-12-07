@@ -1,0 +1,3 @@
+module.exports=[973061,function(a){a.n(a.i(634500))},76914,a=>{"use strict";let b=["BIF","CLP","DJF","GNF","JPY","KMF","KRW","MGA","PYG","RWF","UGX","VND","VUV","XAF","XOF","XPF"],c=(a,c)=>b.includes(c.toUpperCase())?a:a/100;a.s(["S",0,c,"P",0,(a,c)=>b.includes(c.toUpperCase())?a:Math.round(100*a),"i",0,(a,b,d="en")=>"BTC"===b?`${a} sats`:(b=b?.toUpperCase()||"USD",`${Intl.NumberFormat(d,{style:"currency",currency:b}).format(c(a,b))}`),"W",0,a=>{try{let b=Intl.NumberFormat("en",{style:"currency",currency:a}).formatToParts(1).find(a=>"currency"===a.type);return b?.value||"$"}catch{return console.warn(`Failed to get currency symbol for ${a}, falling back to $`),"$"}}])}];
+
+//# sourceMappingURL=packages_0wae9fq57hj04._.js.map

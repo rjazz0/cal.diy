@@ -1,0 +1,3 @@
+module.exports=[606377,a=>a.a(async(e,t)=>{try{var c=a.i(604760),r=e([c]);[c]=r.then?(await r)():r;let l=async({input:a})=>{let{userId:e}=a;return await c._.user.update({where:{id:e},data:{backupCodes:null,twoFactorEnabled:!1,twoFactorSecret:null}}),{success:!0,userId:e}};a.s(["default",0,l]),t()}catch(a){t(a)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_admin_removeTwoFactor_handler_ts_1kcafck-xmjdf._.js.map

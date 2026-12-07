@@ -1,0 +1,3 @@
+module.exports=[981230,e=>e.a(async(t,a)=>{try{var r=e.i(186403),s=e.i(187318),n=t([r,s]);async function i({ctx:e,input:t}){let a=(0,r.f)();try{return await a.updateSettings(e.user.id,t.countryCode??null,t.resetDisabledHolidays)}catch(e){throw new s.TRPCError({code:"BAD_REQUEST",message:e instanceof Error?e.message:"Failed to update settings"})}}[r,s]=n.then?(await n)():n,e.s(["updateSettingsHandler",0,i]),a()}catch(e){a(e)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_holidays_updateSettings_handler_ts_00_6e5of146gx._.js.map

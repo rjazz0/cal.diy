@@ -1,0 +1,3 @@
+module.exports=[760169,a=>{"use strict";var b=a.i(861944);let c=async({ctx:a})=>{let{user:c}=a,d=await b.c.findAllProfilesForUserIncludingMovedUser(c),e=d.find(a=>c.movedToProfileId===a.id)||d.find(a=>c.organizationId===a.organizationId)||d[0];return{id:c.id,username:c.username,email:c.email,timeFormat:c.timeFormat,timeZone:c.timeZone,defaultScheduleId:c.defaultScheduleId,weekStart:c.weekStart,organizationId:e.organizationId,organization:{isPlatform:e.organization?.isPlatform??!1,id:e.organizationId??null}}};a.s(["platformMeHandler",0,c])}];
+
+//# sourceMappingURL=packages_trpc_server_routers_viewer_me_platformMe_handler_ts_1zbygrm0j978i._.js.map

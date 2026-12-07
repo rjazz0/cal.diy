@@ -1,0 +1,3 @@
+{
+  "/api/trpc/auth/[trpc]": "pages/api/trpc/auth/[trpc].js"
+}

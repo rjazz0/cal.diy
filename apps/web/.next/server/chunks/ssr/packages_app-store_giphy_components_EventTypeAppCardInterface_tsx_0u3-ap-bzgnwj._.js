@@ -1,0 +1,3 @@
+module.exports=[60669,a=>{"use strict";var b=a.i(187924),c=a.i(425990),d=a.i(575093),e=a.i(644963),f=a.i(193578),g=a.i(162441);a.s(["default",0,function({app:a,eventType:h,onAppInstallSuccess:i}){let{getAppData:j,setAppData:k,disabled:l}=(0,c._)(),{enabled:m,updateEnabled:n}=(0,e.f)(a),{t:o}=(0,f.f)();return(0,b.jsx)(d.f,{onAppInstallSuccess:i,app:a,description:o("confirmation_page_gif"),switchOnClick:a=>{n(a)},switchChecked:m,teamId:h.team?.id||void 0,children:(0,b.jsx)(g.default,{eventType:h,slug:a.slug,disabled:l,getAppData:j,setAppData:k})})}])},723509,function(a){a.n(a.i(60669))}];
+
+//# sourceMappingURL=packages_app-store_giphy_components_EventTypeAppCardInterface_tsx_0u3-ap-bzgnwj._.js.map

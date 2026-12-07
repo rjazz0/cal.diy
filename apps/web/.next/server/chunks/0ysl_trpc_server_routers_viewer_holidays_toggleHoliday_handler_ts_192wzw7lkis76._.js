@@ -1,0 +1,3 @@
+module.exports=[328764,e=>e.a(async(a,r)=>{try{var o=e.i(186403),t=e.i(187318),i=a([o,t]);async function l({ctx:e,input:a}){let r=(0,o.f)();try{return await r.toggleHoliday(e.user.id,a.holidayId,a.enabled)}catch(e){throw new t.TRPCError({code:"INTERNAL_SERVER_ERROR",message:e instanceof Error?e.message:"Failed to toggle holiday"})}}[o,t]=i.then?(await i)():i,e.s(["toggleHolidayHandler",0,l]),r()}catch(e){r(e)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_holidays_toggleHoliday_handler_ts_192wzw7lkis76._.js.map

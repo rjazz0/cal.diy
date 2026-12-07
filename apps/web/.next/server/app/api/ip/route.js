@@ -1,0 +1,11 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/ip/route.js")
+R.c("server/chunks/packages_lib_getIP_ts_0hmr_z-zig5bk._.js")
+R.c("server/chunks/_02hy21s7eysdt._.js")
+R.c("server/chunks/[root-of-the-server]__0y-_qujw4tirc._.js")
+R.c("server/chunks/[root-of-the-server]__19mq43or81zcu._.js")
+R.c("server/chunks/node_modules_zod_v3_0pj4wgezb4suj._.js")
+R.c("server/chunks/packages_lib_logger_ts_1-iq77ad51fa5._.js")
+R.c("server/chunks/packages_lib_constants_ts_043f6m0xslifo._.js")
+R.c("server/chunks/apps_web__next-internal_server_app_api_ip_route_actions_1vr85qj6c8s6j.js")
+R.m(73518)
+module.exports=R.m(73518).exports

@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[460471,e=>{var s=e.i(129674);e.s(["f",()=>s.f])},1342,e=>{var s=e.i(460471);e.s(["default",0,()=>({getAvailability:()=>Promise.resolve([]),createMeeting:async()=>{let e=(0,s.f)();return Promise.resolve({type:"sylaps_video",id:e,password:"",url:`https://sylaps.com/r/${e}`})},deleteMeeting:async()=>{Promise.resolve()},updateMeeting:e=>Promise.resolve({type:"sylaps_video",id:e.meetingId,password:e.meetingPassword,url:e.meetingUrl})})])}]})();
+
+//# sourceMappingURL=_0ccpy2l7x1ohh._.js.map

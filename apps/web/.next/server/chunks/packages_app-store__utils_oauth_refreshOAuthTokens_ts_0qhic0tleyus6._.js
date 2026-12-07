@@ -1,0 +1,3 @@
+module.exports=[19455,e=>{"use strict";var s=e.i(665670);let a=async(e,a,r)=>s.e&&process.env.CALCOM_CREDENTIAL_SYNC_ENDPOINT&&s.R&&r?await fetch(process.env.CALCOM_CREDENTIAL_SYNC_ENDPOINT,{method:"POST",headers:{[s.s]:s.R},body:new URLSearchParams({calcomUserId:r.toString(),appSlug:a})}):await e();e.s(["f",0,a])}];
+
+//# sourceMappingURL=packages_app-store__utils_oauth_refreshOAuthTokens_ts_0qhic0tleyus6._.js.map

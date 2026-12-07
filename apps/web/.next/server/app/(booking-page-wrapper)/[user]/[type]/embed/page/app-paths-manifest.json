@@ -1,0 +1,3 @@
+{
+  "/(booking-page-wrapper)/[user]/[type]/embed/page": "app/(booking-page-wrapper)/[user]/[type]/embed/page.js"
+}

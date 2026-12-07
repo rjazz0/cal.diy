@@ -1,0 +1,4 @@
+(()=>{"use strict";module.exports=[99819,a=>{var b=a.i(137936),c=a.i(118558);async function d(){(0,c.revalidatePath)("/event-types")}(0,a.i(713095).ensureServerEntryExports)([d]),(0,b.registerServerReference)(d,"002f33c886684473434557cc1e7496bcfb0b077887",null),a.s(["002f33c886684473434557cc1e7496bcfb0b077887",0,d],99819)},713095,(a,b,c)=>{function d(a){for(let b=0;b<a.length;b++){let c=a[b];if("function"!=typeof c)throw Error(`A "use server" file can only export async functions, found ${typeof c}.
+Read more: https://nextjs.org/docs/messages/invalid-use-server-value`)}}Object.defineProperty(c,"__esModule",{value:!0}),Object.defineProperty(c,"ensureServerEntryExports",{enumerable:!0,get:function(){return d}})},137936,(a,b,c)=>{Object.defineProperty(c,"__esModule",{value:!0}),Object.defineProperty(c,"registerServerReference",{enumerable:!0,get:function(){return d.registerServerReference}});let d=a.r(211857)}]})();
+
+//# sourceMappingURL=_0nsvr3ugf3ynn._.js.map

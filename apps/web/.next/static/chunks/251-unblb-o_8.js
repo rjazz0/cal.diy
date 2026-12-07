@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,546446,s=>{"use strict";var e=s.i(843476),i=s.i(941739);s.s(["IconGrid",0,s=>(0,e.jsxs)("div",{className:s.rootClassName,children:[(0,e.jsx)("h2",{className:"font-cal mt-6 text-lg font-medium",children:s.title}),(0,e.jsx)("div",{className:"grid grid-cols-2 lg:grid-cols-6",children:s.icons.map(c=>(0,e.jsxs)("div",{className:"flex items-center gap-1",children:[(0,e.jsx)(i.f,{name:c,className:s.iconClassName}),(0,e.jsx)("div",{children:c})]},c))})]})])}]);
+
+//# sourceMappingURL=43vm8-65zkseq.js.map

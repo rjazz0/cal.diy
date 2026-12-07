@@ -1,0 +1,23 @@
+{
+  "devFiles": [],
+  "ampDevFiles": [],
+  "polyfillFiles": [
+    "static/chunks/0cz1d0mv5g_q7.js"
+  ],
+  "lowPriorityFiles": [],
+  "rootMainFiles": [
+    "static/chunks/1gu1j4haci6n3.js",
+    "static/chunks/337x8yvmdw2z8.js",
+    "static/chunks/43gly62ylucj6.js",
+    "static/chunks/2w_aqeekgdzf2.js",
+    "static/chunks/26k1i-27dxnwg.js",
+    "static/chunks/turbopack-18hpueb50ebbw.js"
+  ],
+  "pages": {},
+  "ampFirstPages": [],
+  "rootMainFilesTree": {},
+  "pagesChunkGroupBootstrapParams": {
+    "/(use-page-wrapper)/auth/verify-email-change/page": {"otherChunks":["static/chunks/1gu1j4haci6n3.js","static/chunks/337x8yvmdw2z8.js","static/chunks/43gly62ylucj6.js","static/chunks/2w_aqeekgdzf2.js","static/chunks/26k1i-27dxnwg.js"],"runtimeModuleIds":[494553]}
+  },
+  "chunkLoadingGlobal": "TURBOPACK"
+}

@@ -1,0 +1,3 @@
+{
+  "/api/cron/webhookTriggers/route": "app/api/cron/webhookTriggers/route.js"
+}

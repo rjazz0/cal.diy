@@ -1,0 +1,1 @@
+{"version":3,"sources":["turbopack:///[project]/apps/web/components/apps/stripepayment/Setup.tsx"],"sourcesContent":["export default function StripePaymentSetup() {\n  return null;\n}\n"],"names":["StripePaymentSetup"],"mappings":"yJAAe,SAASA,EACtB,OAAO,IACT"}

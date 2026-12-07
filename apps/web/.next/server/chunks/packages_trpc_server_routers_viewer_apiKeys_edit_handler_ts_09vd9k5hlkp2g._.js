@@ -1,0 +1,3 @@
+module.exports=[560309,e=>e.a(async(a,t)=>{try{var r=e.i(604760),s=a([r]);[r]=s.then?(await s)():s;let i=async({ctx:e,input:a})=>{let{id:t,...s}=a,{apiKeys:[i]}=await r.U.user.update({where:{id:e.user.id},data:{apiKeys:{update:{where:{id:t},data:s}}},select:{apiKeys:{where:{id:t}}}});return i};e.s(["editHandler",0,i]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=packages_trpc_server_routers_viewer_apiKeys_edit_handler_ts_09vd9k5hlkp2g._.js.map

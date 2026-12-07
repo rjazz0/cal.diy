@@ -1,0 +1,3 @@
+module.exports=[659554,a=>{"use strict";var b=a.i(187924),c=a.i(572131);a.s(["default",0,function(a){let d=async()=>{let a=await fetch("/api/integrations/vital/token",{method:"POST",body:JSON.stringify({}),headers:{"Content-Type":"application/json"}});if(!a.ok)throw Error("Failed to get link token");return await a.json()},[e,f]=(0,c.useState)(!1);return(0,b.jsx)(b.Fragment,{children:a.render({onClick(){f(!0),d().then(a=>{f(!1),window.open(`${a.url}&token=${a.token}`,"_self")}).catch(a=>{f(!1),console.error(a)})},loading:e})})}])},202190,function(a){a.n(a.i(659554))}];
+
+//# sourceMappingURL=packages_app-store_vital_components_InstallAppButton_tsx_0mbxrlg-q8hgu._.js.map

@@ -1,0 +1,3 @@
+module.exports=[301600,e=>e.a(async(r,a)=>{try{var t=e.i(604760),s=e.i(776199),i=e.i(187318),n=r([t,s,i]);[t,s,i]=n.then?(await n)():n;let u=async({ctx:e})=>{let{user:{id:r}}=e,a=await t._.user.findUnique({where:{id:r},select:{metadata:!0}});if(!a)throw new i.TRPCError({code:"INTERNAL_SERVER_ERROR",message:"User not found"});let n=s.e.parse(a.metadata);return{isPremium:!!n?.isPremium,username:null}};e.s(["stripeCustomerHandler",0,u]),a()}catch(e){a(e)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_loggedInViewer_stripeCustomer_handler_ts_1v53t6opw0hp8._.js.map

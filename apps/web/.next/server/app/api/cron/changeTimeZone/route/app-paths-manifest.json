@@ -1,0 +1,3 @@
+{
+  "/api/cron/changeTimeZone/route": "app/api/cron/changeTimeZone/route.js"
+}

@@ -1,0 +1,3 @@
+module.exports=[268457,a=>{"use strict";var b=a.i(717226),c=a.i(289915);let d=async({ctx:a})=>{let{user:d}=a,e=await b._.booking.count({where:{status:c.q.PENDING,userId:d.id,endTime:{gt:new Date}}});return(await b._.booking.groupBy({by:["recurringEventId"],_count:{recurringEventId:!0},where:{recurringEventId:{not:{equals:null}},status:{equals:"PENDING"},userId:d.id,endTime:{gt:new Date}}})).reduce((a,b)=>a-(b._count?.recurringEventId-1),e)};a.s(["bookingUnconfirmedCountHandler",0,d])}];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_me_bookingUnconfirmedCount_handler_ts_04fx7ilb9p2vm._.js.map

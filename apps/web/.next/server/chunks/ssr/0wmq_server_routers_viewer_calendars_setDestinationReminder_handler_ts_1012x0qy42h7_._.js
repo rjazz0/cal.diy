@@ -1,0 +1,3 @@
+module.exports=[133825,a=>{"use strict";var b=a.i(211364);let c=async({ctx:a,input:c})=>{let{user:d}=a,{credentialId:e,integration:f,defaultReminder:g}=c,h=(0,b.f)();return await h.updateCustomReminder({userId:d.id,credentialId:e,integration:f,customCalendarReminder:g}),{success:!0}};a.s(["setDestinationReminderHandler",0,c])}];
+
+//# sourceMappingURL=0wmq_server_routers_viewer_calendars_setDestinationReminder_handler_ts_1012x0qy42h7_._.js.map

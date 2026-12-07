@@ -1,0 +1,3 @@
+module.exports=[466524,a=>{"use strict";var b=a.i(853814),c=a.i(717226);let d=async({ctx:a})=>(await (0,b.f)({identifier:`eventTypes:list:${a.user.id}`,rateLimitingType:"common"}),await c._.eventType.findMany({where:{userId:a.user.id,team:null},select:{id:!0,title:!0,description:!0,length:!0,schedulingType:!0,slug:!0,hidden:!0,metadata:!0}}));a.s(["listHandler",0,d])}];
+
+//# sourceMappingURL=packages_trpc_server_routers_viewer_eventTypes_list_handler_ts_0rf8s07x-any1._.js.map

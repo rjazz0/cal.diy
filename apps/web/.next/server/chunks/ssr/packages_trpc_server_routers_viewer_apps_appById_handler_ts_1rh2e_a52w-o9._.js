@@ -1,0 +1,3 @@
+module.exports=[41200,a=>{"use strict";var b=a.i(955460),c=a.i(952577);a.i(719108);var d=a.i(729123);let e=async({ctx:a,input:e})=>{let{user:f}=a,g=e.appId,h=await (0,b.B)(f),i=(0,c.U)(h).find(a=>a.slug===g);if(!i)throw new d.K({code:"BAD_REQUEST",message:`Could not find app ${g}`});let j=(0,c.y)(i);return{isInstalled:i.credentials.length,...j}};a.s(["appByIdHandler",0,e])}];
+
+//# sourceMappingURL=packages_trpc_server_routers_viewer_apps_appById_handler_ts_1rh2e_a52w-o9._.js.map

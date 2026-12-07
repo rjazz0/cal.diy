@@ -1,0 +1,3 @@
+{
+  "/(use-page-wrapper)/availability/[schedule]/page": "app/(use-page-wrapper)/availability/[schedule]/page.js"
+}

@@ -1,0 +1,3 @@
+module.exports=[548522,e=>{"use strict";var r=e.i(243839),t=e.i(329823),a=e.i(253489),i=e.i(308440),n=e.i(121871),s=e.i(697875);let l=r.z.object({secretKey:t.z.string().nullable(),triggerEvent:t.z.string(),createdAt:t.z.string(),webhook:r.z.object({subscriberUrl:t.z.string().url(),appId:t.z.string().nullable(),payloadTemplate:t.z.string().nullable(),version:a.z.nativeEnum(n.f)}),data:i.z.any()});async function o(e){try{let{secretKey:r,triggerEvent:t,createdAt:a,webhook:i,data:n}=l.parse(JSON.parse(e));await (0,s.U)(r,t,a,i,n)}catch(e){throw console.error(e),e}}e.s(["sendWebhook",0,o])}];
+
+//# sourceMappingURL=packages_features_tasker_tasks_sendWebook_ts_1hsnr_oonxzt2._.js.map

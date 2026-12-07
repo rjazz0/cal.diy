@@ -1,0 +1,3 @@
+{
+  "/api/trpc/feedback/[trpc]": "pages/api/trpc/feedback/[trpc].js"
+}

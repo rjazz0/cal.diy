@@ -1,0 +1,3 @@
+module.exports=[298317,a=>{"use strict";var b=a.i(187924),c=a.i(157211),d=a.i(911976),e=a.i(479775);a.s(["default",0,function({slug:a,isEmbed:f,user:g,booking:h,isBrandingHidden:i,isTeamEvent:j,entity:k,duration:l,hashedLink:m,durationConfig:n,eventData:o,useApiV2:p}){return(0,b.jsx)(e.f,{children:(0,b.jsx)("main",{className:(0,d.f)({isEmbed:!!f}),children:(0,b.jsx)(c.f,{eventData:o,username:g,eventSlug:a,bookingData:h,hideBranding:i,isTeamEvent:j,entity:k,duration:l,hashedLink:m,durationConfig:n,useApiV2:p})})})}])}];
+
+//# sourceMappingURL=apps_web_modules_d_%5Blink%5D_d-type-view_tsx_1qa0qg3uely37._.js.map

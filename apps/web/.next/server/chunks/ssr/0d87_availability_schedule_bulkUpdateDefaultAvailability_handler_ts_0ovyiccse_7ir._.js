@@ -1,0 +1,3 @@
+module.exports=[19183,a=>{"use strict";var b=a.i(717226);a.i(719108);var c=a.i(729123);let d=async({ctx:a,input:d})=>{let{eventTypeIds:e,selectedDefaultScheduleId:f}=d,g=a.user.defaultScheduleId;if(!f&&!g)throw new c.K({code:"BAD_REQUEST",message:"Default schedule not set"});return await b._.eventType.updateMany({where:{id:{in:e},userId:a.user.id},data:{scheduleId:f||g}})};a.s(["bulkUpdateToDefaultAvailabilityHandler",0,d])}];
+
+//# sourceMappingURL=0d87_availability_schedule_bulkUpdateDefaultAvailability_handler_ts_0ovyiccse_7ir._.js.map

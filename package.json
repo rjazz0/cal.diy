@@ -1,0 +1,11 @@
+{
+  "name": "cal-diy-hostinger",
+  "private": true,
+  "version": "1.0.0",
+  "main": "start.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "echo prebuilt",
+    "start": "node start.js"
+  }
+}

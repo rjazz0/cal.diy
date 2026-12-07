@@ -1,0 +1,3 @@
+{
+  "/(use-page-wrapper)/apps/categories/[category]/page": "app/(use-page-wrapper)/apps/categories/[category]/page.js"
+}

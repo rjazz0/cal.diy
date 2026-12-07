@@ -1,0 +1,15 @@
+{
+  "node": {
+    "00e7bf0e88652a371b420e17f875fb935de56e5758": {
+      "workers": {
+        "app/(use-page-wrapper)/(main-nav)/availability/page": {
+          "moduleId": 578650,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateAvailabilityList",
+      "filename": "apps/web/app/(use-page-wrapper)/(main-nav)/availability/actions.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,3 @@
+module.exports=[[400097,a=>{var b=a.i(187924),c=a.i(139278);a.s(["default",0,({getAppData:a,setAppData:d,disabled:e})=>{let f=a("trackingId");return(0,b.jsx)(c.O,{name:"Tracking ID","data-testid":"gtm-tracking-id-input",value:f,disabled:e,onChange:a=>{d("trackingId",a.target.value)}})}])},237748,a=>{var b=a.i(187924),c=a.i(924630);a.s(["f",0,function(a){let{className:d,...e}=a;return(0,b.jsx)("label",{className:(0,c.f)("text-default text-emphasis mb-2 block text-sm font-medium leading-none",d),...e,children:a.children})}])},150098,a=>{var b=a.i(375667);a.s(["f",()=>b.U])}],642769,function(a){a.n(a.i(400097))}];
+
+//# sourceMappingURL=packages_0-knplbknegy2._.js.map

@@ -1,0 +1,15 @@
+{
+  "node": {
+    "00b293fa4b3438742ad9e78f1451128a1192839682": {
+      "workers": {
+        "app/(use-page-wrapper)/settings/(settings-layout)/my-account/profile/page": {
+          "moduleId": 197030,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateSettingsProfile",
+      "filename": "apps/web/app/cache/path/settings/my-account/index.ts"
+    }
+  },
+  "edge": {}
+}

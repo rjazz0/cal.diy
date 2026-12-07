@@ -1,0 +1,3 @@
+module.exports=[929066,e=>e.a(async(a,t)=>{try{var d=e.i(604760),r=e.i(187318),l=a([d,r]);[d,r]=l.then?(await l)():l;let u=async({ctx:e,input:a})=>{let{eventTypeIds:t,selectedDefaultScheduleId:l}=a,u=e.user.defaultScheduleId;if(!l&&!u)throw new r.TRPCError({code:"BAD_REQUEST",message:"Default schedule not set"});return await d._.eventType.updateMany({where:{id:{in:t},userId:e.user.id},data:{scheduleId:l||u}})};e.s(["bulkUpdateToDefaultAvailabilityHandler",0,u]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=0d87_availability_schedule_bulkUpdateDefaultAvailability_handler_ts_1jvsmwzsp9wf4._.js.map

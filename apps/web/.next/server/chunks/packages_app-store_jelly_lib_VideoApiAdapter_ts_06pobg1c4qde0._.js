@@ -1,0 +1,3 @@
+module.exports=[527592,e=>{"use strict";e.s(["default",0,e=>({createMeeting:async t=>{let{access_token:a}=e.key,l=await fetch("https://www.jellyjelly.com/api/ti/start_jelly",{method:"POST",headers:{Authorization:`Bearer ${a}`,"Content-Type":"application/json"}}),n=await l.json();return{type:"jelly_conferencing",id:n.talkId,password:"",url:n.url}},updateMeeting:async(e,t)=>({type:"jelly_conferencing",id:e.externalCalendarId?e.externalCalendarId:"",password:"",url:e.meetingUrl?e.meetingUrl:""}),deleteMeeting:async e=>({}),getAvailability:async(e,t)=>[]})])}];
+
+//# sourceMappingURL=packages_app-store_jelly_lib_VideoApiAdapter_ts_06pobg1c4qde0._.js.map

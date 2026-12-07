@@ -1,0 +1,3 @@
+{
+  "/api/trpc/calendars/[trpc]": "pages/api/trpc/calendars/[trpc].js"
+}

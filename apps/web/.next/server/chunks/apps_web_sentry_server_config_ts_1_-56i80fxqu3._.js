@@ -1,0 +1,3 @@
+module.exports=[503872,e=>{"use strict";var s=e.i(244018);s.init({debug:!!process.env.SENTRY_DEBUG,dsn:process.env.NEXT_PUBLIC_SENTRY_DSN,sampleRate:parseFloat(process.env.SENTRY_SAMPLE_RATE??"1.0")||1,tracesSampleRate:parseFloat(process.env.SENTRY_TRACES_SAMPLE_RATE??"0.0")||0,integrations:[s.prismaIntegration(),s.httpIntegration()],beforeSend:e=>(e.tags={...e.tags,errorSource:"server"},e)}),e.s([])}];
+
+//# sourceMappingURL=apps_web_sentry_server_config_ts_1_-56i80fxqu3._.js.map

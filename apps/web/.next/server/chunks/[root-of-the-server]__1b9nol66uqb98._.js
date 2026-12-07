@@ -1,0 +1,3 @@
+module.exports=[666680,(e,t,r)=>{t.exports=e.x("node:crypto",()=>require("node:crypto"))},216762,e=>{"use strict";var t=e.i(666680);let r="aes256",f="utf8";e.s(["u",0,function(e,i){let u=Buffer.from(i,"latin1"),n=e.split(":"),o=Buffer.from(n.shift()||"","hex"),a=t.default.createDecipheriv(r,u,o),l=a.update(n.join(":"),"hex",f);return l+a.final(f)},"M",0,function(e,i){let u=Buffer.from(i,"latin1"),n=t.default.randomBytes(16),o=t.default.createCipheriv(r,u,n),a=o.update(e,f,"hex");return a+=o.final("hex"),`${n.toString("hex")}:${a}`}])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__1b9nol66uqb98._.js.map

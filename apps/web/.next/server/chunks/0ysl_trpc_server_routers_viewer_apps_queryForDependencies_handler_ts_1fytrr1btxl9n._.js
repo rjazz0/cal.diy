@@ -1,0 +1,3 @@
+module.exports=[759858,e=>e.a(async(a,r)=>{try{var t=e.i(62779),i=e.i(413239),n=e.i(604760),s=a([t,i,n]);[t,i,n]=s.then?(await s)():s;let l=async({ctx:e,input:a})=>{if(!a)return;let r=[];return await Promise.all(a.map(async a=>{let s=await n._.credential.findFirst({where:{appId:a,userId:e.user.id}}),l=await (0,t.E)({user:e.user,appSlug:a}),u=!!s||!!l.length,d=(0,i.w)(a);r.push({name:d?.name||a,slug:a,installed:!!u})})),r};e.s(["queryForDependenciesHandler",0,l]),r()}catch(e){r(e)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_apps_queryForDependencies_handler_ts_1fytrr1btxl9n._.js.map

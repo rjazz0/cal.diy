@@ -1,0 +1,3 @@
+{
+  "/api/trpc/webhook/[trpc]": "pages/api/trpc/webhook/[trpc].js"
+}

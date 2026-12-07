@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[251304,e=>e.a(async(t,s)=>{try{var a=await e.y("jose-667150fbc2d12bc0");e.n(a),s()}catch(e){s(e)}},!0),278846,e=>e.a(async(t,s)=>{try{var a=e.i(251304),c=e.i(480485),n=t([a]);[a]=n.then?(await n)():n;let r=async e=>{let t=new TextEncoder().encode(process.env.CALENDSO_ENCRYPTION_KEY);return new a.SignJWT(e).setProtectedHeader({alg:"HS256"}).setSubject(e.email).setIssuedAt().setIssuer(c.r).setAudience(`${c.r}/auth/login`).setExpirationTime("2m").sign(t)};e.s(["default",0,r]),s()}catch(e){s(e)}},!1)]})();
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__1oiatr87udl76._.js.map

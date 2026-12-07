@@ -1,0 +1,3 @@
+{
+  "/(use-page-wrapper)/event-types/[type]/page": "app/(use-page-wrapper)/event-types/[type]/page.js"
+}

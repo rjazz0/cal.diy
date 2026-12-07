@@ -1,0 +1,3 @@
+module.exports=[483324,(e,t,a)=>{t.exports=e.x("node:querystring",()=>require("node:querystring"))},648665,e=>e.a(async(t,a)=>{try{var d=e.i(793730),i=e.i(604760),r=e.i(632360),s=e.i(193251),n=t([i,s]);[i,s]=n.then?(await n)():n;let p=async(e,t,a)=>{let n=a.session?.user.id;if(!n)throw new d.f({statusCode:401,message:"You must be logged in to do this"});let p=(0,r.f)(a);return p?.teamId?(await (0,s.f)({teamId:p?.teamId??null,userId:n}),await i.U.credential.create({data:{type:e.type,key:t||{},teamId:p.teamId,appId:e.appId}})):await i.U.credential.create({data:{type:e.type,key:t||{},userId:n,appId:e.appId}})};e.s(["f",0,p]),a()}catch(e){a(e)}},!1)];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__07_8g8blmcjiw._.js.map

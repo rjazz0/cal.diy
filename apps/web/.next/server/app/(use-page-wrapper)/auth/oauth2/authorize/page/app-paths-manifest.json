@@ -1,0 +1,3 @@
+{
+  "/(use-page-wrapper)/auth/oauth2/authorize/page": "app/(use-page-wrapper)/auth/oauth2/authorize/page.js"
+}

@@ -1,0 +1,3 @@
+module.exports=[745843,(a,b,c)=>{b.exports={name:"BTCPayServer",slug:"btcpayserver",type:"btcpayserver_payment",logo:"icon.svg",url:"https://btcpayserver.org",variant:"payment",categories:["payment"],publisher:"BTCPay Server Team",email:"chat.btcpayserver.org",description:"BTCPay Server is a self-hosted open source Bitcoin payment processor. Start receiving bitcoin payments for your events and bookings.",extendsFeature:"EventType",isTemplate:!1,__createdUsingCli:!0,__template:"event-type-app-card"}},699439,a=>{"use strict";var b=a.i(68075);let c=b.f.object({serverUrl:b.f.string().url(),storeId:b.f.string(),apiKey:b.f.string(),webhookSecret:b.f.string()});a.s(["f",0,c])}];
+
+//# sourceMappingURL=packages_app-store_btcpayserver_1unxtoqkfj8m_._.js.map

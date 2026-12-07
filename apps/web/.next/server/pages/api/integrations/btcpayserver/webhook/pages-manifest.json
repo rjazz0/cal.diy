@@ -1,0 +1,3 @@
+{
+  "/api/integrations/btcpayserver/webhook": "pages/api/integrations/btcpayserver/webhook.js"
+}

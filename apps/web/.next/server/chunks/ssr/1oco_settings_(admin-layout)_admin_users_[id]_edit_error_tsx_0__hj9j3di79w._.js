@@ -1,0 +1,3 @@
+module.exports=[872561,a=>{"use strict";let b=(0,a.i(211857).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/apps/web/app/(use-page-wrapper)/settings/(admin-layout)/admin/users/[id]/edit/error.tsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/apps/web/app/(use-page-wrapper)/settings/(admin-layout)/admin/users/[id]/edit/error.tsx","default");a.s(["default",0,b])},893320,a=>{"use strict";var b=a.i(872561);a.n(b)},624430,function(a){a.n(a.i(893320))}];
+
+//# sourceMappingURL=1oco_settings_%28admin-layout%29_admin_users_%5Bid%5D_edit_error_tsx_0__hj9j3di79w._.js.map

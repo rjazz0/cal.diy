@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[727022,a=>{a.s(["f",0,function(a){return Object.entries(a).some(([,a])=>!!a)}])},220930,a=>{function b(a,b){return a||`https://eu.ui-avatars.com/api/?background=fff&color=f9f9f9&bold=true&background=000000&name=${encodeURIComponent(b||"")}`}a.s(["_",0,function(a){return b(a.logoUrl||a.parent?.logoUrl,a.name)},"i",0,b])}]})();
+
+//# sourceMappingURL=packages_1tp9nwc41yd07._.js.map

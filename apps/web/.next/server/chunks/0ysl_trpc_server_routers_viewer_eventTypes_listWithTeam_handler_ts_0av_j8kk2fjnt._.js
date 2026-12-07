@@ -1,0 +1,3 @@
+module.exports=[398712,e=>e.a(async(t,a)=>{try{var l=e.i(604760),n=t([l]);[l]=n.then?(await n)():n;let m=async({ctx:e})=>{let t=e.user.id;return(await l.U.eventType.findMany({where:{OR:[{userId:t},{team:{members:{some:{userId:t,accepted:!0}}}}]},select:{id:!0,teamId:!0,title:!0,slug:!0,length:!0,team:{select:{name:!0}},owner:{select:{username:!0}}}})).map(e=>({id:e.id,team:e.teamId?{id:e.teamId,name:e.team?.name||""}:null,title:e.title,slug:e.slug,length:e.length,username:e.teamId?null:e.owner?.username??null}))};e.s(["listWithTeamHandler",0,m]),a()}catch(e){a(e)}},!1)];
+
+//# sourceMappingURL=0ysl_trpc_server_routers_viewer_eventTypes_listWithTeam_handler_ts_0av_j8kk2fjnt._.js.map

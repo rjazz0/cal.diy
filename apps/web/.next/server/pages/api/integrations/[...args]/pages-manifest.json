@@ -1,0 +1,3 @@
+{
+  "/api/integrations/[...args]": "pages/api/integrations/[...args].js"
+}

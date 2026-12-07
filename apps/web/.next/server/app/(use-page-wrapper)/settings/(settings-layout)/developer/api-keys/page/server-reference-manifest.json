@@ -1,0 +1,15 @@
+{
+  "node": {
+    "00cfd8c41b9a7e89128a0a91c8f4a8409e7408d578": {
+      "workers": {
+        "app/(use-page-wrapper)/settings/(settings-layout)/developer/api-keys/page": {
+          "moduleId": 908606,
+          "async": false
+        }
+      },
+      "exportedName": "revalidateApiKeysList",
+      "filename": "apps/web/app/(use-page-wrapper)/settings/(settings-layout)/developer/api-keys/actions.ts"
+    }
+  },
+  "edge": {}
+}

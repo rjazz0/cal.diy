@@ -1,0 +1,3 @@
+module.exports=[2344,e=>e.a(async(r,t)=>{try{var a=e.i(677850),n=e.i(504409),s=e.i(766072),l=r([a,s]);[a,s]=l.then?(await l)():l;let o=a.z.object({secretKey:a.z.string().nullable(),triggerEvent:a.z.string(),createdAt:a.z.string(),webhook:a.z.object({subscriberUrl:a.z.string().url(),appId:a.z.string().nullable(),payloadTemplate:a.z.string().nullable(),version:a.z.nativeEnum(n.f)}),data:a.z.any()});async function i(e){try{let{secretKey:r,triggerEvent:t,createdAt:a,webhook:n,data:l}=o.parse(JSON.parse(e));await (0,s.U)(r,t,a,n,l)}catch(e){throw console.error(e),e}}e.s(["sendWebhook",0,i]),t()}catch(e){t(e)}},!1)];
+
+//# sourceMappingURL=packages_features_tasker_tasks_sendWebook_ts_0x1xdtf7-0l_p._.js.map
